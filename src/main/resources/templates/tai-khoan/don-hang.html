@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="vi">
+<head th:replace="~{fragments/layout :: head('Đơn hàng của tôi')}"></head>
+<body>
+<div th:replace="~{fragments/icon :: sprite}"></div>
+<div th:replace="~{fragments/layout :: thanhTren}"></div>
+<header th:replace="~{fragments/layout :: dauTrang}"></header>
+
+<main class="than-trang">
+    <div class="khung">
+        <div class="luoi-tai-khoan">
+            <aside class="menu-tai-khoan">
+                <div class="dau-tk">
+                    <div class="avatar-tk" th:text="${#strings.substring(nd.hoTen, 0, 1)}">A</div>
+                    <div>
+                        <div class="ten-tk" th:text="${nd.hoTen}">Tên</div>
+                        <div class="phu" th:text="${nd.email}">Email</div>
+                    </div>
+                </div>
+                <nav>
+                    <a th:href="@{/tai-khoan}">Hồ sơ của tôi</a>
+                    <a th:href="@{/tai-khoan/don-hang}" class="dang-chon">Đơn hàng</a>
+                    <a th:href="@{/gio-hang}">Giỏ hàng</a>
+                    <a th:href="@{/tra-cuu-don}">Tra cứu đơn</a>
+                </nav>
+            </aside>
+
+            <div>
+                <h1 class="tieu-de-trang">Đơn hàng của tôi</h1>
+
+                <div class="trong" th:if="${dsDon.totalElements == 0}">
+                    <div class="bieu-tuong"><svg class="ic" aria-hidden="true"><use href="#i-hop"/></svg></div>
+                    <h3>Bạn chưa có đơn hàng nào</h3>
+                    <p>Đơn đầu tiên chỉ cách vài cú nhấp chuột.</p>
+                    <a th:href="@{/san-pham}" class="nut nut-chinh">Chọn trà ngay</a>
+                </div>
+
+                <div class="ds-don" th:if="${dsDon.totalElements > 0}">
+                    <div class="the-don" th:each="d : ${dsDon.content}">
+                        <div class="dau-don">
+                            <div>
+                                <a th:href="@{/tai-khoan/don-hang/{id}(id=${d.id})}" class="ma-don" th:text="${d.maDonHang}">Mã</a>
+                                <span class="phu" th:text="' · ' + ${#temporals.format(d.ngayDat, 'dd/MM/yyyy HH:mm')}">Ngày</span>
+                            </div>
+                            <span class="nhan-tt"
+                                  th:classappend="${'tt-' + #strings.toLowerCase(#strings.replace(d.trangThai.name(), '_', '-'))}"
+                                  th:text="${d.trangThai.moTa}">Trạng thái</span>
+                        </div>
+                        <div class="than-don">
+                            <div class="phu">
+                                Nhận tại: <span th:text="${d.diaChiGiao}">Địa chỉ</span>
+                            </div>
+                            <div class="tong-don-gia" th:text="${hamTien.apply(d.tongThanhToan)}">0 đ</div>
+                        </div>
+                        <div class="cuoi-don">
+                            <span class="phu" th:text="${d.phuongThucThanhToan.moTa}">Thanh toán</span>
+                            <a th:href="@{/tai-khoan/don-hang/{id}(id=${d.id})}" class="nut nut-vien nut-nho">Xem chi tiết</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div th:replace="~{fragments/phan-trang :: thanh(${urlPhanTrang}, ${trangHienTai}, ${tongTrang})}"></div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: chanTrang}"></footer>
+<div th:replace="~{fragments/layout :: script}"></div>
+</body>
+</html>

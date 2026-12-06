@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="vi">
+<head th:replace="~{fragments/qt-layout :: headQt('Hình ảnh')}"></head>
+<body class="qt">
+<aside th:replace="~{fragments/qt-layout :: thanhBen}"></aside>
+<div class="qt-noi-dung">
+    <header th:replace="~{fragments/qt-layout :: dauQt('Hình ảnh')}"></header>
+    <div th:replace="~{fragments/qt-layout :: thongBao}"></div>
+
+    <div class="qt-the-bang" style="padding:16px 18px">
+        <form class="o-tim-qt" th:action="@{/quan-tri/hinh-anh}" method="get" style="margin-bottom:14px">
+            <input type="hidden" name="nhom" th:value="${nhomChon}">
+            <input type="search" name="q" placeholder="Tìm theo tên sản phẩm, mã, bài viết, thương hiệu…" th:value="${tuKhoa}">
+            <button type="submit" class="nut nut-chinh nut-nho">Tìm</button>
+            <a th:if="${tuKhoa != null and !tuKhoa.isBlank()}" th:href="@{/quan-tri/hinh-anh(nhom=${nhomChon})}"
+               class="nut nut-vien nut-nho">Xoá lọc</a>
+        </form>
+
+        <nav class="qt-nhom">
+            <a th:href="@{/quan-tri/hinh-anh(nhom='san-pham')}" th:classappend="${nhomChon == 'san-pham'} ? 'dang-chon'">
+                <svg class="ic" aria-hidden="true"><use href="#i-la"/></svg>Ảnh sản phẩm
+                <span class="sl" th:text="${#lists.size(dsSanPham)}">0</span></a>
+            <a th:href="@{/quan-tri/hinh-anh(nhom='bai-viet')}" th:classappend="${nhomChon == 'bai-viet'} ? 'dang-chon'">
+                <svg class="ic" aria-hidden="true"><use href="#i-bai"/></svg>Bài viết
+                <span class="sl" th:text="${#lists.size(dsBaiViet)}">0</span></a>
+            <a th:href="@{/quan-tri/hinh-anh(nhom='thuong-hieu')}" th:classappend="${nhomChon == 'thuong-hieu'} ? 'dang-chon'">
+                <svg class="ic" aria-hidden="true"><use href="#i-hop"/></svg>Logo thương hiệu
+                <span class="sl" th:text="${#lists.size(dsThuongHieu)}">0</span></a>
+            <a th:href="@{/quan-tri/hinh-anh(nhom='nguoi-dung')}" th:classappend="${nhomChon == 'nguoi-dung'} ? 'dang-chon'">
+                <svg class="ic" aria-hidden="true"><use href="#i-nguoi"/></svg>Ảnh người dùng
+                <span class="sl" th:text="${#lists.size(dsNguoiDung)}">0</span></a>
+            <a th:href="@{/quan-tri/hinh-anh(nhom='giao-dien')}" th:classappend="${nhomChon == 'giao-dien'} ? 'dang-chon'">
+                <svg class="ic" aria-hidden="true"><use href="#i-anh"/></svg>Ảnh giao diện
+                <span class="sl" th:text="${#lists.size(dsAnhGiaoDien)}">0</span></a>
+        </nav>
+
+        <!-- ============================ ẢNH SẢN PHẨM ============================ -->
+        <div th:if="${nhomChon == 'san-pham'}">
+            <div th:if="${#lists.isEmpty(dsSanPham)}" class="qt-hop khong-anh">Không có sản phẩm nào khớp từ khoá.</div>
+
+            <div class="qt-hop qt-hop-anh" th:each="sp : ${dsSanPham}">
+                <div class="dau-hop">
+                    <div>
+                        <div class="ten" th:text="${sp.tenSanPham}">Tên sản phẩm</div>
+                        <div class="phu">
+                            <span th:text="${sp.maSanPham}">OL-001</span> ·
+                            <span th:text="${sp.thuongHieu != null} ? ${sp.thuongHieu.tenThuongHieu} : 'Chưa gán hãng'">Hãng</span>
+                        </div>
+                    </div>
+                    <span class="so-anh" th:classappend="${#lists.isEmpty(sp.hinhAnhList)} ? 'chua-co'"
+                          th:text="${#lists.isEmpty(sp.hinhAnhList)} ? 'Chưa có ảnh' : ${#lists.size(sp.hinhAnhList)} + ' ảnh'">0 ảnh</span>
+                </div>
+
+                <div class="luoi-anh" th:if="${!#lists.isEmpty(sp.hinhAnhList)}">
+                    <div class="the-anh" th:each="ha : ${sp.hinhAnhList}">
+                        <span class="nhan-chinh" th:if="${ha.laAnhChinh}">Ảnh chính</span>
+                        <img th:src="@{${ha.duongDan}}" th:alt="${ha.altText}">
+                        <div class="thao-tac">
+                            <form th:unless="${ha.laAnhChinh}"
+                                  th:action="@{/quan-tri/hinh-anh/san-pham/{sp}/anh-chinh/{a}(sp=${sp.id}, a=${ha.id})}"
+                                  method="post" style="flex:1;display:flex">
+                                <button type="submit" title="Đặt làm ảnh chính">Chính</button>
+                            </form>
+                            <form th:action="@{/quan-tri/hinh-anh/san-pham/{sp}/xoa/{a}(sp=${sp.id}, a=${ha.id})}"
+                                  method="post" style="flex:1;display:flex"
+                                  data-xac-nhan="Xoá ảnh này khỏi sản phẩm?">
+                                <button type="submit" class="xoa" title="Xoá ảnh">Xoá</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <form class="o-tai-anh" th:action="@{/quan-tri/hinh-anh/san-pham/{id}(id=${sp.id})}"
+                      method="post" enctype="multipart/form-data" data-o-anh>
+                    <div class="vung-tha" data-vung-tha tabindex="0">
+                        <svg class="ic" aria-hidden="true"><use href="#i-tai-len"/></svg>
+                        <div class="chu">Kéo ảnh vào đây hoặc bấm để chọn
+                            <small>JPG, PNG, WEBP, GIF · tối đa 5 MB mỗi ảnh · chọn được nhiều ảnh</small>
+                        </div>
+                        <input type="file" name="tep" accept="image/jpeg,image/png,image/webp,image/gif" multiple required>
+                    </div>
+                    <div class="o-anh-xem-truoc" data-xem-truoc></div>
+                    <div class="ghi-chu" data-ghi-chu>Chưa chọn ảnh nào</div>
+                    <div class="dong-them" data-dong-keo>
+                        <input type="text" name="altText" th:placeholder="'Mô tả ảnh (mặc định: ' + ${sp.tenSanPham} + ')'">
+                        <label class="chon">
+                            <input type="checkbox" name="datLamAnhChinh" value="true"> Đặt ảnh đầu làm ảnh chính
+                        </label>
+                        <button type="submit" class="nut nut-chinh nut-nho">Tải lên</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- ============================ ẢNH BÀI VIẾT ============================ -->
+        <div th:if="${nhomChon == 'bai-viet'}">
+            <div th:if="${#lists.isEmpty(dsBaiViet)}" class="qt-hop khong-anh">Không có bài viết nào khớp từ khoá.</div>
+
+            <div class="qt-hop qt-hop-anh" th:each="bv : ${dsBaiViet}">
+                <div class="dau-hop">
+                    <div>
+                        <div class="ten" th:text="${bv.tieuDe}">Tiêu đề bài viết</div>
+                        <div class="phu" th:text="${bv.danhMucBaiViet != null} ? ${bv.danhMucBaiViet.ten} : 'Chưa phân loại'">Chuyên mục</div>
+                    </div>
+                    <span class="so-anh" th:classappend="${bv.anhDaiDien == null} ? 'chua-co'"
+                          th:text="${bv.anhDaiDien == null} ? 'Chưa có ảnh' : 'Đã có ảnh'">Chưa có ảnh</span>
+                </div>
+
+                <div class="hang-anh-dai-dien">
+                    <div class="o-anh-dai">
+                        <img th:if="${bv.anhDaiDien != null}" th:src="@{${bv.anhDaiDien}}" th:alt="${bv.tieuDe}">
+                        <span th:if="${bv.anhDaiDien == null}">?</span>
+                    </div>
+                    <form style="flex:1" th:action="@{/quan-tri/hinh-anh/bai-viet/{id}(id=${bv.id})}"
+                          method="post" enctype="multipart/form-data" data-o-anh>
+                        <div class="vung-tha" data-vung-tha tabindex="0">
+                            <svg class="ic" aria-hidden="true"><use href="#i-tai-len"/></svg>
+                            <div class="chu">Kéo ảnh vào đây hoặc bấm để chọn
+                                <small>Chỉ một ảnh · JPG, PNG, WEBP, GIF · tối đa 5 MB</small>
+                            </div>
+                            <input type="file" name="tep" accept="image/jpeg,image/png,image/webp,image/gif" required>
+                        </div>
+                        <div class="o-anh-xem-truoc" data-xem-truoc></div>
+                        <div class="ghi-chu" data-ghi-chu>Chưa chọn ảnh nào</div>
+                        <div class="dong-them" data-dong-keo>
+                            <button type="submit" class="nut nut-chinh nut-nho">Cập nhật ảnh đại diện</button>
+                        </div>
+                    </form>
+                    <form th:if="${bv.anhDaiDien != null}"
+                          th:action="@{/quan-tri/hinh-anh/bai-viet/{id}/go-anh(id=${bv.id})}"
+                          method="post" data-xac-nhan="Gỡ ảnh đại diện của bài viết này?">
+                        <button type="submit" class="nut nut-vien nut-nho">Gỡ ảnh</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================ LOGO THƯƠNG HIỆU ============================ -->
+        <div th:if="${nhomChon == 'thuong-hieu'}">
+            <div th:if="${#lists.isEmpty(dsThuongHieu)}" class="qt-hop khong-anh">Không có thương hiệu nào khớp từ khoá.</div>
+
+            <div class="qt-hop qt-hop-anh" th:each="th : ${dsThuongHieu}">
+                <div class="dau-hop">
+                    <div>
+                        <div class="ten" th:text="${th.tenThuongHieu}">Tên thương hiệu</div>
+                        <div class="phu">
+                            <span th:text="${th.xuatXu} ?: 'Chưa rõ xuất xứ'">Xuất xứ</span> ·
+                            <span th:text="${th.namThanhLap} ?: '—'">Năm</span>
+                        </div>
+                    </div>
+                    <span class="so-anh" th:classappend="${th.logoUrl == null} ? 'chua-co'"
+                          th:text="${th.logoUrl == null} ? 'Chưa có logo' : 'Đã có logo'">Chưa có logo</span>
+                </div>
+
+                <div class="hang-anh-dai-dien">
+                    <div class="o-anh-dai logo">
+                        <img th:if="${th.logoUrl != null}" th:src="@{${th.logoUrl}}" th:alt="${th.tenThuongHieu}">
+                        <span th:if="${th.logoUrl == null}">?</span>
+                    </div>
+                    <form style="flex:1" th:action="@{/quan-tri/hinh-anh/thuong-hieu/{id}(id=${th.id})}"
+                          method="post" enctype="multipart/form-data" data-o-anh>
+                        <div class="vung-tha" data-vung-tha tabindex="0">
+                            <svg class="ic" aria-hidden="true"><use href="#i-tai-len"/></svg>
+                            <div class="chu">Kéo logo vào đây hoặc bấm để chọn
+                                <small>Nền trong suốt (PNG) hiển thị đẹp nhất · tối đa 5 MB</small>
+                            </div>
+                            <input type="file" name="tep" accept="image/jpeg,image/png,image/webp,image/gif" required>
+                        </div>
+                        <div class="o-anh-xem-truoc" data-xem-truoc></div>
+                        <div class="ghi-chu" data-ghi-chu>Chưa chọn ảnh nào</div>
+                        <div class="dong-them" data-dong-keo>
+                            <button type="submit" class="nut nut-chinh nut-nho">Cập nhật logo</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================ ẢNH NGƯỜI DÙNG ============================ -->
+        <div th:if="${nhomChon == 'nguoi-dung'}">
+            <div th:if="${#lists.isEmpty(dsNguoiDung)}" class="qt-hop khong-anh">Không có người dùng nào khớp từ khoá.</div>
+
+            <div class="qt-hop qt-hop-anh" th:each="nd : ${dsNguoiDung}">
+                <div class="dau-hop">
+                    <div>
+                        <div class="ten" th:text="${nd.hoTen}">Họ tên</div>
+                        <div class="phu">
+                            <span th:text="${nd.email}">email</span> ·
+                            <span th:text="${nd.vaiTro != null} ? ${nd.vaiTro.tenVaiTro} : '—'">Vai trò</span>
+                        </div>
+                    </div>
+                    <span class="so-anh" th:classappend="${nd.anhDaiDien == null} ? 'chua-co'"
+                          th:text="${nd.anhDaiDien == null} ? 'Chưa có ảnh' : 'Đã có ảnh'">Chưa có ảnh</span>
+                </div>
+
+                <div class="hang-anh-dai-dien">
+                    <div class="o-anh-dai">
+                        <img th:if="${nd.anhDaiDien != null}" th:src="@{${nd.anhDaiDien}}" th:alt="${nd.hoTen}">
+                        <span class="chuoi" th:if="${nd.anhDaiDien == null}"
+                              th:text="${#strings.substring(nd.hoTen, 0, 1)}">A</span>
+                    </div>
+                    <form style="flex:1" th:action="@{/quan-tri/hinh-anh/nguoi-dung/{id}(id=${nd.id})}"
+                          method="post" enctype="multipart/form-data" data-o-anh>
+                        <div class="vung-tha" data-vung-tha tabindex="0">
+                            <svg class="ic" aria-hidden="true"><use href="#i-tai-len"/></svg>
+                            <div class="chu">Kéo ảnh vào đây hoặc bấm để chọn
+                                <small>Ảnh vuông hiển thị đẹp nhất · tối đa 5 MB</small>
+                            </div>
+                            <input type="file" name="tep" accept="image/jpeg,image/png,image/webp,image/gif" required>
+                        </div>
+                        <div class="o-anh-xem-truoc" data-xem-truoc></div>
+                        <div class="ghi-chu" data-ghi-chu>Chưa chọn ảnh nào</div>
+                        <div class="dong-them" data-dong-keo>
+                            <button type="submit" class="nut nut-chinh nut-nho">Cập nhật ảnh</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================ ẢNH GIAO DIỆN ============================ -->
+        <div th:if="${nhomChon == 'giao-dien'}">
+            <div class="qt-hop khong-anh" th:if="${#lists.isEmpty(dsAnhGiaoDien)}">
+                Không có vị trí ảnh nào khớp từ khoá.
+            </div>
+
+            <div class="qt-hop qt-hop-anh" th:each="a : ${dsAnhGiaoDien}">
+                <div class="dau-hop">
+                    <div>
+                        <div class="ten" th:text="${a.tenViTri}">Vị trí ảnh</div>
+                        <div class="phu">
+                            <code th:text="${a.maViTri}">trang-chu-hero</code> ·
+                            <span th:text="${a.ghiChu}">Gợi ý kích thước</span>
+                        </div>
+                    </div>
+                    <span class="so-anh" th:classappend="${a.coAnh} ? '' : 'chua-co'"
+                          th:text="${a.coAnh} ? 'Ảnh tự tải' : 'Ảnh mặc định'">Ảnh mặc định</span>
+                </div>
+
+                <div class="hang-anh-dai-dien">
+                    <div class="o-anh-dai">
+                        <img th:src="@{${a.duongDan}}" th:alt="${a.altText}">
+                    </div>
+                    <form style="flex:1" th:action="@{/quan-tri/hinh-anh/giao-dien/{ma}(ma=${a.maViTri})}"
+                          method="post" enctype="multipart/form-data" data-o-anh>
+                        <div class="vung-tha" data-vung-tha tabindex="0">
+                            <svg class="ic" aria-hidden="true"><use href="#i-tai-len"/></svg>
+                            <div class="chu">Kéo ảnh vào đây hoặc bấm để chọn
+                                <small>JPG, PNG, WEBP, GIF · tối đa 5 MB</small>
+                            </div>
+                            <input type="file" name="tep" accept="image/jpeg,image/png,image/webp,image/gif" required>
+                        </div>
+                        <div class="o-anh-xem-truoc" data-xem-truoc></div>
+                        <div class="ghi-chu" data-ghi-chu>Chưa chọn ảnh nào</div>
+                        <div class="dong-them" data-dong-keo>
+                            <button type="submit" class="nut nut-chinh nut-nho">Tải lên</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="thao-tac-anh-giao-dien">
+                    <form th:if="${a.coAnh}" th:action="@{/quan-tri/hinh-anh/giao-dien/{ma}/go-anh(ma=${a.maViTri})}"
+                          method="post" data-xac-nhan="Gỡ ảnh này và trở về ảnh mặc định?">
+                        <button type="submit" class="nut nut-vien nut-nho">Gỡ ảnh, dùng ảnh mặc định</button>
+                    </form>
+                    <form th:action="@{/quan-tri/hinh-anh/giao-dien/{ma}/mo-ta(ma=${a.maViTri})}" method="post"
+                          style="display:flex;gap:8px;flex:1;min-width:260px">
+                        <input type="text" name="altText" th:value="${a.altText}"
+                               placeholder="Mô tả ảnh (alt) cho SEO và trình đọc màn hình">
+                        <button type="submit" class="nut nut-vien nut-nho">Lưu mô tả</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div th:replace="~{fragments/qt-layout :: scriptQt}"></div>
+</body>
+</html>

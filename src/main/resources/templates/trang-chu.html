@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security" lang="vi">
+<head th:replace="~{fragments/layout :: head('Trà Olong — Trà xanh vùng cao Thái Nguyên, Mộc Châu, Bảo Lộc')}"></head>
+<body>
+<div th:replace="~{fragments/icon :: sprite}"></div>
+<div th:replace="~{fragments/layout :: thanhTren}"></div>
+<header th:replace="~{fragments/layout :: dauTrang}"></header>
+
+<main class="than-trang">
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="khung hero-luoi">
+            <div class="hero-chu">
+                <span class="nhan">Từ năm 2015</span>
+                <h1>Trà Ô Long tuyển chọn<br>từ những đồi trà vùng cao</h1>
+                <p>Búp trà một tôm hai lá hái tay tại Thái Nguyên, Mộc Châu và Bảo Lộc, sao sấy theo lối truyền thống để giữ trọn hương cốm non và hậu ngọt kéo dài.</p>
+                <div class="hero-nut">
+                    <a th:href="@{/san-pham}" class="nut nut-vang nut-to">Xem sản phẩm</a>
+                    <a th:href="@{/gioi-thieu}" class="nut nut-vien nut-to" style="background:transparent;color:#fff;border-color:rgba(255,255,255,.4)">Câu chuyện trà</a>
+                </div>
+                <div class="hero-solieu">
+                    <div><strong th:text="${tongSanPham}">10</strong><span>Sản phẩm</span></div>
+                    <div><strong th:text="${soDongTra}">3</strong><span>Dòng trà</span></div>
+                    <div th:if="${diemTrungBinh != null}">
+                        <strong th:text="${#strings.replace(#numbers.formatDecimal(diemTrungBinh, 1, 1), '.', ',')} + '/5'">4,8/5</strong>
+                        <span th:text="'Điểm đánh giá · ' + ${soDanhGia} + ' lượt'">Điểm đánh giá</span>
+                    </div>
+                    <div th:if="${diemTrungBinh == null}">
+                        <strong>Mới</strong><span>Chưa có đánh giá</span>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-anh">
+                <img th:src="@{${anhGiaoDien['trang-chu-hero'].duongDan}}"
+                     th:alt="${anhGiaoDien['trang-chu-hero'].altText}">
+                <div class="hero-nhan">
+                    <div class="ten">Thượng Hạng</div>
+                    <div class="phu">Sao sấy thủ công · Hộp 50 g</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DỊCH VỤ -->
+    <section class="dai-dich-vu">
+        <div class="khung luoi luoi-4">
+            <div class="o-dich-vu"><div class="bt"><svg class="ic" aria-hidden="true"><use href="#i-la"/></svg></div><div><strong>Trà tuyển chọn</strong><span>Thử nếm từng mẻ trước khi đóng gói</span></div></div>
+            <div class="o-dich-vu"><div class="bt"><svg class="ic" aria-hidden="true"><use href="#i-xe"/></svg></div><div><strong>Miễn phí vận chuyển</strong><span>Cho đơn từ 500.000 đ</span></div></div>
+            <div class="o-dich-vu"><div class="bt"><svg class="ic" aria-hidden="true"><use href="#i-khien"/></svg></div><div><strong>Thanh toán khi nhận</strong><span>Kiểm tra hàng trước khi trả tiền</span></div></div>
+            <div class="o-dich-vu"><div class="bt"><svg class="ic" aria-hidden="true"><use href="#i-dien-thoai"/></svg></div><div><strong>Tư vấn 1900 6868</strong><span>8:00 – 21:00 hằng ngày</span></div></div>
+        </div>
+    </section>
+
+    <!-- SẢN PHẨM NỔI BẬT -->
+    <section class="muc">
+        <div class="khung">
+            <div class="tieu-de-muc">
+                <span class="nhan">Bộ sưu tập</span>
+                <h2>Sản phẩm nổi bật</h2>
+                <p>Những dòng trà được khách hàng chọn nhiều nhất trong mùa này.</p>
+            </div>
+            <div class="luoi luoi-4">
+                <div class="the-sp" th:each="sp : ${dsNoiBat}" th:object="${sp}">
+                    <a th:href="@{/san-pham/{slug}(slug=${sp.slug})}" class="khung-anh">
+                        <img th:src="@{${sp.anhChinh}}" th:alt="${sp.tenSanPham}" loading="lazy">
+                        <span class="nhan-het" th:if="${!sp.conHang()}">Hết hàng</span>
+                        <span class="nhan-giam" th:if="${sp.phanTramGiam > 0 && sp.conHang()}"
+                              th:text="'-' + ${sp.phanTramGiam} + '%'">-20%</span>
+                    </a>
+                    <div class="than">
+                        <div class="danh-muc" th:text="${sp.tenDanhMuc}">Danh mục</div>
+                        <div class="ten"><a th:href="@{/san-pham/{slug}(slug=${sp.slug})}" th:text="${sp.tenSanPham}">Tên</a></div>
+                        <div class="mo-ta" th:text="${sp.moTaNgan}">Mô tả</div>
+                        <div class="day">
+                            <div>
+                                <div class="gia">
+                                    <span th:text="${hamTien.apply(sp.giaHienThi())}">0 đ</span>
+                                    <span class="gia-cu" th:if="${sp.giaKhuyenMai != null && sp.giaKhuyenMai.compareTo(sp.giaThapNhat) < 0}"
+                                          th:text="${hamTien.apply(sp.giaThapNhat)}">0 đ</span>
+                                </div>
+                                                                <div class="danh-gia-nho" th:if="${sp.soDanhGia > 0}">
+                                    <span class="sao" th:text="${#strings.replace(#numbers.formatDecimal(sp.diemDanhGia, 1, 1), '.', ',')}">4.7</span>
+                                    <span class="luot" th:text="'· ' + ${sp.soDanhGia} + ' đánh giá'">· 0</span>
+                                </div>
+                                <div class="danh-gia-nho" th:if="${sp.soDanhGia == 0}">
+                                    <span class="luot">Chưa có đánh giá</span>
+                                </div>
+                            </div>
+                        <a th:href="@{/san-pham/{slug}(slug=${sp.slug})}" class="nut nut-chinh nut-nho nut-xem">Xem chi tiết</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="xem-tat-ca">
+                <a th:href="@{/san-pham}" class="nut nut-chinh">Xem tất cả sản phẩm</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- THƯƠNG HIỆU -->
+    <section class="muc xam">
+        <div class="khung">
+            <div class="tieu-de-muc">
+                <span class="nhan">Ba dòng trà</span>
+                <h2>Thương hiệu Trà Olong</h2>
+                <p>Mỗi dòng trà một vùng nguyên liệu, một cách sao sấy riêng.</p>
+            </div>
+            <div class="luoi luoi-3">
+                <a class="the-thuong-hieu" th:each="th : ${dsThuongHieuTrang}"
+                   th:href="@{/san-pham(thuong-hieu=${th.slug})}">
+                    <img th:src="@{${th.logoUrl}}" th:alt="${th.tenThuongHieu}">
+                    <h3 th:text="${th.tenThuongHieu}">Tên</h3>
+                    <div class="xuat-xu" th:text="${th.xuatXu}">Xuất xứ</div>
+                    <p th:text="${th.moTa}">Mô tả</p>
+                    <span class="xem">Xem sản phẩm &rarr;</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- SẢN PHẨM XEM NHIỀU -->
+    <section class="muc">
+        <div class="khung">
+            <div class="tieu-de-muc trai">
+                <span class="nhan">Được quan tâm</span>
+                <h2>Khách thường xem</h2>
+            </div>
+            <div class="luoi luoi-4">
+                <div class="the-sp" th:each="sp : ${dsXemNhieu}">
+                    <a th:href="@{/san-pham/{slug}(slug=${sp.slug})}" class="khung-anh">
+                        <img th:src="@{${sp.anhChinh}}" th:alt="${sp.tenSanPham}" loading="lazy">
+                    </a>
+                    <div class="than">
+                        <div class="danh-muc" th:text="${sp.tenDanhMuc}">Danh mục</div>
+                        <div class="ten"><a th:href="@{/san-pham/{slug}(slug=${sp.slug})}" th:text="${sp.tenSanPham}">Tên</a></div>
+                        <div class="day">
+                            <div class="gia" th:text="${hamTien.apply(sp.giaHienThi())}">0 đ</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BÀI VIẾT -->
+    <section class="muc xam">
+        <div class="khung">
+            <div class="tieu-de-muc">
+                <span class="nhan">Kiến thức trà</span>
+                <h2>Bài viết mới</h2>
+            </div>
+            <div class="luoi luoi-3">
+                <a class="the-bai-viet" th:each="bv : ${dsBaiViet}" th:href="@{/bai-viet/{slug}(slug=${bv.slug})}">
+                    <img th:src="@{${bv.anhDaiDien}}" th:alt="${bv.tieuDe}" loading="lazy">
+                    <div class="than">
+                        <div class="danh-muc" th:text="${bv.danhMucBaiViet != null} ? ${bv.danhMucBaiViet.ten} : 'Bài viết'">Danh mục</div>
+                        <h3 th:text="${bv.tieuDe}">Tiêu đề</h3>
+                        <p th:text="${bv.tomTat}">Tóm tắt</p>
+                    </div>
+                </a>
+            </div>
+            <div class="xem-tat-ca">
+                <a th:href="@{/bai-viet}" class="nut nut-vien">Tất cả bài viết</a>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<footer th:replace="~{fragments/layout :: chanTrang}"></footer>
+<div th:replace="~{fragments/layout :: script}"></div>
+</body>
+</html>

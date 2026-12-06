@@ -1,0 +1,82 @@
+
+digraph cls {
+  graph [rankdir=TB, fontname="Arial Unicode MS", fontsize=12, bgcolor="white",
+         nodesep=0.5, ranksep=0.7, pad=0.25];
+  node  [fontname="Arial Unicode MS", shape=plaintext];
+  edge  [color="#404040", penwidth=1.3, arrowhead=vee, arrowsize=0.8];
+
+  nguoi_dung [label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" BGCOLOR="#DCEBC8">
+    <TR><TD BGCOLOR="#3B5323"><FONT COLOR="white"><B>NguoiDung</B></FONT></TD></TR>
+    <TR><TD ALIGN="LEFT">- id: Long<BR/>- hoTen: String<BR/>- email: String<BR/>- matKhau: String<BR/>- trangThai: TrangThaiND</TD></TR>
+    <TR><TD ALIGN="LEFT">+ getHoTen(): String<BR/>+ kiemTraMatKhau(String): boolean</TD></TR></TABLE>>];
+
+  vai_tro [label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" BGCOLOR="#DCEBC8">
+    <TR><TD BGCOLOR="#3B5323"><FONT COLOR="white"><B>VaiTro</B></FONT></TD></TR>
+    <TR><TD ALIGN="LEFT">- id: Integer<BR/>- maVaiTro: String<BR/>- tenVaiTro: String</TD></TR>
+    <TR><TD ALIGN="LEFT">+ getQuyen(): Set&lt;String&gt;</TD></TR></TABLE>>];
+
+  san_pham [label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" BGCOLOR="#DCEBC8">
+    <TR><TD BGCOLOR="#3B5323"><FONT COLOR="white"><B>SanPham</B></FONT></TD></TR>
+    <TR><TD ALIGN="LEFT">- id: Long<BR/>- maSanPham: String<BR/>- tenSanPham: String<BR/>- giaNiemYet: BigDecimal<BR/>- diemDanhGia: BigDecimal</TD></TR>
+    <TR><TD ALIGN="LEFT">+ getGiaThapNhat(): BigDecimal</TD></TR></TABLE>>];
+
+  bien_the [label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" BGCOLOR="#FAF3E0">
+    <TR><TD BGCOLOR="#7B3F00"><FONT COLOR="white"><B>BienTheSanPham</B></FONT></TD></TR>
+    <TR><TD ALIGN="LEFT">- id: Long<BR/>- maSku: String<BR/>- tenBienThe: String<BR/>- giaBan: BigDecimal<BR/>- giaKhuyenMai: BigDecimal<BR/>- soLuongTon: Integer</TD></TR>
+    <TR><TD ALIGN="LEFT">+ conHang(): boolean<BR/>+ getGiaHienHanh(): BigDecimal</TD></TR></TABLE>>];
+
+  danh_muc [label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" BGCOLOR="#DCEBC8">
+    <TR><TD BGCOLOR="#3B5323"><FONT COLOR="white"><B>DanhMuc</B></FONT></TD></TR>
+    <TR><TD ALIGN="LEFT">- id: Integer<BR/>- tenDanhMuc: String<BR/>- danhMucCha: DanhMuc</TD></TR>
+    <TR><TD ALIGN="LEFT">+ getDanhMucCon(): List&lt;DanhMuc&gt;</TD></TR></TABLE>>];
+
+  gio_hang [label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" BGCOLOR="#FAF3E0">
+    <TR><TD BGCOLOR="#7B3F00"><FONT COLOR="white"><B>GioHang</B></FONT></TD></TR>
+    <TR><TD ALIGN="LEFT">- id: Long<BR/>- nguoiDung: NguoiDung<BR/>- chiTiet: List&lt;ChiTietGioHang&gt;</TD></TR>
+    <TR><TD ALIGN="LEFT">+ themSanPham(BienThe, int)<BR/>+ tinhTongTien(): BigDecimal</TD></TR></TABLE>>];
+
+  ctgh [label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" BGCOLOR="#FAF3E0">
+    <TR><TD BGCOLOR="#7B3F00"><FONT COLOR="white"><B>ChiTietGioHang</B></FONT></TD></TR>
+    <TR><TD ALIGN="LEFT">- id: Long<BR/>- bienThe: BienTheSanPham<BR/>- soLuong: int<BR/>- donGia: BigDecimal</TD></TR>
+    <TR><TD ALIGN="LEFT">+ getThanhTien(): BigDecimal</TD></TR></TABLE>>];
+
+  don_hang [label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" BGCOLOR="#DCEAF7">
+    <TR><TD BGCOLOR="#1F4E79"><FONT COLOR="white"><B>DonHang</B></FONT></TD></TR>
+    <TR><TD ALIGN="LEFT">- id: Long<BR/>- maDonHang: String<BR/>- nguoiDung: NguoiDung<BR/>- tongTienHang: BigDecimal<BR/>- tienGiamGia: BigDecimal<BR/>- phiVanChuyen: BigDecimal<BR/>- tongThanhToan: BigDecimal<BR/>- trangThai: TrangThaiDon</TD></TR>
+    <TR><TD ALIGN="LEFT">+ tinhTongThanhToan()<BR/>+ chuyenTrangThai(TrangThaiDon)</TD></TR></TABLE>>];
+
+  ctdh [label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" BGCOLOR="#DCEAF7">
+    <TR><TD BGCOLOR="#1F4E79"><FONT COLOR="white"><B>ChiTietDonHang</B></FONT></TD></TR>
+    <TR><TD ALIGN="LEFT">- id: Long<BR/>- bienThe: BienTheSanPham<BR/>- tenSanPham: String<BR/>- soLuong: int<BR/>- donGia: BigDecimal<BR/>- thanhTien: BigDecimal</TD></TR>
+    <TR><TD ALIGN="LEFT">+ getThanhTien(): BigDecimal</TD></TR></TABLE>>];
+
+  ma_gg [label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" BGCOLOR="#EDE7F6">
+    <TR><TD BGCOLOR="#5B2C6F"><FONT COLOR="white"><B>MaGiamGia</B></FONT></TD></TR>
+    <TR><TD ALIGN="LEFT">- id: Integer<BR/>- ma: String<BR/>- loaiGiam: LoaiGiam<BR/>- giaTri: BigDecimal<BR/>- ngayBatDau: LocalDateTime<BR/>- ngayKetThuc: LocalDateTime</TD></TR>
+    <TR><TD ALIGN="LEFT">+ conHieuLuc(): boolean<BR/>+ tinhGiamGia(BigDecimal): BigDecimal</TD></TR></TABLE>>];
+
+  danh_gia [label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" BGCOLOR="#EDE7F6">
+    <TR><TD BGCOLOR="#5B2C6F"><FONT COLOR="white"><B>DanhGia</B></FONT></TD></TR>
+    <TR><TD ALIGN="LEFT">- id: Long<BR/>- sanPham: SanPham<BR/>- nguoiDung: NguoiDung<BR/>- diem: Integer<BR/>- noiDung: String</TD></TR>
+    <TR><TD ALIGN="LEFT">+ getDiem(): Integer</TD></TR></TABLE>>];
+
+  bai_viet [label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" BGCOLOR="#EDE7F6">
+    <TR><TD BGCOLOR="#5B2C6F"><FONT COLOR="white"><B>BaiViet</B></FONT></TD></TR>
+    <TR><TD ALIGN="LEFT">- id: Long<BR/>- tieuDe: String<BR/>- slug: String<BR/>- noiDung: String<BR/>- tacGia: NguoiDung<BR/>- trangThai: TrangThaiBV</TD></TR>
+    <TR><TD ALIGN="LEFT">+ getTomTat(): String</TD></TR></TABLE>>];
+
+  nguoi_dung -> vai_tro [label="  n..1", arrowhead=crow, arrowtail=none, dir=both];
+  nguoi_dung -> gio_hang [label="  1..1", arrowhead=crow, dir=both];
+  nguoi_dung -> don_hang [label="  1..n", arrowhead=crow, dir=both];
+  nguoi_dung -> danh_gia [label="  1..n", arrowhead=crow, dir=both];
+  nguoi_dung -> bai_viet [label="  1..n (tác giả)", arrowhead=crow, dir=both];
+  danh_muc -> san_pham [label="  1..n", arrowhead=crow, dir=both];
+  danh_muc -> danh_muc [label="  cha - con", arrowhead=crow, dir=both];
+  san_pham -> bien_the [label="  1..n", arrowhead=crow, dir=both];
+  san_pham -> danh_gia [label="  1..n", arrowhead=crow, dir=both];
+  gio_hang -> ctgh [label="  1..n", arrowhead=crow, dir=both];
+  ctgh -> bien_the [label="  n..1", arrowhead=crow, dir=both];
+  don_hang -> ctdh [label="  1..n", arrowhead=crow, dir=both];
+  ctdh -> bien_the [label="  n..1", arrowhead=crow, dir=both];
+  ma_gg -> don_hang [label="  1..n", arrowhead=crow, dir=both];
+}

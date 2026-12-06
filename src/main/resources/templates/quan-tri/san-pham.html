@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="vi">
+<head th:replace="~{fragments/qt-layout :: headQt('Sản phẩm')}"></head>
+<body class="qt">
+<aside th:replace="~{fragments/qt-layout :: thanhBen}"></aside>
+<div class="qt-noi-dung">
+    <header th:replace="~{fragments/qt-layout :: dauQt('Sản phẩm')}"></header>
+    <div th:replace="~{fragments/qt-layout :: thongBao}"></div>
+
+    <div class="qt-the-bang">
+        <div class="qt-dau-bang">
+            <form class="o-tim-qt" th:action="@{/quan-tri/san-pham}" method="get">
+                <input type="search" name="q" placeholder="Tìm theo tên sản phẩm…" th:value="${tuKhoa}">
+                <button type="submit" class="nut nut-chinh nut-nho">Tìm</button>
+            </form>
+            <div class="cum-phai">
+                <span class="phu" th:text="${dsSp.totalElements} + ' sản phẩm'">0</span>
+                <a th:href="@{/quan-tri/san-pham/tao-moi}" class="nut nut-chinh nut-nho">
+                    <svg class="ic" aria-hidden="true"><use href="#i-them"/></svg> Thêm sản phẩm
+                </a>
+            </div>
+        </div>
+        <table class="bang-qt">
+            <thead>
+            <tr>
+                <th></th>
+                <th>Mã / Tên sản phẩm</th>
+                <th>Danh mục</th>
+                <th class="phai">Giá niêm yết</th>
+                <th class="giua">Biến thể</th>
+                <th class="giua">Đánh giá</th>
+                <th>Trạng thái</th>
+                <th></th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="sp : ${dsSp.content}">
+                <td>
+                    <img class="anh-sp" alt=""
+                         th:src="${sp.hinhAnhList != null and !#lists.isEmpty(sp.hinhAnhList)} ? ${sp.hinhAnhList[0].duongDan} : '/images/products/ol-001-1.jpg'">
+                </td>
+                <td>
+                    <div class="ma" th:text="${sp.maSanPham}">OL-001</div>
+                    <div class="ten-sp" th:text="${sp.tenSanPham}">Tên sản phẩm</div>
+                    <div class="phu-sp" th:text="${sp.thuongHieu.tenThuongHieu}">Thương hiệu</div>
+                </td>
+                <td th:text="${sp.danhMuc.tenDanhMuc}">Danh mục</td>
+                <td class="phai" th:text="${hamTien.apply(sp.giaNiemYet)}">0 đ</td>
+                <td class="giua" th:text="${sp.bienTheList != null} ? ${#lists.size(sp.bienTheList)} : 0">0</td>
+                <td class="giua">
+                    <span class="qt-sao">★</span>
+                    <span class="phu-sp" th:text="${#strings.replace(#numbers.formatDecimal(sp.diemDanhGia, 1, 1), '.', ',')}">0</span>
+                </td>
+                <td><span class="nhan-tt" th:classappend="${sp.trangThai.css}" th:text="${sp.trangThai.moTa}">Đang bán</span></td>
+                <td class="phai">
+                    <a th:href="@{/quan-tri/san-pham/{id}(id=${sp.id})}" class="nut nut-vien nut-nho">Sửa</a>
+                </td>
+            </tr>
+            <tr th:if="${dsSp.totalElements == 0}">
+                <td colspan="8" class="trong">Không tìm thấy sản phẩm nào</td>
+            </tr>
+            </tbody>
+        </table>
+        <div style="padding:14px 18px" th:if="${tongTrang > 1}">
+            <div th:replace="~{fragments/phan-trang :: thanh(${urlPhanTrang}, ${trangHienTai}, ${tongTrang})}"></div>
+        </div>
+    </div>
+</div>
+<div th:replace="~{fragments/qt-layout :: scriptQt}"></div>
+</body>
+</html>

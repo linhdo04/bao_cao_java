@@ -1,0 +1,34 @@
+
+digraph seq {
+  graph [rankdir=TB, fontname="Arial Unicode MS", fontsize=11, bgcolor="white",
+         nodesep=0.55, ranksep=0.30, pad=0.25];
+  node  [fontname="Arial Unicode MS", fontsize=10, shape=box, style="filled,rounded",
+         fillcolor="#DCEAF7", color="#1F4E79", width=1.5, height=0.5, penwidth=1.2];
+  edge  [fontname="Arial Unicode MS", fontsize=9, color="#333333", penwidth=1.1, arrowsize=0.6];
+
+  kh [label="Khách\nhàng", fillcolor="#E8E8E8", color="#555555"];
+  dh [label="DonHang\nController", fillcolor="#FADFB8", color="#7B3F00"];
+  sv [label="DonHang\nService", fillcolor="#FADFB8", color="#7B3F00"];
+  kho [label="TonKho\nService", fillcolor="#FADFB8", color="#7B3F00"];
+  gg [label="MaGiamGia\nService", fillcolor="#FADFB8", color="#7B3F00"];
+  rp [label="DonHang\nRepository", fillcolor="#DCEBC8", color="#3B5323"];
+  db [label="MySQL\ntra_olong_db", fillcolor="#DCEBC8", color="#3B5323"];
+
+  { rank=same; kh; dh; sv; kho; gg; rp; db; }
+
+  kh -> dh [label="1: POST /dat-hang"];
+  dh -> sv [label="2: taoDonHang(gioHang, diaChi)"];
+  sv -> kho [label="3: kiemTraTonKho(bienThe, soLuong)"];
+  kho -> rp [label="4: sumSoLuongTon()", style=dashed];
+  kho -> sv [label="5: đủ hàng / báo lỗi", style=dashed];
+  sv -> gg [label="6: tinhGiamGia(ma, tongTien)"];
+  gg -> sv [label="7: số tiền giảm", style=dashed];
+  sv -> rp [label="8: save(donHang)"];
+  rp -> db [label="9: INSERT don_hang"];
+  rp -> db [label="10: INSERT chi_tiet_don_hang"];
+  rp -> db [label="11: UPDATE bien_the_san_pham"];
+  db -> rp [label="12: OK", style=dashed];
+  rp -> sv [label="13: DonHang", style=dashed];
+  sv -> dh [label="14: DonHang", style=dashed];
+  dh -> kh [label="15: redirect trang xác nhận", style=dashed];
+}

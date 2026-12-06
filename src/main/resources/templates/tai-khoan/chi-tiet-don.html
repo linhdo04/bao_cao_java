@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="vi">
+<head th:replace="~{fragments/layout :: head('Chi tiết đơn hàng')}"></head>
+<body>
+<div th:replace="~{fragments/icon :: sprite}"></div>
+<div th:replace="~{fragments/layout :: thanhTren}"></div>
+<header th:replace="~{fragments/layout :: dauTrang}"></header>
+
+<main class="than-trang">
+    <div class="khung">
+        <div class="duong-dan">
+            <a th:href="@{/tai-khoan}">Tài khoản</a><span>/</span>
+            <a th:href="@{/tai-khoan/don-hang}">Đơn hàng</a><span>/</span>
+            <span th:text="${don.maDonHang}">Mã</span>
+        </div>
+
+        <div class="thong-bao ok tu-an" th:if="${thongBao != null}" th:text="${thongBao}"></div>
+        <div class="thong-bao loi tu-an" th:if="${loi != null}" th:text="${loi}"></div>
+
+        <div class="hang-giua" style="margin-bottom:18px">
+            <h1 class="tieu-de-trang" style="margin:0" th:text="'Đơn ' + ${don.maDonHang}">Đơn</h1>
+            <span class="nhan-tt"
+                  th:classappend="${'tt-' + #strings.toLowerCase(#strings.replace(don.trangThai.name(), '_', '-'))}"
+                  th:text="${don.trangThai.moTa}">Trạng thái</span>
+        </div>
+
+        <div class="luoi-gio">
+            <div>
+                <div class="hop">
+                    <h4>Sản phẩm</h4>
+                    <div class="cuon-ngang"><table class="bang">
+                        <thead>
+                        <tr><th>Sản phẩm</th><th>Đơn giá</th><th>SL</th><th style="text-align:right">Thành tiền</th></tr>
+                        </thead>
+                        <tbody>
+                        <tr th:each="d : ${dsDong}">
+                            <td>
+                                <div style="font-weight:600" th:text="${d.tenSanPham}">Tên</div>
+                                <div class="phu" th:text="${d.tenBienThe} + ' · ' + ${d.maSku}">Quy cách</div>
+                            </td>
+                            <td th:text="${hamTien.apply(d.donGia)}">0 đ</td>
+                            <td th:text="${d.soLuong}">1</td>
+                            <td style="text-align:right"
+                                th:text="${hamTien.apply(d.thanhTien)}">0 đ</td>
+                        </tr>
+                        </tbody>
+                    </table></div>
+                </div>
+
+                <div class="hop">
+                    <h4>Diễn biến đơn hàng</h4>
+                    <ul class="dong-thoi-gian">
+                        <li th:each="ls, st : ${dsLichSu}" th:classappend="${st.last} ? 'moi'">
+                            <div class="ten-tt" th:text="${nhanTrangThaiDon.apply(ls.trangThaiMoi)}">Trạng thái</div>
+                            <div class="tg" th:text="${#temporals.format(ls.thoiGian, 'dd/MM/yyyy HH:mm')}">-</div>
+                            <div class="phu" th:if="${ls.ghiChu != null}" th:text="${ls.ghiChu}">Ghi chú</div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <aside class="hop tong-don">
+                <h3>Thông tin đơn</h3>
+                <div class="dong-tien"><span>Ngày đặt</span>
+                    <span th:text="${#temporals.format(don.ngayDat, 'dd/MM/yyyy HH:mm')}">-</span></div>
+                <div class="dong-tien"><span>Người nhận</span><span th:text="${don.tenNguoiNhan}">-</span></div>
+                <div class="dong-tien"><span>Điện thoại</span><span th:text="${don.soDienThoaiNhan}">-</span></div>
+                <div class="dong-tien"><span>Tạm tính</span>
+                    <span th:text="${hamTien.apply(don.tongTienHang)}">-</span></div>
+                <div class="dong-tien" th:if="${don.tienGiamGia != null and don.tienGiamGia.signum() > 0}">
+                    <span>Giảm giá</span>
+                    <span class="giam" th:text="'-' + ${hamTien.apply(don.tienGiamGia)}">-</span>
+                </div>
+                <div class="dong-tien"><span>Vận chuyển</span>
+                    <span th:text="${hamTien.apply(don.phiVanChuyen)}">-</span></div>
+                <div class="dong-tien tong"><span>Tổng cộng</span>
+                    <span th:text="${hamTien.apply(don.tongThanhToan)}">-</span></div>
+
+                <div class="phu" style="margin-top:12px">
+                    Giao đến: <span th:text="${don.diaChiGiao}">Địa chỉ</span>
+                </div>
+                <div class="phu" th:if="${don.ghiChu != null}" style="margin-top:8px">
+                    Ghi chú: <span th:text="${don.ghiChu}">-</span>
+                </div>
+
+                <form th:if="${coTheHuy}" th:action="@{/tai-khoan/don-hang/{id}/huy(id=${don.id})}"
+                      method="post" data-xac-nhan="Huỷ đơn hàng này?" style="margin-top:16px">
+                    <button type="submit" class="nut nut-vien nut-day">Huỷ đơn hàng</button>
+                </form>
+                <a th:href="@{/tai-khoan/don-hang}" class="nut nut-vien nut-day" style="margin-top:10px">Quay lại danh sách</a>
+            </aside>
+        </div>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: chanTrang}"></footer>
+<div th:replace="~{fragments/layout :: script}"></div>
+</body>
+</html>

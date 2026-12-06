@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:fragment="headQt(tieuDe)">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${tieuDe} + ' — Quản trị Trà Olong'">Quản trị Trà Olong</title>
+    <link rel="stylesheet" th:href="@{/css/fonts.css}">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="stylesheet" th:href="@{/css/quan-tri.css}">
+</head>
+<body class="qt">
+
+<aside th:fragment="thanhBen" class="qt-thanh-ben">
+    <!-- Bộ biểu tượng: mọi trang quản trị đều chèn thanh bên nên đặt ở đây là đủ.
+         Trước đây nó nằm rời trong tệp này nên không trang nào nhận được, khiến
+         mọi <use href="#i-..."> hiện ra trống. -->
+    <div th:replace="~{fragments/icon :: sprite}"></div>
+
+    <a th:href="@{/}" class="qt-logo">
+        <div class="bieu-tuong">ÔL</div>
+        <div class="ten">Trà <span>Olong</span>
+            <small>Bảng quản trị</small>
+        </div>
+    </a>
+    <nav class="qt-menu">
+        <a th:href="@{/quan-tri}" th:classappend="${maQT == 'tong-quan'} ? 'dang-chon'">
+            <svg class="ic" aria-hidden="true"><use href="#i-bang"/></svg>Tổng quan</a>
+        <a th:href="@{/quan-tri/don-hang}" th:classappend="${maQT == 'don-hang'} ? 'dang-chon'">
+            <svg class="ic" aria-hidden="true"><use href="#i-hop"/></svg>Đơn hàng</a>
+        <a th:href="@{/quan-tri/san-pham}" th:classappend="${maQT == 'san-pham'} ? 'dang-chon'">
+            <svg class="ic" aria-hidden="true"><use href="#i-la"/></svg>Sản phẩm</a>
+        <a th:href="@{/quan-tri/bai-viet}" th:classappend="${maQT == 'bai-viet'} ? 'dang-chon'">
+            <svg class="ic" aria-hidden="true"><use href="#i-bai"/></svg>Bài viết</a>
+        <a th:href="@{/quan-tri/hinh-anh}" th:classappend="${maQT == 'hinh-anh'} ? 'dang-chon'">
+            <svg class="ic" aria-hidden="true"><use href="#i-anh"/></svg>Hình ảnh</a>
+        <a th:href="@{/quan-tri/danh-gia}" th:classappend="${maQT == 'danh-gia'} ? 'dang-chon'">
+            <svg class="ic" aria-hidden="true"><use href="#i-sao"/></svg>Đánh giá</a>
+        <a th:href="@{/quan-tri/lien-he}" th:classappend="${maQT == 'lien-he'} ? 'dang-chon'">
+            <svg class="ic" aria-hidden="true"><use href="#i-thu"/></svg>Liên hệ</a>
+        <a th:href="@{/quan-tri/nguoi-dung}" th:classappend="${maQT == 'nguoi-dung'} ? 'dang-chon'">
+            <svg class="ic" aria-hidden="true"><use href="#i-nguoi"/></svg>Người dùng</a>
+    </nav>
+    <div class="qt-thanh-ben-duoi">
+        <a th:href="@{/}"><svg class="ic" aria-hidden="true"><use href="#i-trai"/></svg>Về trang bán hàng</a>
+        <form th:action="@{/dang-xuat}" method="post"><button type="submit">Đăng xuất</button></form>
+    </div>
+</aside>
+
+<header th:fragment="dauQt(tieuDe)" class="qt-dau">
+    <div>
+        <h1 th:text="${tieuDe}">Tiêu đề</h1>
+        <div class="qt-duong-dan"><a th:href="@{/quan-tri}">Quản trị</a> / <span th:text="${tieuDe}"></span></div>
+    </div>
+    <div class="qt-dau-phai">
+        <a th:href="@{/}" class="nut nut-vien nut-nho" target="_blank">Xem website</a>
+        <div class="qt-nguoi-dung">
+            <div class="qt-avatar">
+                <img th:if="${nguoiDungHienTai != null and nguoiDungHienTai.anhDaiDien != null}"
+                     th:src="@{${nguoiDungHienTai.anhDaiDien}}" th:alt="${nguoiDungHienTai.hoTen}">
+                <span th:if="${nguoiDungHienTai == null or nguoiDungHienTai.anhDaiDien == null}"
+                      th:text="${nguoiDungHienTai != null ? #strings.substring(nguoiDungHienTai.hoTen, 0, 1) : 'A'}">A</span>
+            </div>
+            <div>
+                <div class="qt-ten" th:text="${nguoiDungHienTai != null ? nguoiDungHienTai.hoTen : 'Quản trị'}">Quản trị</div>
+                <div class="qt-vai"
+                     th:text="${nguoiDungHienTai != null and nguoiDungHienTai.vaiTro != null ? nguoiDungHienTai.vaiTro.tenVaiTro : 'Quản trị viên'}">Quản trị viên</div>
+            </div>
+        </div>
+    </div>
+</header>
+
+<div th:fragment="thongBao">
+    <div class="thong-bao ok tu-an" th:if="${thongBao}" th:text="${thongBao}"></div>
+    <div class="thong-bao loi tu-an" th:if="${loi}" th:text="${loi}"></div>
+</div>
+
+<div th:fragment="scriptQt">
+    <script th:src="@{/js/main.js}"></script>
+</div>
+
+</body>
+</html>

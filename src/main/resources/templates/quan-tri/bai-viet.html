@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="vi">
+<head th:replace="~{fragments/qt-layout :: headQt('Bài viết')}"></head>
+<body class="qt">
+<aside th:replace="~{fragments/qt-layout :: thanhBen}"></aside>
+<div class="qt-noi-dung">
+    <header th:replace="~{fragments/qt-layout :: dauQt('Bài viết')}"></header>
+    <div th:replace="~{fragments/qt-layout :: thongBao}"></div>
+
+    <div class="qt-the-bang">
+        <div class="qt-dau-bang">
+            <h2>Danh sách bài viết</h2>
+            <div class="cum-phai">
+                <span class="phu" th:text="${dsBv.totalElements} + ' bài'">0 bài</span>
+                <a th:href="@{/quan-tri/bai-viet/tao-moi}" class="nut nut-chinh nut-nho">
+                    <svg class="ic" aria-hidden="true"><use href="#i-them"/></svg> Thêm bài viết
+                </a>
+            </div>
+        </div>
+        <table class="bang-qt">
+            <thead>
+            <tr><th>Tiêu đề</th><th>Danh mục</th><th>Tác giả</th><th class="giua">Lượt xem</th><th>Ngày đăng</th><th>Trạng thái</th><th></th></tr>
+            </thead>
+            <tbody>
+            <tr th:each="bv : ${dsBv.content}">
+                <td>
+                    <div class="ten-sp" th:text="${bv.tieuDe}">Tiêu đề</div>
+                    <div class="phu-sp" th:text="'/bai-viet/' + ${bv.slug}">slug</div>
+                </td>
+                <td th:text="${bv.danhMucBaiViet != null} ? ${bv.danhMucBaiViet.ten} : '—'">Danh mục</td>
+                <td th:text="${bv.tacGia != null} ? ${bv.tacGia.hoTen} : '—'">Tác giả</td>
+                <td class="giua" th:text="${bv.luotXem}">0</td>
+                <td th:text="${bv.ngayDang != null} ? ${#temporals.format(bv.ngayDang, 'dd/MM/yyyy')} : '—'">—</td>
+                <td><span class="nhan-tt" th:classappend="${bv.trangThai.css}" th:text="${bv.trangThai.moTa}">Đã đăng</span></td>
+                <td class="phai">
+                    <form th:action="@{/quan-tri/bai-viet/{id}/trang-thai(id=${bv.id})}" method="post" style="display:flex;gap:6px">
+                        <select name="trangThai" style="padding:6px;border:1px solid #dde4d5;border-radius:7px;font-size:.8rem">
+                            <option th:each="t : ${T(vn.olongtra.entity.TrangThaiBaiViet).values()}"
+                                    th:value="${t.name()}" th:text="${t.moTa}"
+                                    th:selected="${t.name() == bv.trangThai.name()}">Đã đăng</option>
+                        </select>
+                        <button type="submit" class="nut nut-vien nut-nho">Lưu</button>
+                    </form>
+                    <a th:href="@{/quan-tri/bai-viet/{id}/sua(id=${bv.id})}"
+                       class="nut nut-vien nut-nho" title="Sửa bài viết">
+                        <svg class="ic" aria-hidden="true"><use href="#i-but"/></svg>
+                    </a>
+                </td>
+            </tr>
+            <tr th:if="${dsBv.totalElements == 0}"><td colspan="7" class="trong">Chưa có bài viết nào</td></tr>
+            </tbody>
+        </table>
+        <div style="padding:14px 18px" th:if="${tongTrang > 1}">
+            <div th:replace="~{fragments/phan-trang :: thanh(${urlPhanTrang}, ${trangHienTai}, ${tongTrang})}"></div>
+        </div>
+    </div>
+</div>
+<div th:replace="~{fragments/qt-layout :: scriptQt}"></div>
+</body>
+</html>

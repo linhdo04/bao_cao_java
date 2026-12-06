@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="vi">
+<head th:replace="~{fragments/layout :: head(${sp.tenSanPham})}"></head>
+<body>
+<div th:replace="~{fragments/icon :: sprite}"></div>
+<div th:replace="~{fragments/layout :: thanhTren}"></div>
+<header th:replace="~{fragments/layout :: dauTrang}"></header>
+
+<main class="than-trang">
+    <div class="khung">
+        <div class="duong-dan">
+            <a th:href="@{/}">Trang chủ</a><span>/</span>
+            <a th:href="@{/san-pham}">Sản phẩm</a><span>/</span>
+            <a th:if="${sp.danhMuc != null}" th:href="@{/san-pham(danh-muc=${sp.danhMuc.slug})}"
+               th:text="${sp.danhMuc.tenDanhMuc}">Danh mục</a>
+            <span th:if="${sp.danhMuc != null}">/</span>
+            <span th:text="${sp.tenSanPham}">Tên sản phẩm</span>
+        </div>
+
+        <div class="thong-bao ok" th:if="${thongBao != null}" th:text="${thongBao}"></div>
+        <div class="thong-bao loi" th:if="${loi != null}" th:text="${loi}"></div>
+
+        <div class="chi-tiet">
+            <!-- THƯ VIỆN ẢNH -->
+            <div class="thu-vien-anh">
+                <div class="anh-lon">
+                    <img id="anh-lon" data-anh-lon th:src="@{${anhChinh}}" th:alt="${sp.tenSanPham}">
+                </div>
+                <div class="ds-anh-nho" th:if="${#lists.size(dsHinhAnh) > 1}">
+                    <a th:each="ha : ${dsHinhAnh}" href="javascript:void(0)"
+                       th:attr="data-anh=@{${ha.duongDan}}">
+                        <img th:src="@{${ha.duongDan}}" th:alt="${ha.altText}">
+                    </a>
+                </div>
+            </div>
+
+            <!-- THÔNG TIN -->
+            <div class="thong-tin-sp">
+                <div class="danh-muc-sp" th:text="${sp.thuongHieu != null} ? ${sp.thuongHieu.tenThuongHieu} : 'Trà Olong'">Thương hiệu</div>
+                <h1 th:text="${sp.tenSanPham}">Tên sản phẩm</h1>
+
+                <div class="dong-sao">
+                    <span class="sao" th:if="${#lists.size(dsDanhGia) > 0}"
+                          th:text="${#strings.replace(#numbers.formatDecimal(sp.diemDanhGia, 1, 1), '.', ',')}">4.8</span>
+                    <span th:if="${#lists.size(dsDanhGia) > 0}"
+                          th:text="'(' + ${#lists.size(dsDanhGia)} + ' đánh giá)'">(0 đánh giá)</span>
+                    <span th:if="${#lists.size(dsDanhGia) == 0}">Chưa có đánh giá</span>
+                    <span th:if="${sp.maSanPham != null}" th:text="'· Mã ' + ${sp.maSanPham}">· Mã</span>
+                </div>
+
+                <div class="dong-gia">
+                    <span class="gia-lon" id="gia-hien-thi"
+                          th:text="${hamTien.apply(dsBienThe.isEmpty() ? sp.giaNiemYet : dsBienThe.get(0).giaBan)}">0 đ</span>
+                    <span class="gia-goc" th:if="${!dsBienThe.isEmpty() and dsBienThe.get(0).giaKhuyenMai != null}"
+                          th:text="${hamTien.apply(dsBienThe.get(0).giaBan)}">0 đ</span>
+                    <span class="giam" th:if="${!dsBienThe.isEmpty() and dsBienThe.get(0).giaKhuyenMai != null}"
+                          th:text="'-' + ${T(vn.olongtra.entity.BienTheSanPhamNghiepVu).phanTramGiam(dsBienThe.get(0))} + '%'">-10%</span>
+                </div>
+
+                <p class="mo-ta-ngan" th:text="${sp.moTaNgan}">Mô tả ngắn</p>
+
+                <table class="bang-thong-so">
+                    <tr th:if="${sp.xuatXu != null}"><th>Xuất xứ</th><td th:text="${sp.xuatXu}">-</td></tr>
+                    <tr th:if="${sp.thanhPhan != null}"><th>Thành phần</th><td th:text="${sp.thanhPhan}">-</td></tr>
+                    <tr th:if="${sp.huongVi != null}"><th>Hương vị</th><td th:text="${sp.huongVi}">-</td></tr>
+                    <tr th:if="${sp.quyCachDongGoi != null}"><th>Quy cách</th><td th:text="${sp.quyCachDongGoi}">-</td></tr>
+                    <tr th:if="${sp.nhietDoPha != null}"><th>Nhiệt độ pha</th><td th:text="${sp.nhietDoPha}">-</td></tr>
+                    <tr th:if="${sp.huongDanBaoQuan != null}"><th>Bảo quản</th><td th:text="${sp.huongDanBaoQuan}">-</td></tr>
+                </table>
+
+                <form th:action="@{/gio-hang/them}" method="post">
+                    <input type="hidden" name="sanPhamId" th:value="${sp.id}">
+                    <div class="chon-bien-the">
+                        <div class="nhan-nhom">Chọn quy cách</div>
+                        <div class="ds-bien-the">
+                            <label th:each="bt, st : ${dsBienThe}"
+                                   th:classappend="${bt.soLuongTon == null or bt.soLuongTon == 0} ? 'het'">
+                                <input type="radio" name="bienTheId" th:value="${bt.id}"
+                                       th:checked="${st.index == 0}"
+                                       th:disabled="${bt.soLuongTon == null or bt.soLuongTon == 0}"
+                                       th:attr="data-gia=${hamTien.apply(bt.giaKhuyenMai != null ? bt.giaKhuyenMai : bt.giaBan)},
+                                                data-giagoc=${hamTien.apply(bt.giaBan)},
+                                                data-ton=${bt.soLuongTon}">
+                                <span th:text="${bt.tenBienThe}">Quy cách</span>
+                                <span class="gia-nho"
+                                      th:text="${hamTien.apply(bt.giaKhuyenMai != null ? bt.giaKhuyenMai : bt.giaBan)}">0 đ</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="khu-mua">
+                        <div class="so-luong">
+                            <button type="button" data-giam aria-label="Giảm">&minus;</button>
+                            <input type="number" name="soLuong" value="1" min="1" max="99" aria-label="Số lượng">
+                            <button type="button" data-tang aria-label="Tăng">+</button>
+                        </div>
+                        <button type="submit" class="nut nut-chinh nut-to"
+                                th:disabled="${dsBienThe.isEmpty()}"
+                                th:text="${dsBienThe.isEmpty()} ? 'Tạm hết hàng' : 'Thêm vào giỏ'">Thêm vào giỏ</button>
+                    </div>
+                </form>
+
+                <div class="dich-vu-nho">
+                    <div>Miễn phí vận chuyển cho đơn từ 500.000 đ</div>
+                    <div>Đổi trả trong 7 ngày nếu hộp còn nguyên seal</div>
+                    <div>Giao hàng toàn quốc, 2 - 4 ngày làm việc</div>
+                    <div>Hỗ trợ 1900 6868, 8h - 21h mỗi ngày</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TABS -->
+        <div class="tab-sp">
+            <div class="dau-tab">
+                <button type="button" class="chon" data-tab="mo-ta">Mô tả sản phẩm</button>
+                <button type="button" data-tab="danh-gia">
+                    Đánh giá (<span th:text="${#lists.size(dsDanhGia)}">0</span>)
+                </button>
+                <button type="button" data-tab="van-chuyen">Vận chuyển &amp; đổi trả</button>
+            </div>
+
+            <div class="noi-dung-tab chon" id="tab-mo-ta">
+                <div class="noi-dung-sp" th:if="${sp.moTaChiTiet != null}" th:utext="${sp.moTaChiTiet}">Mô tả chi tiết</div>
+                <p th:if="${sp.moTaChiTiet == null}" th:text="${sp.moTaNgan}">Mô tả</p>
+            </div>
+
+            <div class="noi-dung-tab" id="tab-danh-gia">
+                <div class="dg-tom-tat">
+                    <div class="dg-diem-lon" th:if="${#lists.size(dsDanhGia) > 0}"
+                         th:text="${#strings.replace(#numbers.formatDecimal(sp.diemDanhGia, 1, 1), '.', ',')}">4.8</div>
+                    <div class="dg-diem-lon" th:if="${#lists.size(dsDanhGia) == 0}">—</div>
+                    <div>
+                        <div class="sao" th:text="${#strings.replace(#numbers.formatDecimal(sp.diemDanhGia, 1, 1), '.', ',')} + ' trên 5'">4.8 trên 5</div>
+                        <div class="phu" th:text="${#lists.size(dsDanhGia)} + ' khách hàng đã đánh giá sản phẩm này'">0 khách hàng đã đánh giá</div>
+                    </div>
+                </div>
+
+                <div class="trong" th:if="${#lists.isEmpty(dsDanhGia)}">
+                    <p>Chưa có đánh giá nào được duyệt cho sản phẩm này.</p>
+                </div>
+
+                <div class="dg-item" th:each="dg : ${dsDanhGia}">
+                    <div class="dg-dau">
+                        <div class="dg-avatar" th:text="${#strings.substring(dg.nguoiDung.hoTen, 0, 1)}">A</div>
+                        <div>
+                            <div class="dg-ten" th:text="${dg.nguoiDung.hoTen}">Tên</div>
+                            <div class="dg-ngay">
+                                <span class="sao" th:text="${dg.diem} + '/5'">5/5</span>
+                                <span th:text="' · ' + ${#temporals.format(dg.ngayTao, 'dd/MM/yyyy')}"> · 01/01/2026</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="dg-tieu-de" th:if="${dg.tieuDe != null}" th:text="${dg.tieuDe}">Tiêu đề</div>
+                    <p class="dg-noi-dung" th:text="${dg.noiDung}">Nội dung</p>
+                </div>
+
+                <div class="hop" style="margin-top:22px">
+                    <h4>Viết đánh giá của bạn</h4>
+                    <p class="phu" th:if="${nguoiDungHienTai == null}">
+                        Vui lòng <a th:href="@{/dang-nhap}">đăng nhập</a> để gửi đánh giá.
+                    </p>
+                    <form th:if="${nguoiDungHienTai != null}" th:action="@{/danh-gia}" method="post">
+                        <input type="hidden" name="sanPhamId" th:value="${sp.id}">
+                        <div class="form-nhom">
+                            <label>Chấm điểm</label>
+                            <select name="diem" required>
+                                <option value="5">5 - Rất hài lòng</option>
+                                <option value="4">4 - Hài lòng</option>
+                                <option value="3">3 - Bình thường</option>
+                                <option value="2">2 - Chưa hài lòng</option>
+                                <option value="1">1 - Không hài lòng</option>
+                            </select>
+                        </div>
+                        <div class="form-nhom">
+                            <label>Tiêu đề</label>
+                            <input type="text" name="tieuDe" maxlength="200" placeholder="Ví dụ: Hương thơm rất tự nhiên">
+                        </div>
+                        <div class="form-nhom">
+                            <label>Nội dung</label>
+                            <textarea name="noiDung" rows="4" required maxlength="1000"
+                                      placeholder="Cảm nhận của bạn về hương vị, màu nước, cách đóng gói..."></textarea>
+                        </div>
+                        <button type="submit" class="nut nut-chinh">Gửi đánh giá</button>
+                        <span class="phu">Đánh giá sẽ hiển thị sau khi được duyệt.</span>
+                    </form>
+                </div>
+            </div>
+
+            <div class="noi-dung-tab" id="tab-van-chuyen">
+                <h4>Chính sách vận chuyển</h4>
+                <ul>
+                    <li>Miễn phí vận chuyển cho đơn hàng từ 500.000 đ.</li>
+                    <li>Đơn dưới 500.000 đ phí cố định 30.000 đ toàn quốc.</li>
+                    <li>Nội thành Hà Nội và TP.HCM: 1 - 2 ngày. Các tỉnh khác: 2 - 4 ngày làm việc.</li>
+                    <li>Thanh toán khi nhận hàng (COD), chuyển khoản hoặc ví điện tử.</li>
+                </ul>
+                <h4 style="margin-top:18px">Chính sách đổi trả</h4>
+                <ul>
+                    <li>Đổi trả trong 7 ngày kể từ khi nhận hàng.</li>
+                    <li>Hộp trà còn nguyên seal, chưa bóc.</li>
+                    <li>Liên hệ 1900 6868 hoặc gửi yêu cầu qua trang Liên hệ.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- LIÊN QUAN -->
+        <section class="muc" th:if="${!#lists.isEmpty(dsLienQuan)}">
+            <div class="muc-dau">
+                <div>
+                    <h2>Sản phẩm cùng dòng</h2>
+                    <p>Những lựa chọn khác trong cùng danh mục.</p>
+                </div>
+                <a th:href="@{/san-pham(danh-muc=${sp.danhMuc != null} ? ${sp.danhMuc.slug} : '')}" class="nut nut-vien">Xem tất cả</a>
+            </div>
+            <div class="luoi luoi-4">
+                <div class="the-sp" th:each="lq : ${dsLienQuan}">
+                    <a th:href="@{/san-pham/{slug}(slug=${lq.slug})}" class="khung-anh">
+                        <img th:src="@{${lq.anhChinh}}" th:alt="${lq.tenSanPham}" loading="lazy">
+                        <span class="nhan-giam" th:if="${lq.phanTramGiam > 0}" th:text="'-' + ${lq.phanTramGiam} + '%'">-10%</span>
+                    </a>
+                    <div class="than">
+                        <div class="danh-muc" th:text="${lq.tenThuongHieu}">Thương hiệu</div>
+                        <div class="ten"><a th:href="@{/san-pham/{slug}(slug=${lq.slug})}" th:text="${lq.tenSanPham}">Tên</a></div>
+                        <div class="day">
+                            <div class="gia">
+                                <span th:text="${hamTien.apply(lq.giaHienThi())}">0 đ</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: chanTrang}"></footer>
+<div th:replace="~{fragments/layout :: script}"></div>
+<script th:inline="javascript">
+    // Đổi ảnh lớn khi bấm ảnh nhỏ
+    document.querySelectorAll('[data-anh]').forEach(function (a) {
+        a.addEventListener('click', function () {
+            document.getElementById('anh-lon').src = a.dataset.anh;
+        });
+    });
+
+    // Chuyển tab
+    document.querySelectorAll('[data-tab]').forEach(function (nut) {
+        nut.addEventListener('click', function () {
+            document.querySelectorAll('[data-tab]').forEach(function (n) { n.classList.remove('chon'); });
+            document.querySelectorAll('.noi-dung-tab').forEach(function (t) { t.classList.remove('chon'); });
+            nut.classList.add('chon');
+            document.getElementById('tab-' + nut.dataset.tab).classList.add('chon');
+        });
+    });
+
+    // Cập nhật giá và giới hạn số lượng theo quy cách được chọn
+    var oGia = document.getElementById('gia-hien-thi');
+    var oSoLuong = document.querySelector('.so-luong input');
+    document.querySelectorAll('input[name="bienTheId"]').forEach(function (r) {
+        r.addEventListener('change', function () {
+            if (oGia && r.dataset.gia) oGia.textContent = r.dataset.gia + ' đ';
+            if (oSoLuong && r.dataset.ton) oSoLuong.max = r.dataset.ton;
+        });
+    });
+</script>
+</body>
+</html>

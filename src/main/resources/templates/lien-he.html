@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="vi">
+<head th:replace="~{fragments/layout :: head('Liên hệ')}"></head>
+<body>
+<div th:replace="~{fragments/icon :: sprite}"></div>
+<div th:replace="~{fragments/layout :: thanhTren}"></div>
+<header th:replace="~{fragments/layout :: dauTrang}"></header>
+
+<main class="than-trang">
+    <div class="dai-banner ngan">
+        <div class="khung">
+            <span class="nhan">Kết nối</span>
+            <h1>Liên hệ Trà Olong</h1>
+            <p>Đặt hàng số lượng lớn, hỏi về sản phẩm hay góp ý dịch vụ — chúng tôi luôn lắng nghe.</p>
+        </div>
+    </div>
+
+    <div class="khung">
+        <div class="duong-dan">
+            <a th:href="@{/}">Trang chủ</a><span>/</span><span>Liên hệ</span>
+        </div>
+
+        <div class="thong-bao ok tu-an" th:if="${thongBao != null}" th:text="${thongBao}"></div>
+        <div class="thong-bao loi" th:if="${loi != null}" th:text="${loi}"></div>
+
+        <div class="luoi-lien-he">
+            <div class="hop">
+                <h3>Gửi lời nhắn</h3>
+                <form th:action="@{/lien-he}" method="post">
+                    <div class="form-hai-cot">
+                        <div class="form-nhom">
+                            <label for="hoTen">Họ và tên <span class="bat-buoc">*</span></label>
+                            <input type="text" id="hoTen" name="hoTen" required
+                                   th:value="${nguoiDungHienTai != null} ? ${nguoiDungHienTai.hoTen} : ''">
+                        </div>
+                        <div class="form-nhom">
+                            <label for="email">Email <span class="bat-buoc">*</span></label>
+                            <input type="email" id="email" name="email" required
+                                   th:value="${nguoiDungHienTai != null} ? ${nguoiDungHienTai.email} : ''">
+                        </div>
+                    </div>
+                    <div class="form-hai-cot">
+                        <div class="form-nhom">
+                            <label for="soDienThoai">Số điện thoại</label>
+                            <input type="tel" id="soDienThoai" name="soDienThoai" pattern="0[0-9]{9,10}"
+                                   th:value="${nguoiDungHienTai != null} ? ${nguoiDungHienTai.soDienThoai} : ''">
+                        </div>
+                        <div class="form-nhom">
+                            <label for="chuDe">Chủ đề <span class="bat-buoc">*</span></label>
+                            <select id="chuDe" name="chuDe" required>
+                                <option value="Hỏi về sản phẩm">Hỏi về sản phẩm</option>
+                                <option value="Đặt hàng số lượng lớn">Đặt hàng số lượng lớn</option>
+                                <option value="Hộp quà doanh nghiệp">Hộp quà doanh nghiệp</option>
+                                <option value="Hỗ trợ đơn hàng">Hỗ trợ đơn hàng</option>
+                                <option value="Hợp tác phân phối">Hợp tác phân phối</option>
+                                <option value="Góp ý dịch vụ">Góp ý dịch vụ</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-nhom">
+                        <label for="noiDung">Nội dung <span class="bat-buoc">*</span></label>
+                        <textarea id="noiDung" name="noiDung" rows="5" required
+                                  placeholder="Bạn cần chúng tôi hỗ trợ điều gì?"></textarea>
+                    </div>
+                    <button type="submit" class="nut nut-chinh nut-to">Gửi yêu cầu</button>
+                </form>
+            </div>
+
+            <aside class="the-lien-he">
+                <div class="o-lien-he">
+                    <div class="bieu-tuong-nho"><svg class="ic" aria-hidden="true"><use href="#i-ghim"/></svg></div>
+                    <h4>Showroom Hà Nội</h4>
+                    <p>128 Hoàng Diệu, quận Ba Đình<br>Mở cửa 8:00 - 21:00 hằng ngày</p>
+                </div>
+                <div class="o-lien-he">
+                    <div class="bieu-tuong-nho"><svg class="ic" aria-hidden="true"><use href="#i-ghim"/></svg></div>
+                    <h4>Hotline</h4>
+                    <p><a href="tel:19006868">1900 6868</a> — miễn phí cước<br>
+                       <a href="tel:02438686868">024 3868 6868</a> — phòng kinh doanh</p>
+                </div>
+                <div class="o-lien-he">
+                    <div class="bieu-tuong-nho"><svg class="ic" aria-hidden="true"><use href="#i-thu"/></svg></div>
+                    <h4>Email</h4>
+                    <p><a href="mailto:lienhe@olongtra.vn">lienhe@olongtra.vn</a><br>
+                       <a href="mailto:kinhdoanh@olongtra.vn">kinhdoanh@olongtra.vn</a></p>
+                </div>
+                <div class="ban-do-gia">
+                    <img th:src="@{${anhGiaoDien['lien-he-ban-do'].duongDan}}"
+                         th:alt="${anhGiaoDien['lien-he-ban-do'].altText}">
+                </div>
+            </aside>
+        </div>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: chanTrang}"></footer>
+<div th:replace="~{fragments/layout :: script}"></div>
+</body>
+</html>

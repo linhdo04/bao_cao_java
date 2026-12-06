@@ -1,0 +1,48 @@
+
+digraph usecase {
+  graph [rankdir=LR, fontname="Arial Unicode MS", fontsize=18, bgcolor="white",
+         nodesep=0.35, ranksep=0.9, pad=0.3];
+  node  [fontname="Arial Unicode MS", fontsize=15];
+  edge  [fontname="Arial Unicode MS", fontsize=13, color="#555555"];
+
+  // Actors
+  node [shape=none, fontsize=16, width=1.1];
+  KH  [label=<<TABLE BORDER="0" CELLPADDING="2">
+        <TR><TD><FONT POINT-SIZE="40">&#128100;</FONT></TD></TR>
+        <TR><TD><B>Khách hàng</B></TD></TR></TABLE>>];
+  NV  [label=<<TABLE BORDER="0" CELLPADDING="2">
+        <TR><TD><FONT POINT-SIZE="40">&#128100;</FONT></TD></TR>
+        <TR><TD><B>Nhân viên</B></TD></TR></TABLE>>];
+  QT  [label=<<TABLE BORDER="0" CELLPADDING="2">
+        <TR><TD><FONT POINT-SIZE="40">&#128100;</FONT></TD></TR>
+        <TR><TD><B>Quản trị viên</B></TD></TR></TABLE>>];
+
+  // System boundary
+  subgraph cluster_sys {
+    label=<<B>Hệ thống website Trà Olong</B>>;
+    fontsize=17; color="#2E5E3A"; style="rounded"; penwidth=2; bgcolor="#F7FBF7";
+    node [shape=ellipse, style="filled", fillcolor="#E8F4E9", color="#2E5E3A",
+          fontsize=14, width=2.4, height=0.62];
+
+    uc1 [label="Xem giới thiệu\nthương hiệu"];
+    uc2 [label="Tìm kiếm &\nlọc sản phẩm"];
+    uc3 [label="Xem chi tiết\nsản phẩm"];
+    uc4 [label="Quản lý\ngiỏ hàng"];
+    uc5 [label="Đặt hàng\n& thanh toán"];
+    uc6 [label="Đánh giá\nsản phẩm"];
+    uc7 [label="Quản lý\ntài khoản"];
+    uc8 [label="Quản lý\nđơn hàng"];
+    uc9 [label="Quản lý sản phẩm\n& danh mục"];
+    uc10 [label="Nhập kho\n& tồn kho"];
+    uc11 [label="Quản lý\nbài viết"];
+    uc12 [label="Thống kê\nbáo cáo"];
+    uc13 [label="Quản lý\nngười dùng"];
+  }
+
+  KH -> uc1; KH -> uc2; KH -> uc3; KH -> uc4;
+  KH -> uc5; KH -> uc6; KH -> uc7;
+  NV -> uc8; NV -> uc9; NV -> uc10; NV -> uc11;
+  QT -> uc9; QT -> uc12; QT -> uc13; QT -> uc8;
+
+  { rank=same; KH; NV; QT; }
+}

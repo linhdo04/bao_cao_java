@@ -1,0 +1,50 @@
+
+digraph func {
+  graph [rankdir=LR, fontname="Arial Unicode MS", fontsize=13, bgcolor="white",
+         nodesep=0.14, ranksep=0.9, pad=0.25, newrank=true];
+  node  [fontname="Arial Unicode MS", fontsize=12, shape=box, style="rounded,filled",
+         fillcolor="#EAF2FB", color="#1F4E79", penwidth=1.3, width=2.4];
+  edge  [color="#4A6B8A", penwidth=1.2, arrowhead=vee, arrowsize=0.7];
+
+  root [label="HỆ THỐNG WEBSITE\nTRÀ OLONG", fillcolor="#1F4E79",
+        fontcolor="white", width=2.8, height=0.8, penwidth=2];
+
+  subgraph cluster_kh {
+    label=<<B>Nhóm chức năng\nkhách hàng</B>>; fontsize=11; color="#2E5E3A";
+    style="rounded"; bgcolor="#F6FBF5";
+    k1 [label="Xem giới thiệu thương hiệu"];
+    k2 [label="Tìm kiếm & lọc sản phẩm"];
+    k3 [label="Xem chi tiết sản phẩm"];
+    k4 [label="Quản lý giỏ hàng"];
+    k5 [label="Đặt hàng & thanh toán"];
+    k6 [label="Quản lý tài khoản"];
+    k7 [label="Đánh giá sản phẩm"];
+    k8 [label="Xem lịch sử đơn hàng"];
+  }
+  subgraph cluster_nv {
+    label=<<B>Nhóm chức năng\nnhân viên</B>>; fontsize=11; color="#7B3F00";
+    style="rounded"; bgcolor="#FDF8F1";
+    n1 [label="Quản lý sản phẩm & danh mục"];
+    n2 [label="Nhập kho & quản lý tồn kho"];
+    n3 [label="Quản lý đơn hàng"];
+    n4 [label="Quản lý bài viết giới thiệu"];
+    n5 [label="Quản lý mã giảm giá"];
+  }
+  subgraph cluster_qt {
+    label=<<B>Nhóm chức năng\nquản trị</B>>; fontsize=11; color="#5B2C6F";
+    style="rounded"; bgcolor="#FAF5FC";
+    q1 [label="Quản lý người dùng & phân quyền"];
+    q2 [label="Thống kê, báo cáo doanh thu"];
+    q3 [label="Xem nhật ký hệ thống"];
+  }
+
+  root -> k1; root -> k2; root -> k3; root -> k4;
+  root -> k5; root -> k6; root -> k7; root -> k8;
+  root -> n1; root -> n2; root -> n3; root -> n4; root -> n5;
+  root -> q1; root -> q2; root -> q3;
+
+  edge [style=invis, weight=10];
+  k1 -> k2 -> k3 -> k4 -> k5 -> k6 -> k7 -> k8;
+  k8 -> n1 -> n2 -> n3 -> n4 -> n5;
+  n5 -> q1 -> q2 -> q3;
+}

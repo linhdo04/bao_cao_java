@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="vi">
+<head th:replace="~{fragments/layout :: head('Tài khoản')}"></head>
+<body>
+<div th:replace="~{fragments/icon :: sprite}"></div>
+<div th:replace="~{fragments/layout :: thanhTren}"></div>
+<header th:replace="~{fragments/layout :: dauTrang}"></header>
+
+<main class="than-trang">
+    <div class="khung">
+        <div class="luoi-tai-khoan">
+            <aside class="menu-tai-khoan">
+                <div class="dau-tk">
+                    <div class="avatar-tk">
+                        <img th:if="${nd.anhDaiDien != null}" th:src="@{${nd.anhDaiDien}}" th:alt="${nd.hoTen}">
+                        <span th:if="${nd.anhDaiDien == null}" th:text="${#strings.substring(nd.hoTen, 0, 1)}">A</span>
+                    </div>
+                    <div>
+                        <div class="ten-tk" th:text="${nd.hoTen}">Tên</div>
+                        <div class="phu" th:text="${nd.email}">Email</div>
+                    </div>
+                </div>
+                <nav>
+                    <a th:href="@{/tai-khoan}" class="dang-chon">Hồ sơ của tôi</a>
+                    <a th:href="@{/tai-khoan/don-hang}">Đơn hàng <span th:text="'(' + ${soDon} + ')'"></span></a>
+                    <a th:href="@{/gio-hang}">Giỏ hàng</a>
+                    <a th:href="@{/tra-cuu-don}">Tra cứu đơn</a>
+                </nav>
+            </aside>
+
+            <div>
+                <div class="thong-bao ok tu-an" th:if="${thongBao != null}" th:text="${thongBao}"></div>
+                <div class="thong-bao loi tu-an" th:if="${loi != null}" th:text="${loi}"></div>
+
+                <div class="hop">
+                    <h3>Ảnh đại diện</h3>
+                    <div class="hang-anh-dai-dien">
+                        <div class="o-anh-dai">
+                            <img th:if="${nd.anhDaiDien != null}" th:src="@{${nd.anhDaiDien}}" th:alt="${nd.hoTen}">
+                            <span class="chuoi" th:if="${nd.anhDaiDien == null}"
+                                  th:text="${#strings.substring(nd.hoTen, 0, 1)}">A</span>
+                        </div>
+                        <form style="flex:1" th:action="@{/tai-khoan/anh-dai-dien}" method="post"
+                              enctype="multipart/form-data" data-o-anh>
+                            <div class="vung-tha" data-vung-tha tabindex="0">
+                                <svg class="ic" aria-hidden="true"><use href="#i-tai-len"/></svg>
+                                <div class="chu">Kéo ảnh vào đây hoặc bấm để chọn
+                                    <small>Ảnh vuông hiển thị đẹp nhất · JPG, PNG, WEBP, GIF · tối đa 5 MB</small>
+                                </div>
+                                <input type="file" name="tep" accept="image/jpeg,image/png,image/webp,image/gif" required>
+                            </div>
+                            <div class="o-anh-xem-truoc" data-xem-truoc></div>
+                            <div class="ghi-chu" data-ghi-chu>Chưa chọn ảnh nào</div>
+                            <div class="dong-them" data-dong-keo>
+                                <button type="submit" class="nut nut-chinh nut-nho">Lưu ảnh đại diện</button>
+                            </div>
+                        </form>
+                        <form th:if="${nd.anhDaiDien != null}" th:action="@{/tai-khoan/anh-dai-dien/go}"
+                              method="post" data-xac-nhan="Gỡ ảnh đại diện hiện tại?">
+                            <button type="submit" class="nut nut-vien nut-nho">Gỡ ảnh</button>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="hop">
+                    <h3>Thông tin cá nhân</h3>
+                    <form th:action="@{/tai-khoan/ho-so}" method="post">
+                        <div class="form-hai-cot">
+                            <div class="form-nhom">
+                                <label for="hoTen">Họ và tên</label>
+                                <input type="text" id="hoTen" name="hoTen" required th:value="${nd.hoTen}">
+                            </div>
+                            <div class="form-nhom">
+                                <label for="emailHien">Email</label>
+                                <input type="email" id="emailHien" th:value="${nd.email}" disabled>
+                            </div>
+                        </div>
+                        <div class="form-hai-cot">
+                            <div class="form-nhom">
+                                <label for="soDienThoai">Số điện thoại</label>
+                                <input type="tel" id="soDienThoai" name="soDienThoai" th:value="${nd.soDienThoai}">
+                            </div>
+                            <div class="form-nhom">
+                                <label for="ngaySinh">Ngày sinh</label>
+                                <input type="date" id="ngaySinh" name="ngaySinh"
+                                       th:value="${nd.ngaySinh != null} ? ${#temporals.format(nd.ngaySinh, 'yyyy-MM-dd')} : ''">
+                            </div>
+                        </div>
+                        <div class="form-nhom">
+                            <label>Giới tính</label>
+                            <select name="gioiTinh">
+                                <option value="">-- Không chọn --</option>
+                                <option th:each="gioi : ${T(vn.olongtra.entity.GioiTinh).values()}"
+                                        th:value="${gioi}" th:text="${gioi.moTa}"
+                                        th:selected="${nd.gioiTinh != null and nd.gioiTinh == gioi}"></option>
+                            </select>
+                        </div>
+                        <button type="submit" class="nut nut-chinh">Lưu thay đổi</button>
+                    </form>
+                </div>
+
+                <div class="hop">
+                    <h3>Đổi mật khẩu</h3>
+                    <form th:action="@{/tai-khoan/doi-mat-khau}" method="post">
+                        <div class="form-nhom">
+                            <label for="matKhauCu">Mật khẩu hiện tại</label>
+                            <input type="password" id="matKhauCu" name="matKhauCu" required>
+                        </div>
+                        <div class="form-hai-cot">
+                            <div class="form-nhom">
+                                <label for="matKhauMoi">Mật khẩu mới</label>
+                                <input type="password" id="matKhauMoi" name="matKhauMoi" required minlength="8">
+                            </div>
+                            <div class="form-nhom">
+                                <label for="xacNhanMatKhau">Nhập lại mật khẩu mới</label>
+                                <input type="password" id="xacNhanMatKhau" name="xacNhanMatKhau" required minlength="8">
+                            </div>
+                        </div>
+                        <button type="submit" class="nut nut-chinh">Đổi mật khẩu</button>
+                    </form>
+                </div>
+
+                <div class="hop">
+                    <h3>Sổ địa chỉ nhận hàng</h3>
+                    <p class="phu">Địa chỉ mặc định được điền sẵn ở bước thanh toán.</p>
+
+                    <div class="ds-dia-chi" th:if="${!#lists.isEmpty(dsDiaChi)}">
+                        <div class="o-dia-chi" th:each="dc : ${dsDiaChi}">
+                            <div class="dau-dc">
+                                <strong th:text="${dc.tenNguoiNhan}">Tên</strong>
+                                <span th:text="' · ' + ${dc.soDienThoai}">SĐT</span>
+                                <span class="nhan-mac-dinh" th:if="${dc.laMacDinh}">Mặc định</span>
+                            </div>
+                            <div class="phu"
+                                 th:text="${dc.diaChiChiTiet + ', ' + dc.phuongXa + ', ' + dc.quanHuyen + ', ' + dc.tinhThanh}">Địa chỉ</div>
+                            <form th:action="@{/tai-khoan/dia-chi/xoa}" method="post" data-xac-nhan="Xoá địa chỉ này?">
+                                <input type="hidden" name="diaChiId" th:value="${dc.id}">
+                                <button type="submit" class="nut-xoa" aria-label="Xoá">&times;</button>
+                            </form>
+                        </div>
+                    </div>
+                    <p class="phu" th:if="${#lists.isEmpty(dsDiaChi)}">Bạn chưa lưu địa chỉ nào.</p>
+
+                    <details class="them-dia-chi">
+                        <summary>+ Thêm địa chỉ mới</summary>
+                        <form th:action="@{/tai-khoan/dia-chi}" method="post">
+                            <div class="form-hai-cot">
+                                <div class="form-nhom">
+                                    <label for="tenNguoiNhan">Tên người nhận</label>
+                                    <input type="text" id="tenNguoiNhan" name="tenNguoiNhan" required>
+                                </div>
+                                <div class="form-nhom">
+                                    <label for="sdtNhan">Số điện thoại</label>
+                                    <input type="tel" id="sdtNhan" name="soDienThoai" required pattern="0[0-9]{9,10}">
+                                </div>
+                            </div>
+                            <div class="form-hai-cot">
+                                <div class="form-nhom">
+                                    <label for="tinhThanh">Tỉnh / Thành</label>
+                                    <input type="text" id="tinhThanh" name="tinhThanh" required>
+                                </div>
+                                <div class="form-nhom">
+                                    <label for="quanHuyen">Quận / Huyện</label>
+                                    <input type="text" id="quanHuyen" name="quanHuyen" required>
+                                </div>
+                            </div>
+                            <div class="form-hai-cot">
+                                <div class="form-nhom">
+                                    <label for="phuongXa">Phường / Xã</label>
+                                    <input type="text" id="phuongXa" name="phuongXa" required>
+                                </div>
+                                <div class="form-nhom">
+                                    <label for="diaChiChiTiet">Địa chỉ chi tiết</label>
+                                    <input type="text" id="diaChiChiTiet" name="diaChiChiTiet" required
+                                           placeholder="Số nhà, tên đường">
+                                </div>
+                            </div>
+                            <label class="nho-check" style="margin-bottom:14px">
+                                <input type="checkbox" name="laMacDinh"> Đặt làm địa chỉ mặc định
+                            </label>
+                            <button type="submit" class="nut nut-chinh">Lưu địa chỉ</button>
+                        </form>
+                    </details>
+                </div>
+
+                <div class="hop" th:if="${!#lists.isEmpty(donMoiNhat)}">
+                    <div class="hang-giua" style="margin-bottom:14px">
+                        <h3 style="margin:0">Đơn hàng gần đây</h3>
+                        <a th:href="@{/tai-khoan/don-hang}" class="nut nut-vien nut-nho">Xem tất cả</a>
+                    </div>
+                    <div class="cuon-ngang"><table class="bang">
+                        <thead><tr><th>Mã đơn</th><th>Ngày</th><th>Tổng</th><th>Trạng thái</th></tr></thead>
+                        <tbody>
+                        <tr th:each="d : ${donMoiNhat}">
+                            <td><a th:href="@{/tai-khoan/don-hang/{id}(id=${d.id})}" th:text="${d.maDonHang}">Mã</a></td>
+                            <td th:text="${#temporals.format(d.ngayDat, 'dd/MM/yyyy')}">-</td>
+                            <td th:text="${hamTien.apply(d.tongThanhToan)}">0 đ</td>
+                            <td>
+                                <span class="nhan-tt"
+                                      th:classappend="${'tt-' + #strings.toLowerCase(#strings.replace(d.trangThai.name(), '_', '-'))}"
+                                      th:text="${d.trangThai.moTa}">Mới</span>
+                            </td>
+                        </tr>
+                        </tbody>
+                    </table></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: chanTrang}"></footer>
+<div th:replace="~{fragments/layout :: script}"></div>
+</body>
+</html>

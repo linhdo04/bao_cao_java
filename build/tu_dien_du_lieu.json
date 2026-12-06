@@ -1,0 +1,2066 @@
+{
+ "vai_tro": {
+  "mo_ta": "Lưu danh mục vai trò (phân quyền) của người dùng trong hệ thống.",
+  "comment": "Vai trò người dùng (phân quyền)",
+  "cot": [
+   {
+    "ten": "id",
+    "kieu": "int unsigned",
+    "null": "Không",
+    "khoa": "PK",
+    "mac_dinh": "",
+    "ghi_chu": "",
+    "extra": "auto_increment"
+   },
+   {
+    "ten": "ma_vai_tro",
+    "kieu": "varchar(20)",
+    "null": "Không",
+    "khoa": "UQ",
+    "mac_dinh": "",
+    "ghi_chu": "Mã vai trò: ADMIN, NHANVIEN, KHACHHANG",
+    "extra": ""
+   },
+   {
+    "ten": "ten_vai_tro",
+    "kieu": "varchar(50)",
+    "null": "Không",
+    "khoa": "",
+    "mac_dinh": "",
+    "ghi_chu": "Tên hiển thị của vai trò",
+    "extra": ""
+   },
+   {
+    "ten": "mo_ta",
+    "kieu": "varchar(255)",
+    "null": "Có",
+    "khoa": "",
+    "mac_dinh": "",
+    "ghi_chu": "Mô tả quyền hạn của vai trò",
+    "extra": ""
+   },
+   {
+    "ten": "ngay_tao",
+    "kieu": "datetime",
+    "null": "Không",
+    "khoa": "",
+    "mac_dinh": "CURRENT_TIMESTAMP",
+    "ghi_chu": "",
+    "extra": "DEFAULT_GENERATED"
+   }
+  ]
+ },
+ "nguoi_dung": {
+  "mo_ta": "Lưu tài khoản của toàn bộ người dùng: quản trị viên, nhân viên và khách hàng.",
+  "comment": "Tài khoản người dùng của website",
+  "cot": [
+   {
+    "ten": "id",
+    "kieu": "bigint unsigned",
+    "null": "Không",
+    "khoa": "PK",
+    "mac_dinh": "",
+    "ghi_chu": "",
+    "extra": "auto_increment"
+   },
+   {
+    "ten": "ho_ten",
+    "kieu": "varchar(100)",
+    "null": "Không",
+    "khoa": "",
+    "mac_dinh": "",
+    "ghi_chu": "Họ và tên đầy đủ",
+    "extra": ""
+   },
+   {
+    "ten": "email",
+    "kieu": "varchar(150)",
+    "null": "Không",
+    "khoa": "UQ",
+    "mac_dinh": "",
+    "ghi_chu": "Email đăng nhập, duy nhất",
+    "extra": ""
+   },
+   {
+    "ten": "so_dien_thoai",
+    "kieu": "varchar(15)",
+    "null": "Có",
+    "khoa": "UQ",
+    "mac_dinh": "",
+    "ghi_chu": "Số điện thoại liên hệ",
+    "extra": ""
+   },
+   {
+    "ten": "mat_khau",
+    "kieu": "varchar(255)",
+    "null": "Không",
+    "khoa": "",
+    "mac_dinh": "",
+    "ghi_chu": "Mật khẩu đã mã hoá BCrypt",
+    "extra": ""
+   },
+   {
+    "ten": "gioi_tinh",
+    "kieu": "enum('NAM','NU','KHAC')",
+    "null": "Có",
+    "khoa": "",
+    "mac_dinh": "",
+    "ghi_chu": "",
+    "extra": ""
+   },
+   {
+    "ten": "ngay_sinh",
+    "kieu": "date",
+    "null": "Có",
+    "khoa": "",
+    "mac_dinh": "",
+    "ghi_chu": "",
+    "extra": ""
+   },
+   {
+    "ten": "anh_dai_dien",
+    "kieu": "varchar(255)",
+    "null": "Có",
+    "khoa": "",
+    "mac_dinh": "",
+    "ghi_chu": "Đường dẫn ảnh đại diện",
+    "extra": ""
+   },
+   {
+    "ten": "vai_tro_id",
+    "kieu": "int unsigned",
+    "null": "Không",
+    "khoa": "FK",
+    "mac_dinh": "",
+    "ghi_chu": "FK → vai_tro.id; FK → vai_tro.id",
+    "extra": ""
+   },
+   {
+    "ten": "trang_thai",
+    "kieu": "enum('HOAT_DONG','BI_KHOA','CHO_XAC_THUC')",
+    "null": "Không",
+    "khoa": "",
+    "mac_dinh": "HOAT_DONG",
+    "ghi_chu": "",
+    "extra": ""
+   },
+   {
+    "ten": "email_da_xac_thuc",
+    "kieu": "tinyint(1)",
+    "null": "Không",
+    "khoa": "",
+    "mac_dinh": "0",
+    "ghi_chu": "",
+    "extra": ""
+   },
+   {
+    "ten": "lan_dang_nhap_cuoi",
+    "kieu": "datetime",
+    "null": "Có",
+    "khoa": "",
+    "mac_dinh": "",
+    "ghi_chu": "",
+    "extra": ""
+   },
+   {
+    "ten": "ngay_tao",
+    "kieu": "datetime",
+    "null": "Không",
+    "khoa": "",
+    "mac_dinh": "CURRENT_TIMESTAMP",
+    "ghi_chu": "",
+    "extra": "DEFAULT_GENERATED"
+   },
+   {
+    "ten": "ngay_cap_nhat",
+    "kieu": "datetime",
+    "null": "Không",
+    "khoa": "",
+    "mac_dinh": "CURRENT_TIMESTAMP",
+    "ghi_chu": "",
+    "extra": "DEFAULT_GENERATED on update CURRENT_TIMESTAMP"
+   }
+  ]
+ },
+ "dia_chi_giao_hang": {
+  "mo_ta": "Sổ địa chỉ nhận hàng của khách hàng, một khách hàng có thể có nhiều địa chỉ.",
+  "comment": "Sổ địa chỉ giao hàng của khách hàng",
+  "cot": [
+   {
+    "ten": "id",
+    "kieu": "bigint unsigned",
+    "null": "Không",
+    "khoa": "PK",
+    "mac_dinh": "",
+    "ghi_chu": "",
+    "extra": "auto_increment"
+   },
+   {
+    "ten": "nguoi_dung_id",
+    "kieu": "bigint unsigned",
+    "null": "Không",
+    "khoa": "FK",
+    "mac_dinh": "",
+    "ghi_chu": "FK → nguoi_dung.id",
+    "extra": ""
+   },
+   {
+    "ten": "ten_nguoi_nhan",
+    "kieu": "varchar(100)",
+    "null": "Không",
+    "khoa": "",
+    "mac_dinh": "",
+    "ghi_chu": "",
+    "extra": ""
+   },
+   {
+    "ten": "so_dien_thoai",
+    "kieu": "varchar(15)",
+    "null": "Không",
+    "khoa": "",
+    "mac_dinh": "",
+    "ghi_chu": "",
+    "extra": ""
+   },
+   {
+    "ten": "tinh_thanh",
+    "kieu": "varchar(100)",
+    "null": "Không",
+    "khoa": "",
+    "mac_dinh": "",
+    "ghi_chu": "Tỉnh / Thành phố",
+    "extra": ""
+   },
+   {
+    "ten": "quan_huyen",
+    "kieu": "varchar(100)",
+    "null": "Không",
+    "khoa": "",
+    "mac_dinh": "",
+    "ghi_chu": "Quận / Huyện",
+    "extra": ""
+   },
+   {
+    "ten": "phuong_xa",
+    "kieu": "varchar(100)",
+    "null": "Không",
+    "khoa": "",
+    "mac_dinh": "",
+    "ghi_chu": "Phường / Xã",
+    "extra": ""
+   },
+   {
+    "ten": "dia_chi_chi_tiet",
+    "kieu": "varchar(255)",
+    "null": "Không",
+    "khoa": "",
+    "mac_dinh": "",
+    "ghi_chu": "Số nhà, tên đường",
+    "extra": ""
+   },
+   {
+    "ten": "la_mac_dinh",
+    "kieu": "tinyint(1)",
+    "null": "Không",
+    "khoa": "",
+    "mac_dinh": "0",
+    "ghi_chu": "",
+    "extra": ""
+   },
+   {
+    "ten": "ngay_tao",
+    "kieu": "datetime",
+    "null": "Không",
+    "khoa": "",
+    "mac_dinh": "CURRENT_TIMESTAMP",
+    "ghi_chu": "",
+    "extra": "DEFAULT_GENERATED"
+   }
+  ]
+ },
+ "thuong_hieu": {
+  "mo_ta": "Danh mục thương hiệu/dòng trà (Trà Olong Nguyên Bản, Cao Sơn, Thượng Hạng).",
+  "comment": "Thương hiệu / dòng trà",
+  "cot": [
+   {
+    "ten": "id",
+    "kieu": "int unsigned",
+    "null": "Không",
+    "khoa": "PK",
+    "mac_dinh": "",
+    "ghi_chu": "",
+    "extra": "auto_increment"
+   },
+   {
+    "ten": "ten_thuong_hieu",
+    "kieu": "varchar(100)",
+    "null": "Không",
+    "khoa": "UQ",
+    "mac_dinh": "",
+    "ghi_chu": "Ví dụ: Trà Olong, Trà Olong Cao Sơn",
+    "extra": ""
+   },
+   {
+    "ten": "slug",
+    "kieu": "varchar(120)",
+    "null": "Không",
+    "khoa": "UQ",
+    "mac_dinh": "",
+    "ghi_chu": "Chuỗi thân thiện URL, duy nhất",
+    "extra": ""
+   },
+   {
+    "ten": "logo_url",
+    "kieu": "varchar(255)",
+    "null": "Có",
+    "khoa": "",
+    "mac_dinh": "",
+    "ghi_chu": "",
+    "extra": ""
+   },
+   {
+    "ten": "xuat_xu",
+    "kieu": "varchar(100)",
+    "null": "Có",
+    "khoa": "",
+    "mac_dinh": "",
+    "ghi_chu": "Vùng nguyên liệu",
+    "extra": ""
+   },
+   {
+    "ten": "nam_thanh_lap",
+    "kieu": "smallint",
+    "null": "Có",
+    "khoa": "",
+    "mac_dinh": "",
+    "ghi_chu": "",
+    "extra": ""
+   },
+   {
+    "ten": "mo_ta",
+    "kieu": "text",
+    "null": "Có",
+    "khoa": "",
+    "mac_dinh": "",
+    "ghi_chu": "Giới thiệu về thương hiệu",
+    "extra": ""
+   },
+   {
+    "ten": "trang_thai",
+    "kieu": "tinyint(1)",
+    "null": "Không",
+    "khoa": "",
+    "mac_dinh": "1",
+    "ghi_chu": "",
+    "extra": ""
+   }
+  ]
+ },
+ "danh_muc": {
+  "mo_ta": "Danh mục sản phẩm phân cấp (tự tham chiếu qua danh_muc_cha_id).",
+  "comment": "Danh mục sản phẩm phân cấp",
+  "cot": [
+   {
+    "ten": "id",
+    "kieu": "int unsigned",
+    "null": "Không",
+    "khoa": "PK",
+    "mac_dinh": "",
+    "ghi_chu": "",
+    "extra": "auto_increment"
+   },
+   {
+    "ten": "danh_muc_cha_id",
+    "kieu": "int unsigned",
+    "null": "Có",
+    "khoa": "FK",
+    "mac_dinh": "",
+    "ghi_chu": "FK → danh_muc.id; Danh mục cấp trên (NULL nếu là gốc)",
+    "extra": ""
+   },
+   {
+    "ten": "ten_danh_muc",
+    "kieu": "varchar(100)",
+    "null": "Không",
+    "khoa": "",
+    "mac_dinh": "",
+    "ghi_chu": "",
+    "extra": ""
+   },
+   {
+    "ten": "slug",
+    "kieu": "varchar(120)",
+    "null": "Không",
+    "khoa": "UQ",
+    "mac_dinh": "",
+    "ghi_chu": "",
+    "extra": ""
+   },
+   {
+    "ten": "mo_ta",
+    "kieu": "varchar(500)",
+    "null": "Có",
+    "khoa": "",
+    "mac_dinh": "",
+    "ghi_chu": "",
+    "extra": ""
+   },
+   {
+    "ten": "thu_tu",
+    "kieu": "int",
+    "null": "Không",
+    "khoa": "",
+    "mac_dinh": "0",
+    "ghi_chu": "Thứ tự hiển thị",
+    "extra": ""
+   },
+   {
+    "ten": "trang_thai",
+    "kieu": "tinyint(1)",
+    "null": "Không",
+    "khoa": "",
+    "mac_dinh": "1",
+    "ghi_chu": "",
+    "extra": ""
+   }
+  ]
+ },
+ "san_pham": {
+  "mo_ta": "Thông tin chung của sản phẩm trà (một sản phẩm có nhiều biến thể đóng gói).",
+  "comment": "Sản phẩm trà (thông tin chung)",
+  "cot": [
+   {
+    "ten": "id",
+    "kieu": "bigint unsigned",
+    "null": "Không",
+    "khoa": "PK",
+    "mac_dinh": "",
+    "ghi_chu": "",
+    "extra": "auto_increment"
+   },
+   {
+    "ten": "ma_san_pham",
+    "kieu": "varchar(20)",
+    "null": "Không",
+    "khoa": "UQ",
+    "mac_dinh": "",
+    "ghi_chu": "Mã nội bộ, ví dụ OL-001",
+    "extra": ""
+   },
+   {
+    "ten": "ten_san_pham",
+    "kieu": "varchar(200)",
+    "null": "Không",
+    "khoa": "",
+    "mac_dinh": "",
+    "ghi_chu": "",
+    "extra": ""
+   },
+   {
+    "ten": "slug",
+    "kieu": "varchar(220)",
+    "null": "Không",
+    "khoa": "UQ",
+    "mac_dinh": "",
+    "ghi_chu": "",
+    "extra": ""
+   },
+   {
+    "ten": "danh_muc_id",
+    "kieu": "int unsigned",
+    "null": "Không",
+    "khoa": "FK",
+    "mac_dinh": "",
+    "ghi_chu": "FK → danh_muc.id",
+    "extra": ""
+   },
+   {
+    "ten": "thuong_hieu_id",
+    "kieu": "int unsigned",
+    "null": "Không",
+    "khoa": "FK",
+    "mac_dinh": "",
+    "ghi_chu": "FK → thuong_hieu.id",
+    "extra": ""
+   },
+   {
+    "ten": "mo_ta_ngan",
+    "kieu": "varchar(500)",
+    "null": "Có",
+    "khoa": "",
+    "mac_dinh": "",
+    "ghi_chu": "Mô tả ngắn hiển thị ở danh sách",
+    "extra": ""
+   },
+   {
+    "ten": "mo_ta_chi_tiet",
+    "kieu": "longtext",
+    "null": "Có",
+    "khoa": "",
+    "mac_dinh": "",
+    "ghi_chu": "Bài viết giới thiệu chi tiết",
+    "extra": ""
+   },
+   {
+    "ten": "thanh_phan",
+    "kieu": "varchar(1000)",
+    "null": "Có",
+    "khoa": "",
+    "mac_dinh": "",
+    "ghi_chu": "Thành phần nguyên liệu",
+    "extra": ""
+   },
+   {
+    "ten": "huong_vi",
+    "kieu": "varchar(255)",
+    "null": "Có",
+    "khoa": "",
+    "mac_dinh": "",
+    "ghi_chu": "Hương và vị đặc trưng",
+    "extra": ""
+   },
+   {
+    "ten": "xuat_xu",
+    "kieu": "varchar(100)",
+    "null": "Có",
+    "khoa": "",
+    "mac_dinh": "",
+    "ghi_chu": "",
+    "extra": ""
+   },
+   {
+    "ten": "quy_cach_dong_goi",
+    "kieu": "varchar(100)",
+    "null": "Có",
+    "khoa": "",
+    "mac_dinh": "",
+    "ghi_chu": "",
+    "extra": ""
+   },
+   {
+    "ten": "huong_dan_bao_quan",
+    "kieu": "varchar(500)",
+    "null": "Có",
+    "khoa": "",
+    "mac_dinh": "",
+    "ghi_chu": "",
+    "extra": ""
+   },
+   {
+    "ten": "nhiet_do_pha",
+    "kieu": "varchar(100)",
+    "null": "Có",
+    "khoa": "",
+    "mac_dinh": "",
+    "ghi_chu": "Ví dụ: 85–90°C",
+    "extra": ""
+   },
+   {
+    "ten": "gia_niem_yet",
+    "kieu": "decimal(12,0)",
+    "null": "Không",
+    "khoa": "",
+    "mac_dinh": "",
+    "ghi_chu": "Giá niêm yết (VNĐ)",
+    "extra": ""
+   },
+   {
+    "ten": "diem_danh_gia",
+    "kieu": "decimal(3,2)",
+    "null": "Không",
+    "khoa": "",
+    "mac_dinh": "0.00",
+    "ghi_chu": "Điểm TB 0–5",
+    "extra": ""
+   },
+   {
+    "ten": "luot_xem",
+    "kieu": "int unsigned",
+    "null": "Không",
+    "khoa": "",
+    "mac_dinh": "0",
+    "ghi_chu": "",
+    "extra": ""
+   },
+   {
+    "ten": "noi_bat",
+    "kieu": "tinyint(1)",
+    "null": "Không",
+    "khoa": "",
+    "mac_dinh": "0",
+    "ghi_chu": "",
+    "extra": ""
+   },
+   {
+    "ten": "trang_thai",
+    "kieu": "enum('NHAP','DANG_BAN','NGUNG_BAN','HET_HANG')",
+    "null": "Không",
+    "khoa": "",
+    "mac_dinh": "DANG_BAN",
+    "ghi_chu": "",
+    "extra": ""
+   },
+   {
+    "ten": "ngay_tao",
+    "kieu": "datetime",
+    "null": "Không",
+    "khoa": "",
+    "mac_dinh": "CURRENT_TIMESTAMP",
+    "ghi_chu": "",
+    "extra": "DEFAULT_GENERATED"
+   },
+   {
+    "ten": "ngay_cap_nhat",
+    "kieu": "datetime",
+    "null": "Không",
+    "khoa": "",
+    "mac_dinh": "CURRENT_TIMESTAMP",
+    "ghi_chu": "",
+    "extra": "DEFAULT_GENERATED on update CURRENT_TIMESTAMP"
+   }
+  ]
+ },
+ "hinh_anh_san_pham": {
+  "mo_ta": "Danh sách ảnh của sản phẩm, có một ảnh được đánh dấu là ảnh chính.",
+  "comment": "Hình ảnh của sản phẩm",
+  "cot": [
+   {
+    "ten": "id",
+    "kieu": "bigint unsigned",
+    "null": "Không",
+    "khoa": "PK",
+    "mac_dinh": "",
+    "ghi_chu": "",
+    "extra": "auto_increment"
+   },
+   {
+    "ten": "san_pham_id",
+    "kieu": "bigint unsigned",
+    "null": "Không",
+    "khoa": "FK",
+    "mac_dinh": "",
+    "ghi_chu": "FK → san_pham.id",
+    "extra": ""
+   },
+   {
+    "ten": "duong_dan",
+    "kieu": "varchar(255)",
+    "null": "Không",
+    "khoa": "",
+    "mac_dinh": "",
+    "ghi_chu": "",
+    "extra": ""
+   },
+   {
+    "ten": "alt_text",
+    "kieu": "varchar(200)",
+    "null": "Có",
+    "khoa": "",
+    "mac_dinh": "",
+    "ghi_chu": "Mô tả ảnh phục vụ SEO/trợ năng",
+    "extra": ""
+   },
+   {
+    "ten": "la_anh_chinh",
+    "kieu": "tinyint(1)",
+    "null": "Không",
+    "khoa": "",
+    "mac_dinh": "0",
+    "ghi_chu": "",
+    "extra": ""
+   },
+   {
+    "ten": "thu_tu",
+    "kieu": "smallint",
+    "null": "Không",
+    "khoa": "",
+    "mac_dinh": "0",
+    "ghi_chu": "",
+    "extra": ""
+   }
+  ]
+ },
+ "bien_the_san_pham": {
+  "mo_ta": "Biến thể bán thực tế của sản phẩm theo quy cách đóng gói (SKU), nơi lưu giá bán và tồn kho.",
+  "comment": "Biến thể sản phẩm theo quy cách đóng gói",
+  "cot": [
+   {
+    "ten": "id",
+    "kieu": "bigint unsigned",
+    "null": "Không",
+    "khoa": "PK",
+    "mac_dinh": "",
+    "ghi_chu": "",
+    "extra": "auto_increment"
+   },
+   {
+    "ten": "san_pham_id",
+    "kieu": "bigint unsigned",
+    "null": "Không",
+    "khoa": "FK",
+    "mac_dinh": "",
+    "ghi_chu": "FK → san_pham.id",
+    "extra": ""
+   },
+   {
+    "ten": "ma_sku",
+    "kieu": "varchar(30)",
+    "null": "Không",
+    "khoa": "UQ",
+    "mac_dinh": "",
+    "ghi_chu": "Mã quản lý kho, duy nhất",
+    "extra": ""
+   },
+   {
+    "ten": "ten_bien_the",
+    "kieu": "varchar(150)",
+    "null": "Không",
+    "khoa": "",
+    "mac_dinh": "",
+    "ghi_chu": "Ví dụ: Hộp 20 túi lọc",
+    "extra": ""
+   },
+   {
+    "ten": "khoi_luong_gram",
+    "kieu": "int",
+    "null": "Có",
+    "khoa": "",
+    "mac_dinh": "",
+    "ghi_chu": "",
+    "extra": ""
+   },
+   {
+    "ten": "quy_cach",
+    "kieu": "varchar(100)",
+    "null": "Có",
+    "khoa": "",
+    "mac_dinh": "",
+    "ghi_chu": "Ví dụ: 20 túi × 2 g",
+    "extra": ""
+   },
+   {
+    "ten": "gia_ban",
+    "kieu": "decimal(12,0)",
+    "null": "Không",
+    "khoa": "",
+    "mac_dinh": "",
+    "ghi_chu": "",
+    "extra": ""
+   },
+   {
+    "ten": "gia_khuyen_mai",
+    "kieu": "decimal(12,0)",
+    "null": "Có",
+    "khoa": "",
+    "mac_dinh": "",
+    "ghi_chu": "Giá sau giảm, NULL nếu không giảm",
+    "extra": ""
+   },
+   {
+    "ten": "so_luong_ton",
+    "kieu": "int",
+    "null": "Không",
+    "khoa": "",
+    "mac_dinh": "0",
+    "ghi_chu": "",
+    "extra": ""
+   },
+   {
+    "ten": "so_luong_toi_thieu",
+    "kieu": "int",
+    "null": "Không",
+    "khoa": "",
+    "mac_dinh": "5",
+    "ghi_chu": "Ngưỡng cảnh báo tồn",
+    "extra": ""
+   },
+   {
+    "ten": "trang_thai",
+    "kieu": "tinyint(1)",
+    "null": "Không",
+    "khoa": "",
+    "mac_dinh": "1",
+    "ghi_chu": "",
+    "extra": ""
+   }
+  ]
+ },
+ "nha_cung_cap": {
+  "mo_ta": "Danh mục nhà cung cấp/đối tác cung ứng nguyên liệu trà.",
+  "comment": "Nhà cung cấp nguyên liệu trà",
+  "cot": [
+   {
+    "ten": "id",
+    "kieu": "int unsigned",
+    "null": "Không",
+    "khoa": "PK",
+    "mac_dinh": "",
+    "ghi_chu": "",
+    "extra": "auto_increment"
+   },
+   {
+    "ten": "ten_nha_cung_cap",
+    "kieu": "varchar(200)",
+    "null": "Không",
+    "khoa": "",
+    "mac_dinh": "",
+    "ghi_chu": "",
+    "extra": ""
+   },
+   {
+    "ten": "ma_so_thue",
+    "kieu": "varchar(20)",
+    "null": "Có",
+    "khoa": "UQ",
+    "mac_dinh": "",
+    "ghi_chu": "",
+    "extra": ""
+   },
+   {
+    "ten": "nguoi_lien_he",
+    "kieu": "varchar(100)",
+    "null": "Có",
+    "khoa": "",
+    "mac_dinh": "",
+    "ghi_chu": "",
+    "extra": ""
+   },
+   {
+    "ten": "so_dien_thoai",
+    "kieu": "varchar(15)",
+    "null": "Có",
+    "khoa": "",
+    "mac_dinh": "",
+    "ghi_chu": "",
+    "extra": ""
+   },
+   {
+    "ten": "email",
+    "kieu": "varchar(150)",
+    "null": "Có",
+    "khoa": "",
+    "mac_dinh": "",
+    "ghi_chu": "",
+    "extra": ""
+   },
+   {
+    "ten": "dia_chi",
+    "kieu": "varchar(255)",
+    "null": "Có",
+    "khoa": "",
+    "mac_dinh": "",
+    "ghi_chu": "",
+    "extra": ""
+   },
+   {
+    "ten": "ghi_chu",
+    "kieu": "varchar(500)",
+    "null": "Có",
+    "khoa": "",
+    "mac_dinh": "",
+    "ghi_chu": "",
+    "extra": ""
+   },
+   {
+    "ten": "trang_thai",
+    "kieu": "tinyint(1)",
+    "null": "Không",
+    "khoa": "",
+    "mac_dinh": "1",
+    "ghi_chu": "",
+    "extra": ""
+   }
+  ]
+ },
+ "phieu_nhap": {
+  "mo_ta": "Phiếu nhập kho, ghi nhận một lần nhập hàng từ nhà cung cấp.",
+  "comment": "Phiếu nhập kho",
+  "cot": [
+   {
+    "ten": "id",
+    "kieu": "bigint unsigned",
+    "null": "Không",
+    "khoa": "PK",
+    "mac_dinh": "",
+    "ghi_chu": "",
+    "extra": "auto_increment"
+   },
+   {
+    "ten": "ma_phieu",
+    "kieu": "varchar(20)",
+    "null": "Không",
+    "khoa": "UQ",
+    "mac_dinh": "",
+    "ghi_chu": "Ví dụ PN-2025-001",
+    "extra": ""
+   },
+   {
+    "ten": "nha_cung_cap_id",
+    "kieu": "int unsigned",
+    "null": "Không",
+    "khoa": "FK",
+    "mac_dinh": "",
+    "ghi_chu": "FK → nha_cung_cap.id",
+    "extra": ""
+   },
+   {
+    "ten": "nguoi_dung_id",
+    "kieu": "bigint unsigned",
+    "null": "Không",
+    "khoa": "FK",
+    "mac_dinh": "",
+    "ghi_chu": "FK → nguoi_dung.id; Nhân viên lập phiếu",
+    "extra": ""
+   },
+   {
+    "ten": "ngay_nhap",
+    "kieu": "datetime",
+    "null": "Không",
+    "khoa": "",
+    "mac_dinh": "CURRENT_TIMESTAMP",
+    "ghi_chu": "",
+    "extra": "DEFAULT_GENERATED"
+   },
+   {
+    "ten": "tong_tien",
+    "kieu": "decimal(14,0)",
+    "null": "Không",
+    "khoa": "",
+    "mac_dinh": "0",
+    "ghi_chu": "",
+    "extra": ""
+   },
+   {
+    "ten": "trang_thai",
+    "kieu": "enum('NHAP','DA_DUYET','HUY')",
+    "null": "Không",
+    "khoa": "",
+    "mac_dinh": "NHAP",
+    "ghi_chu": "",
+    "extra": ""
+   },
+   {
+    "ten": "ghi_chu",
+    "kieu": "varchar(500)",
+    "null": "Có",
+    "khoa": "",
+    "mac_dinh": "",
+    "ghi_chu": "",
+    "extra": ""
+   }
+  ]
+ },
+ "chi_tiet_phieu_nhap": {
+  "mo_ta": "Chi tiết từng mặt hàng trong một phiếu nhập kho.",
+  "comment": "Chi tiết phiếu nhập kho",
+  "cot": [
+   {
+    "ten": "id",
+    "kieu": "bigint unsigned",
+    "null": "Không",
+    "khoa": "PK",
+    "mac_dinh": "",
+    "ghi_chu": "",
+    "extra": "auto_increment"
+   },
+   {
+    "ten": "phieu_nhap_id",
+    "kieu": "bigint unsigned",
+    "null": "Không",
+    "khoa": "FK",
+    "mac_dinh": "",
+    "ghi_chu": "FK → phieu_nhap.id",
+    "extra": ""
+   },
+   {
+    "ten": "bien_the_id",
+    "kieu": "bigint unsigned",
+    "null": "Không",
+    "khoa": "FK",
+    "mac_dinh": "",
+    "ghi_chu": "FK → bien_the_san_pham.id",
+    "extra": ""
+   },
+   {
+    "ten": "so_luong",
+    "kieu": "int",
+    "null": "Không",
+    "khoa": "",
+    "mac_dinh": "",
+    "ghi_chu": "",
+    "extra": ""
+   },
+   {
+    "ten": "don_gia",
+    "kieu": "decimal(12,0)",
+    "null": "Không",
+    "khoa": "",
+    "mac_dinh": "",
+    "ghi_chu": "Giá nhập trên một đơn vị",
+    "extra": ""
+   },
+   {
+    "ten": "thanh_tien",
+    "kieu": "decimal(14,0)",
+    "null": "Có",
+    "khoa": "",
+    "mac_dinh": "",
+    "ghi_chu": "Cột sinh tự động (STORED GENERATED)",
+    "extra": "STORED GENERATED"
+   }
+  ]
+ },
+ "gio_hang": {
+  "mo_ta": "Giỏ hàng của khách (đã đăng nhập hoặc khách vãng lai theo phiên).",
+  "comment": "Giỏ hàng",
+  "cot": [
+   {
+    "ten": "id",
+    "kieu": "bigint unsigned",
+    "null": "Không",
+    "khoa": "PK",
+    "mac_dinh": "",
+    "ghi_chu": "",
+    "extra": "auto_increment"
+   },
+   {
+    "ten": "nguoi_dung_id",
+    "kieu": "bigint unsigned",
+    "null": "Có",
+    "khoa": "FK",
+    "mac_dinh": "",
+    "ghi_chu": "FK → nguoi_dung.id; NULL nếu là khách vãng lai",
+    "extra": ""
+   },
+   {
+    "ten": "ma_phien",
+    "kieu": "varchar(64)",
+    "null": "Có",
+    "khoa": "UQ",
+    "mac_dinh": "",
+    "ghi_chu": "Mã phiên cho khách chưa đăng nhập",
+    "extra": ""
+   },
+   {
+    "ten": "ngay_tao",
+    "kieu": "datetime",
+    "null": "Không",
+    "khoa": "",
+    "mac_dinh": "CURRENT_TIMESTAMP",
+    "ghi_chu": "",
+    "extra": "DEFAULT_GENERATED"
+   },
+   {
+    "ten": "ngay_cap_nhat",
+    "kieu": "datetime",
+    "null": "Không",
+    "khoa": "",
+    "mac_dinh": "CURRENT_TIMESTAMP",
+    "ghi_chu": "",
+    "extra": "DEFAULT_GENERATED on update CURRENT_TIMESTAMP"
+   }
+  ]
+ },
+ "chi_tiet_gio_hang": {
+  "mo_ta": "Các sản phẩm đang có trong giỏ hàng.",
+  "comment": "Chi tiết giỏ hàng",
+  "cot": [
+   {
+    "ten": "id",
+    "kieu": "bigint unsigned",
+    "null": "Không",
+    "khoa": "PK",
+    "mac_dinh": "",
+    "ghi_chu": "",
+    "extra": "auto_increment"
+   },
+   {
+    "ten": "gio_hang_id",
+    "kieu": "bigint unsigned",
+    "null": "Không",
+    "khoa": "FK",
+    "mac_dinh": "",
+    "ghi_chu": "FK → gio_hang.id",
+    "extra": ""
+   },
+   {
+    "ten": "bien_the_id",
+    "kieu": "bigint unsigned",
+    "null": "Không",
+    "khoa": "FK",
+    "mac_dinh": "",
+    "ghi_chu": "FK → bien_the_san_pham.id",
+    "extra": ""
+   },
+   {
+    "ten": "so_luong",
+    "kieu": "int",
+    "null": "Không",
+    "khoa": "",
+    "mac_dinh": "",
+    "ghi_chu": "",
+    "extra": ""
+   },
+   {
+    "ten": "don_gia",
+    "kieu": "decimal(12,0)",
+    "null": "Không",
+    "khoa": "",
+    "mac_dinh": "",
+    "ghi_chu": "Giá tại thời điểm thêm vào giỏ",
+    "extra": ""
+   },
+   {
+    "ten": "ngay_them",
+    "kieu": "datetime",
+    "null": "Không",
+    "khoa": "",
+    "mac_dinh": "CURRENT_TIMESTAMP",
+    "ghi_chu": "",
+    "extra": "DEFAULT_GENERATED"
+   }
+  ]
+ },
+ "ma_giam_gia": {
+  "mo_ta": "Mã khuyến mại/giảm giá áp dụng khi thanh toán.",
+  "comment": "Mã giảm giá của chương trình khuyến mại",
+  "cot": [
+   {
+    "ten": "id",
+    "kieu": "int unsigned",
+    "null": "Không",
+    "khoa": "PK",
+    "mac_dinh": "",
+    "ghi_chu": "",
+    "extra": "auto_increment"
+   },
+   {
+    "ten": "ma",
+    "kieu": "varchar(30)",
+    "null": "Không",
+    "khoa": "UQ",
+    "mac_dinh": "",
+    "ghi_chu": "Chuỗi khách nhập, ví dụ OLONG10",
+    "extra": ""
+   },
+   {
+    "ten": "ten_chuong_trinh",
+    "kieu": "varchar(150)",
+    "null": "Không",
+    "khoa": "",
+    "mac_dinh": "",
+    "ghi_chu": "",
+    "extra": ""
+   },
+   {
+    "ten": "loai_giam",
+    "kieu": "enum('PHAN_TRAM','SO_TIEN')",
+    "null": "Không",
+    "khoa": "",
+    "mac_dinh": "",
+    "ghi_chu": "",
+    "extra": ""
+   },
+   {
+    "ten": "gia_tri",
+    "kieu": "decimal(12,0)",
+    "null": "Không",
+    "khoa": "",
+    "mac_dinh": "",
+    "ghi_chu": "% hoặc số tiền giảm",
+    "extra": ""
+   },
+   {
+    "ten": "don_hang_toi_thieu",
+    "kieu": "decimal(12,0)",
+    "null": "Không",
+    "khoa": "",
+    "mac_dinh": "0",
+    "ghi_chu": "",
+    "extra": ""
+   },
+   {
+    "ten": "giam_toi_da",
+    "kieu": "decimal(12,0)",
+    "null": "Có",
+    "khoa": "",
+    "mac_dinh": "",
+    "ghi_chu": "Trần giảm khi loại = PHAN_TRAM",
+    "extra": ""
+   },
+   {
+    "ten": "so_luong",
+    "kieu": "int",
+    "null": "Không",
+    "khoa": "",
+    "mac_dinh": "0",
+    "ghi_chu": "0 = không giới hạn",
+    "extra": ""
+   },
+   {
+    "ten": "da_su_dung",
+    "kieu": "int",
+    "null": "Không",
+    "khoa": "",
+    "mac_dinh": "0",
+    "ghi_chu": "",
+    "extra": ""
+   },
+   {
+    "ten": "ngay_bat_dau",
+    "kieu": "datetime",
+    "null": "Không",
+    "khoa": "",
+    "mac_dinh": "",
+    "ghi_chu": "",
+    "extra": ""
+   },
+   {
+    "ten": "ngay_ket_thuc",
+    "kieu": "datetime",
+    "null": "Không",
+    "khoa": "",
+    "mac_dinh": "",
+    "ghi_chu": "",
+    "extra": ""
+   },
+   {
+    "ten": "trang_thai",
+    "kieu": "tinyint(1)",
+    "null": "Không",
+    "khoa": "",
+    "mac_dinh": "1",
+    "ghi_chu": "",
+    "extra": ""
+   }
+  ]
+ },
+ "don_hang": {
+  "mo_ta": "Thông tin chung của đơn hàng do khách đặt.",
+  "comment": "Đơn hàng",
+  "cot": [
+   {
+    "ten": "id",
+    "kieu": "bigint unsigned",
+    "null": "Không",
+    "khoa": "PK",
+    "mac_dinh": "",
+    "ghi_chu": "",
+    "extra": "auto_increment"
+   },
+   {
+    "ten": "ma_don_hang",
+    "kieu": "varchar(20)",
+    "null": "Không",
+    "khoa": "UQ",
+    "mac_dinh": "",
+    "ghi_chu": "Ví dụ OL20251204001",
+    "extra": ""
+   },
+   {
+    "ten": "nguoi_dung_id",
+    "kieu": "bigint unsigned",
+    "null": "Có",
+    "khoa": "FK",
+    "mac_dinh": "",
+    "ghi_chu": "FK → nguoi_dung.id; NULL nếu đơn bị xoá tài khoản",
+    "extra": ""
+   },
+   {
+    "ten": "ma_giam_gia_id",
+    "kieu": "int unsigned",
+    "null": "Có",
+    "khoa": "FK",
+    "mac_dinh": "",
+    "ghi_chu": "FK → ma_giam_gia.id",
+    "extra": ""
+   },
+   {
+    "ten": "ten_nguoi_nhan",
+    "kieu": "varchar(100)",
+    "null": "Không",
+    "khoa": "",
+    "mac_dinh": "",
+    "ghi_chu": "",
+    "extra": ""
+   },
+   {
+    "ten": "so_dien_thoai_nhan",
+    "kieu": "varchar(15)",
+    "null": "Không",
+    "khoa": "",
+    "mac_dinh": "",
+    "ghi_chu": "",
+    "extra": ""
+   },
+   {
+    "ten": "dia_chi_giao",
+    "kieu": "varchar(500)",
+    "null": "Không",
+    "khoa": "",
+    "mac_dinh": "",
+    "ghi_chu": "Địa chỉ đầy đủ (ảnh chụp)",
+    "extra": ""
+   },
+   {
+    "ten": "tong_tien_hang",
+    "kieu": "decimal(14,0)",
+    "null": "Không",
+    "khoa": "",
+    "mac_dinh": "0",
+    "ghi_chu": "",
+    "extra": ""
+   },
+   {
+    "ten": "tien_giam_gia",
+    "kieu": "decimal(14,0)",
+    "null": "Không",
+    "khoa": "",
+    "mac_dinh": "0",
+    "ghi_chu": "",
+    "extra": ""
+   },
+   {
+    "ten": "phi_van_chuyen",
+    "kieu": "decimal(12,0)",
+    "null": "Không",
+    "khoa": "",
+    "mac_dinh": "0",
+    "ghi_chu": "",
+    "extra": ""
+   },
+   {
+    "ten": "tong_thanh_toan",
+    "kieu": "decimal(14,0)",
+    "null": "Không",
+    "khoa": "",
+    "mac_dinh": "",
+    "ghi_chu": "",
+    "extra": ""
+   },
+   {
+    "ten": "phuong_thuc_thanh_toan",
+    "kieu": "enum('COD','CHUYEN_KHOAN','VI_DIEN_TU')",
+    "null": "Không",
+    "khoa": "",
+    "mac_dinh": "COD",
+    "ghi_chu": "",
+    "extra": ""
+   },
+   {
+    "ten": "trang_thai",
+    "kieu": "enum('CHO_XAC_NHAN','DA_XAC_NHAN','DANG_DONG_GOI','DANG_GIAO','DA_GIAO','DA_HUY','HOAN_TRA')",
+    "null": "Không",
+    "khoa": "",
+    "mac_dinh": "CHO_XAC_NHAN",
+    "ghi_chu": "",
+    "extra": ""
+   },
+   {
+    "ten": "trang_thai_thanh_toan",
+    "kieu": "enum('CHUA_THANH_TOAN','DA_THANH_TOAN','DA_HOAN_TIEN')",
+    "null": "Không",
+    "khoa": "",
+    "mac_dinh": "CHUA_THANH_TOAN",
+    "ghi_chu": "",
+    "extra": ""
+   },
+   {
+    "ten": "ghi_chu",
+    "kieu": "varchar(500)",
+    "null": "Có",
+    "khoa": "",
+    "mac_dinh": "",
+    "ghi_chu": "",
+    "extra": ""
+   },
+   {
+    "ten": "ngay_dat",
+    "kieu": "datetime",
+    "null": "Không",
+    "khoa": "",
+    "mac_dinh": "CURRENT_TIMESTAMP",
+    "ghi_chu": "",
+    "extra": "DEFAULT_GENERATED"
+   },
+   {
+    "ten": "ngay_cap_nhat",
+    "kieu": "datetime",
+    "null": "Không",
+    "khoa": "",
+    "mac_dinh": "CURRENT_TIMESTAMP",
+    "ghi_chu": "",
+    "extra": "DEFAULT_GENERATED on update CURRENT_TIMESTAMP"
+   }
+  ]
+ },
+ "chi_tiet_don_hang": {
+  "mo_ta": "Chi tiết từng mặt hàng trong đơn hàng, lưu giá tại thời điểm đặt.",
+  "comment": "Chi tiết đơn hàng",
+  "cot": [
+   {
+    "ten": "id",
+    "kieu": "bigint unsigned",
+    "null": "Không",
+    "khoa": "PK",
+    "mac_dinh": "",
+    "ghi_chu": "",
+    "extra": "auto_increment"
+   },
+   {
+    "ten": "don_hang_id",
+    "kieu": "bigint unsigned",
+    "null": "Không",
+    "khoa": "FK",
+    "mac_dinh": "",
+    "ghi_chu": "FK → don_hang.id",
+    "extra": ""
+   },
+   {
+    "ten": "bien_the_id",
+    "kieu": "bigint unsigned",
+    "null": "Không",
+    "khoa": "FK",
+    "mac_dinh": "",
+    "ghi_chu": "FK → bien_the_san_pham.id",
+    "extra": ""
+   },
+   {
+    "ten": "ten_san_pham",
+    "kieu": "varchar(200)",
+    "null": "Không",
+    "khoa": "",
+    "mac_dinh": "",
+    "ghi_chu": "Ảnh chụp tên sản phẩm",
+    "extra": ""
+   },
+   {
+    "ten": "ten_bien_the",
+    "kieu": "varchar(150)",
+    "null": "Không",
+    "khoa": "",
+    "mac_dinh": "",
+    "ghi_chu": "Ảnh chụp quy cách",
+    "extra": ""
+   },
+   {
+    "ten": "ma_sku",
+    "kieu": "varchar(30)",
+    "null": "Không",
+    "khoa": "",
+    "mac_dinh": "",
+    "ghi_chu": "",
+    "extra": ""
+   },
+   {
+    "ten": "so_luong",
+    "kieu": "int",
+    "null": "Không",
+    "khoa": "",
+    "mac_dinh": "",
+    "ghi_chu": "",
+    "extra": ""
+   },
+   {
+    "ten": "don_gia",
+    "kieu": "decimal(12,0)",
+    "null": "Không",
+    "khoa": "",
+    "mac_dinh": "",
+    "ghi_chu": "Ảnh chụp giá bán",
+    "extra": ""
+   },
+   {
+    "ten": "thanh_tien",
+    "kieu": "decimal(14,0)",
+    "null": "Có",
+    "khoa": "",
+    "mac_dinh": "",
+    "ghi_chu": "Cột sinh tự động (STORED GENERATED)",
+    "extra": "STORED GENERATED"
+   }
+  ]
+ },
+ "lich_su_trang_thai_don_hang": {
+  "mo_ta": "Lịch sử thay đổi trạng thái của đơn hàng (audit trail).",
+  "comment": "Lịch sử thay đổi trạng thái đơn hàng",
+  "cot": [
+   {
+    "ten": "id",
+    "kieu": "bigint unsigned",
+    "null": "Không",
+    "khoa": "PK",
+    "mac_dinh": "",
+    "ghi_chu": "",
+    "extra": "auto_increment"
+   },
+   {
+    "ten": "don_hang_id",
+    "kieu": "bigint unsigned",
+    "null": "Không",
+    "khoa": "FK",
+    "mac_dinh": "",
+    "ghi_chu": "FK → don_hang.id",
+    "extra": ""
+   },
+   {
+    "ten": "trang_thai_cu",
+    "kieu": "varchar(30)",
+    "null": "Có",
+    "khoa": "",
+    "mac_dinh": "",
+    "ghi_chu": "",
+    "extra": ""
+   },
+   {
+    "ten": "trang_thai_moi",
+    "kieu": "varchar(30)",
+    "null": "Không",
+    "khoa": "",
+    "mac_dinh": "",
+    "ghi_chu": "",
+    "extra": ""
+   },
+   {
+    "ten": "ghi_chu",
+    "kieu": "varchar(500)",
+    "null": "Có",
+    "khoa": "",
+    "mac_dinh": "",
+    "ghi_chu": "",
+    "extra": ""
+   },
+   {
+    "ten": "nguoi_dung_id",
+    "kieu": "bigint unsigned",
+    "null": "Có",
+    "khoa": "FK",
+    "mac_dinh": "",
+    "ghi_chu": "FK → nguoi_dung.id; Người thực hiện thay đổi",
+    "extra": ""
+   },
+   {
+    "ten": "thoi_gian",
+    "kieu": "datetime",
+    "null": "Không",
+    "khoa": "",
+    "mac_dinh": "CURRENT_TIMESTAMP",
+    "ghi_chu": "",
+    "extra": "DEFAULT_GENERATED"
+   }
+  ]
+ },
+ "danh_gia": {
+  "mo_ta": "Đánh giá và xếp hạng sao của khách hàng cho sản phẩm đã mua.",
+  "comment": "Đánh giá sản phẩm",
+  "cot": [
+   {
+    "ten": "id",
+    "kieu": "bigint unsigned",
+    "null": "Không",
+    "khoa": "PK",
+    "mac_dinh": "",
+    "ghi_chu": "",
+    "extra": "auto_increment"
+   },
+   {
+    "ten": "san_pham_id",
+    "kieu": "bigint unsigned",
+    "null": "Không",
+    "khoa": "FK",
+    "mac_dinh": "",
+    "ghi_chu": "FK → san_pham.id",
+    "extra": ""
+   },
+   {
+    "ten": "nguoi_dung_id",
+    "kieu": "bigint unsigned",
+    "null": "Không",
+    "khoa": "FK",
+    "mac_dinh": "",
+    "ghi_chu": "FK → nguoi_dung.id",
+    "extra": ""
+   },
+   {
+    "ten": "don_hang_id",
+    "kieu": "bigint unsigned",
+    "null": "Có",
+    "khoa": "FK",
+    "mac_dinh": "",
+    "ghi_chu": "FK → don_hang.id; Đơn đã mua (xác thực người mua)",
+    "extra": ""
+   },
+   {
+    "ten": "diem",
+    "kieu": "tinyint",
+    "null": "Không",
+    "khoa": "",
+    "mac_dinh": "",
+    "ghi_chu": "Số sao 1–5",
+    "extra": ""
+   },
+   {
+    "ten": "tieu_de",
+    "kieu": "varchar(200)",
+    "null": "Có",
+    "khoa": "",
+    "mac_dinh": "",
+    "ghi_chu": "",
+    "extra": ""
+   },
+   {
+    "ten": "noi_dung",
+    "kieu": "text",
+    "null": "Có",
+    "khoa": "",
+    "mac_dinh": "",
+    "ghi_chu": "",
+    "extra": ""
+   },
+   {
+    "ten": "trang_thai",
+    "kieu": "enum('CHO_DUYET','DA_DUYET','TU_CHOI')",
+    "null": "Không",
+    "khoa": "",
+    "mac_dinh": "CHO_DUYET",
+    "ghi_chu": "",
+    "extra": ""
+   },
+   {
+    "ten": "ngay_tao",
+    "kieu": "datetime",
+    "null": "Không",
+    "khoa": "",
+    "mac_dinh": "CURRENT_TIMESTAMP",
+    "ghi_chu": "",
+    "extra": "DEFAULT_GENERATED"
+   }
+  ]
+ },
+ "danh_muc_bai_viet": {
+  "mo_ta": "Danh mục phân loại bài viết giới thiệu (thương hiệu, kiến thức, tin tức).",
+  "comment": "Danh mục bài viết giới thiệu",
+  "cot": [
+   {
+    "ten": "id",
+    "kieu": "int unsigned",
+    "null": "Không",
+    "khoa": "PK",
+    "mac_dinh": "",
+    "ghi_chu": "",
+    "extra": "auto_increment"
+   },
+   {
+    "ten": "ten",
+    "kieu": "varchar(100)",
+    "null": "Không",
+    "khoa": "",
+    "mac_dinh": "",
+    "ghi_chu": "",
+    "extra": ""
+   },
+   {
+    "ten": "slug",
+    "kieu": "varchar(120)",
+    "null": "Không",
+    "khoa": "UQ",
+    "mac_dinh": "",
+    "ghi_chu": "",
+    "extra": ""
+   },
+   {
+    "ten": "mo_ta",
+    "kieu": "varchar(500)",
+    "null": "Có",
+    "khoa": "",
+    "mac_dinh": "",
+    "ghi_chu": "",
+    "extra": ""
+   },
+   {
+    "ten": "thu_tu",
+    "kieu": "int",
+    "null": "Không",
+    "khoa": "",
+    "mac_dinh": "0",
+    "ghi_chu": "",
+    "extra": ""
+   },
+   {
+    "ten": "trang_thai",
+    "kieu": "tinyint(1)",
+    "null": "Không",
+    "khoa": "",
+    "mac_dinh": "1",
+    "ghi_chu": "",
+    "extra": ""
+   }
+  ]
+ },
+ "bai_viet": {
+  "mo_ta": "Bài viết giới thiệu thương hiệu, kiến thức về trà và tin tức khuyến mại.",
+  "comment": "Bài viết giới thiệu thương hiệu và kiến thức về trà",
+  "cot": [
+   {
+    "ten": "id",
+    "kieu": "bigint unsigned",
+    "null": "Không",
+    "khoa": "PK",
+    "mac_dinh": "",
+    "ghi_chu": "",
+    "extra": "auto_increment"
+   },
+   {
+    "ten": "tieu_de",
+    "kieu": "varchar(250)",
+    "null": "Không",
+    "khoa": "",
+    "mac_dinh": "",
+    "ghi_chu": "",
+    "extra": ""
+   },
+   {
+    "ten": "slug",
+    "kieu": "varchar(270)",
+    "null": "Không",
+    "khoa": "UQ",
+    "mac_dinh": "",
+    "ghi_chu": "",
+    "extra": ""
+   },
+   {
+    "ten": "tom_tat",
+    "kieu": "varchar(500)",
+    "null": "Có",
+    "khoa": "",
+    "mac_dinh": "",
+    "ghi_chu": "",
+    "extra": ""
+   },
+   {
+    "ten": "noi_dung",
+    "kieu": "longtext",
+    "null": "Có",
+    "khoa": "",
+    "mac_dinh": "",
+    "ghi_chu": "",
+    "extra": ""
+   },
+   {
+    "ten": "anh_dai_dien",
+    "kieu": "varchar(255)",
+    "null": "Có",
+    "khoa": "",
+    "mac_dinh": "",
+    "ghi_chu": "",
+    "extra": ""
+   },
+   {
+    "ten": "danh_muc_bai_viet_id",
+    "kieu": "int unsigned",
+    "null": "Có",
+    "khoa": "FK",
+    "mac_dinh": "",
+    "ghi_chu": "FK → danh_muc_bai_viet.id",
+    "extra": ""
+   },
+   {
+    "ten": "tac_gia_id",
+    "kieu": "bigint unsigned",
+    "null": "Có",
+    "khoa": "FK",
+    "mac_dinh": "",
+    "ghi_chu": "FK → nguoi_dung.id",
+    "extra": ""
+   },
+   {
+    "ten": "luot_xem",
+    "kieu": "int unsigned",
+    "null": "Không",
+    "khoa": "",
+    "mac_dinh": "0",
+    "ghi_chu": "",
+    "extra": ""
+   },
+   {
+    "ten": "trang_thai",
+    "kieu": "enum('NHAP','DA_DANG','AN')",
+    "null": "Không",
+    "khoa": "",
+    "mac_dinh": "NHAP",
+    "ghi_chu": "",
+    "extra": ""
+   },
+   {
+    "ten": "ngay_dang",
+    "kieu": "datetime",
+    "null": "Có",
+    "khoa": "",
+    "mac_dinh": "",
+    "ghi_chu": "",
+    "extra": ""
+   },
+   {
+    "ten": "ngay_tao",
+    "kieu": "datetime",
+    "null": "Không",
+    "khoa": "",
+    "mac_dinh": "CURRENT_TIMESTAMP",
+    "ghi_chu": "",
+    "extra": "DEFAULT_GENERATED"
+   }
+  ]
+ },
+ "lien_he": {
+  "mo_ta": "Ý kiến/góp ý của khách hàng gửi qua biểu mẫu liên hệ.",
+  "comment": "Liên hệ từ khách hàng",
+  "cot": [
+   {
+    "ten": "id",
+    "kieu": "bigint unsigned",
+    "null": "Không",
+    "khoa": "PK",
+    "mac_dinh": "",
+    "ghi_chu": "",
+    "extra": "auto_increment"
+   },
+   {
+    "ten": "ho_ten",
+    "kieu": "varchar(100)",
+    "null": "Không",
+    "khoa": "",
+    "mac_dinh": "",
+    "ghi_chu": "",
+    "extra": ""
+   },
+   {
+    "ten": "email",
+    "kieu": "varchar(150)",
+    "null": "Không",
+    "khoa": "",
+    "mac_dinh": "",
+    "ghi_chu": "",
+    "extra": ""
+   },
+   {
+    "ten": "so_dien_thoai",
+    "kieu": "varchar(15)",
+    "null": "Có",
+    "khoa": "",
+    "mac_dinh": "",
+    "ghi_chu": "",
+    "extra": ""
+   },
+   {
+    "ten": "chu_de",
+    "kieu": "varchar(200)",
+    "null": "Không",
+    "khoa": "",
+    "mac_dinh": "",
+    "ghi_chu": "",
+    "extra": ""
+   },
+   {
+    "ten": "noi_dung",
+    "kieu": "text",
+    "null": "Không",
+    "khoa": "",
+    "mac_dinh": "",
+    "ghi_chu": "",
+    "extra": ""
+   },
+   {
+    "ten": "trang_thai",
+    "kieu": "enum('MOI','DA_PHAN_HOI','DA_DONG')",
+    "null": "Không",
+    "khoa": "",
+    "mac_dinh": "MOI",
+    "ghi_chu": "",
+    "extra": ""
+   },
+   {
+    "ten": "ngay_gui",
+    "kieu": "datetime",
+    "null": "Không",
+    "khoa": "",
+    "mac_dinh": "CURRENT_TIMESTAMP",
+    "ghi_chu": "",
+    "extra": "DEFAULT_GENERATED"
+   }
+  ]
+ },
+ "nhat_ky_he_thong": {
+  "mo_ta": "Nhật ký thao tác của người dùng trên hệ thống (phục vụ truy vết).",
+  "comment": "Nhật ký thao tác trên hệ thống",
+  "cot": [
+   {
+    "ten": "id",
+    "kieu": "bigint unsigned",
+    "null": "Không",
+    "khoa": "PK",
+    "mac_dinh": "",
+    "ghi_chu": "",
+    "extra": "auto_increment"
+   },
+   {
+    "ten": "nguoi_dung_id",
+    "kieu": "bigint unsigned",
+    "null": "Có",
+    "khoa": "FK",
+    "mac_dinh": "",
+    "ghi_chu": "FK → nguoi_dung.id",
+    "extra": ""
+   },
+   {
+    "ten": "hanh_dong",
+    "kieu": "varchar(50)",
+    "null": "Không",
+    "khoa": "",
+    "mac_dinh": "",
+    "ghi_chu": "THEM, SUA, XOA, DANG_NHAP...",
+    "extra": ""
+   },
+   {
+    "ten": "bang_tac_dong",
+    "kieu": "varchar(50)",
+    "null": "Có",
+    "khoa": "",
+    "mac_dinh": "",
+    "ghi_chu": "",
+    "extra": ""
+   },
+   {
+    "ten": "khoa_chinh",
+    "kieu": "varchar(50)",
+    "null": "Có",
+    "khoa": "",
+    "mac_dinh": "",
+    "ghi_chu": "",
+    "extra": ""
+   },
+   {
+    "ten": "du_lieu_cu",
+    "kieu": "json",
+    "null": "Có",
+    "khoa": "",
+    "mac_dinh": "",
+    "ghi_chu": "",
+    "extra": ""
+   },
+   {
+    "ten": "du_lieu_moi",
+    "kieu": "json",
+    "null": "Có",
+    "khoa": "",
+    "mac_dinh": "",
+    "ghi_chu": "",
+    "extra": ""
+   },
+   {
+    "ten": "dia_chi_ip",
+    "kieu": "varchar(45)",
+    "null": "Có",
+    "khoa": "",
+    "mac_dinh": "",
+    "ghi_chu": "",
+    "extra": ""
+   },
+   {
+    "ten": "thoi_gian",
+    "kieu": "datetime",
+    "null": "Không",
+    "khoa": "",
+    "mac_dinh": "CURRENT_TIMESTAMP",
+    "ghi_chu": "",
+    "extra": "DEFAULT_GENERATED"
+   }
+  ]
+ },
+ "anh_giao_dien": {
+  "mo_ta": "Ảnh giao diện ở các vị trí cố định (ảnh bìa trang chủ, bản đồ showroom, ảnh trang đăng nhập/đăng ký) để quản trị viên thay mà không cần sửa mã nguồn.",
+  "comment": "Ảnh giao diện tĩnh cho phép quản trị viên thay thế",
+  "cot": [
+   {
+    "ten": "id",
+    "kieu": "int unsigned",
+    "null": "Không",
+    "khoa": "PK",
+    "mac_dinh": "",
+    "ghi_chu": "",
+    "extra": "auto_increment"
+   },
+   {
+    "ten": "ma_vi_tri",
+    "kieu": "varchar(50)",
+    "null": "Không",
+    "khoa": "UQ",
+    "mac_dinh": "",
+    "ghi_chu": "Khoá kỹ thuật, mã nguồn tra theo",
+    "extra": ""
+   },
+   {
+    "ten": "ten_vi_tri",
+    "kieu": "varchar(150)",
+    "null": "Không",
+    "khoa": "",
+    "mac_dinh": "",
+    "ghi_chu": "Nhãn hiển thị ở trang quản trị",
+    "extra": ""
+   },
+   {
+    "ten": "nhom",
+    "kieu": "varchar(30)",
+    "null": "Không",
+    "khoa": "",
+    "mac_dinh": "",
+    "ghi_chu": "TRANG_CHU, GIOI_THIEU, LIEN_HE, XAC_THUC",
+    "extra": ""
+   },
+   {
+    "ten": "duong_dan",
+    "kieu": "varchar(255)",
+    "null": "Có",
+    "khoa": "",
+    "mac_dinh": "",
+    "ghi_chu": "NULL = dùng ảnh mặc định đóng gói sẵn",
+    "extra": ""
+   },
+   {
+    "ten": "alt_text",
+    "kieu": "varchar(200)",
+    "null": "Có",
+    "khoa": "",
+    "mac_dinh": "",
+    "ghi_chu": "Mô tả ảnh cho SEO và trình đọc màn hình",
+    "extra": ""
+   },
+   {
+    "ten": "ghi_chu",
+    "kieu": "varchar(255)",
+    "null": "Có",
+    "khoa": "",
+    "mac_dinh": "",
+    "ghi_chu": "Gợi ý kích thước cho người tải lên",
+    "extra": ""
+   },
+   {
+    "ten": "thu_tu",
+    "kieu": "smallint",
+    "null": "Không",
+    "khoa": "",
+    "mac_dinh": "0",
+    "ghi_chu": "",
+    "extra": ""
+   },
+   {
+    "ten": "ngay_cap_nhat",
+    "kieu": "datetime",
+    "null": "Không",
+    "khoa": "",
+    "mac_dinh": "CURRENT_TIMESTAMP",
+    "ghi_chu": "",
+    "extra": "DEFAULT_GENERATED on update CURRENT_TIMESTAMP"
+   }
+  ]
+ }
+}

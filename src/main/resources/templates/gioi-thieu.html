@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="vi">
+<head th:replace="~{fragments/layout :: head('Giới thiệu')}"></head>
+<body>
+<div th:replace="~{fragments/icon :: sprite}"></div>
+<div th:replace="~{fragments/layout :: thanhTren}"></div>
+<header th:replace="~{fragments/layout :: dauTrang}"></header>
+
+<main class="than-trang">
+    <section class="dai-banner">
+        <div class="khung">
+            <div class="dai-banner-noi">
+                <div class="nhan-nho">Câu chuyện thương hiệu</div>
+                <h1>Từ những đồi trà vùng cao đến tách trà của bạn</h1>
+                <p>Trà Olong tuyển chọn từ ba vùng trà nổi tiếng Việt Nam: Thái Nguyên, Mộc Châu và Bảo Lộc.
+                   Mỗi mẻ trà đều được thử nếm, kiểm định và đóng gói trong vòng 48 giờ sau khi sao khô.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="muc">
+        <div class="khung">
+            <div class="luoi luoi-2" style="align-items:center;gap:44px">
+                <div>
+                    <h2>Sứ mệnh</h2>
+                    <p>Chúng tôi tin rằng một tách trà ngon bắt đầu từ việc tôn trọng người trồng trà. Trà Olong
+                       làm việc trực tiếp với 12 hộ nông dân tại Thái Nguyên và Mộc Châu, cam kết thu mua với giá
+                       cao hơn thị trường 15% để họ yên tâm chăm sóc những luống trà lâu năm.</p>
+                    <p>Song song với đó, chúng tôi giữ quy trình sao sấy thủ công truyền thống ở công đoạn làm khô
+                       và ướp hương, chỉ ứng dụng máy móc ở khâu sàng lọc và đóng gói để bảo đảm vệ sinh.</p>
+                    <div class="luoi luoi-3" style="margin-top:24px">
+                        <div class="o-chi-so"><strong>12</strong><span>hộ trồng trà đồng hành</span></div>
+                        <div class="o-chi-so"><strong>3</strong><span>vùng nguyên liệu</span></div>
+                        <div class="o-chi-so"><strong>48h</strong><span>từ sao khô đến đóng gói</span></div>
+                    </div>
+                </div>
+                <div>
+                    <img th:src="@{${anhGiaoDien['gioi-thieu-su-menh'].duongDan}}"
+                         th:alt="${anhGiaoDien['gioi-thieu-su-menh'].altText}"
+                         style="width:100%;border-radius:16px;box-shadow:0 18px 40px rgba(22,62,44,.16)">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="muc" style="background:var(--kem)">
+        <div class="khung">
+            <div class="dau-muc">
+                <h2>Ba dòng trà chủ lực</h2>
+                <p>Mỗi dòng trà có một tính cách riêng, phù hợp với những cách thưởng trà khác nhau.</p>
+            </div>
+            <div class="luoi luoi-3">
+                <div class="the-thuong-hieu" th:each="th : ${dsThuongHieuTrang}">
+                    <img th:src="@{${th.logoUrl}}" th:alt="${th.tenThuongHieu}">
+                    <h3 th:text="${#strings.replace(th.tenThuongHieu, 'Trà Olong ', '')}">Nguyên Bản</h3>
+                    <p th:text="${th.moTa}">Vị chát nhẹ, hậu ngọt sâu, hương cốm non.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="muc">
+        <div class="khung">
+            <div class="dau-muc">
+                <h2>Quy trình từ đồi trà đến tách trà</h2>
+            </div>
+            <div class="luoi luoi-4">
+                <div class="hop" style="text-align:center">
+                    <div style="font-size:1.6rem;color:var(--vang);font-weight:800">01</div>
+                    <h3 style="margin:8px 0">Hái trà</h3>
+                    <p style="font-size:.92rem">Hái tay vào sáng sớm, chọn búp một tôm hai lá non.</p>
+                </div>
+                <div class="hop" style="text-align:center">
+                    <div style="font-size:1.6rem;color:var(--vang);font-weight:800">02</div>
+                    <h3 style="margin:8px 0">Làm héo</h3>
+                    <p style="font-size:.92rem">Rải mỏng trong 6 giờ để lá mất 30% nước, tạo tiền đề lên men.</p>
+                </div>
+                <div class="hop" style="text-align:center">
+                    <div style="font-size:1.6rem;color:var(--vang);font-weight:800">03</div>
+                    <h3 style="margin:8px 0">Sao sấy</h3>
+                    <p style="font-size:.92rem">Sao thủ công trong chảo gang, đảo đều tay ở 200°C.</p>
+                </div>
+                <div class="hop" style="text-align:center">
+                    <div style="font-size:1.6rem;color:var(--vang);font-weight:800">04</div>
+                    <h3 style="margin:8px 0">Đóng gói</h3>
+                    <p style="font-size:.92rem">Hút chân không, dán nhãn và xuất kho trong 48 giờ.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer th:replace="~{fragments/layout :: chanTrang}"></footer>
+<div th:replace="~{fragments/layout :: script}"></div>
+</body>
+</html>

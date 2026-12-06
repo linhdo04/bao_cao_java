@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="vi">
+<head th:replace="~{fragments/layout :: head(${bv.tieuDe})}"></head>
+<body>
+<div th:replace="~{fragments/icon :: sprite}"></div>
+<div th:replace="~{fragments/layout :: thanhTren}"></div>
+<header th:replace="~{fragments/layout :: dauTrang}"></header>
+
+<main class="than-trang">
+    <div class="khung khung-bai-viet">
+        <div class="duong-dan">
+            <a th:href="@{/}">Trang chủ</a><span>/</span>
+            <a th:href="@{/bai-viet}">Bài viết</a><span>/</span>
+            <span th:text="${bv.tieuDe}">Tiêu đề</span>
+        </div>
+
+        <article class="bai-viet">
+            <div class="danh-muc-bv" th:if="${bv.danhMucBaiViet != null}"
+                 th:text="${bv.danhMucBaiViet.ten}">Chuyện trà</div>
+            <h1 th:text="${bv.tieuDe}">Tiêu đề</h1>
+            <div class="meta-bv">
+                <span th:if="${bv.tacGia != null}" th:text="'Đăng bởi ' + ${bv.tacGia.hoTen}">Tác giả</span>
+                <span th:if="${bv.ngayDang != null}" th:text="'· ' + ${#temporals.format(bv.ngayDang, 'dd/MM/yyyy')}">· Ngày</span>
+                <span th:text="'· ' + ${bv.luotXem} + ' lượt xem'">· 0 lượt xem</span>
+            </div>
+
+            <img class="anh-bv" th:if="${bv.anhDaiDien != null}" th:src="@{${bv.anhDaiDien}}" th:alt="${bv.tieuDe}">
+
+            <p class="tom-tat-bv" th:if="${bv.tomTat != null}" th:text="${bv.tomTat}">Tóm tắt</p>
+
+            <div class="noi-dung-bv">
+                <div th:utext="${bv.noiDung}">Nội dung bài viết</div>
+            </div>
+
+            <div class="chia-se-bv">
+                <span>Chia sẻ bài viết</span>
+                <a th:href="@{'https://www.facebook.com/sharer/sharer.php?u=http://localhost:8080/bai-viet/' + ${bv.slug}}"
+                   target="_blank" rel="noopener">Facebook</a>
+            </div>
+        </article>
+
+        <aside class="hop tu-van-bv">
+            <h3>Cần chọn trà cho mình?</h3>
+            <p>Gọi <strong>1900 6868</strong> hoặc để lại lời nhắn, đội ngũ Trà Olong sẽ tư vấn theo khẩu vị và ngân sách của bạn.</p>
+            <a th:href="@{/lien-he}" class="nut nut-chinh">Gửi câu hỏi</a>
+        </aside>
+
+        <section class="muc" th:if="${!#lists.isEmpty(dsLienQuan)}">
+            <div class="muc-dau">
+                <div>
+                    <h2>Bài viết liên quan</h2>
+                </div>
+                <a th:href="@{/bai-viet}" class="nut nut-vien">Xem tất cả</a>
+            </div>
+            <div class="luoi luoi-3">
+                <a class="the-bai-viet" th:each="lq : ${dsLienQuan}"
+                   th:href="@{/bai-viet/{slug}(slug=${lq.slug})}">
+                    <img th:src="@{${lq.anhDaiDien}}" th:alt="${lq.tieuDe}" loading="lazy">
+                    <div class="than">
+                        <div class="danh-muc" th:text="${lq.danhMucBaiViet != null} ? ${lq.danhMucBaiViet.ten} : 'Chuyện trà'">Danh mục</div>
+                        <h3 th:text="${lq.tieuDe}">Tiêu đề</h3>
+                        <div class="meta">
+                            <span th:text="${#temporals.format(lq.ngayDang, 'dd/MM/yyyy')}">01/01/2026</span>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </section>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: chanTrang}"></footer>
+<div th:replace="~{fragments/layout :: script}"></div>
+</body>
+</html>

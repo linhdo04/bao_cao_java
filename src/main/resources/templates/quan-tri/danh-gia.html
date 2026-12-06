@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="vi">
+<head th:replace="~{fragments/qt-layout :: headQt('Đánh giá')}"></head>
+<body class="qt">
+<aside th:replace="~{fragments/qt-layout :: thanhBen}"></aside>
+<div class="qt-noi-dung">
+    <header th:replace="~{fragments/qt-layout :: dauQt('Đánh giá')}"></header>
+    <div th:replace="~{fragments/qt-layout :: thongBao}"></div>
+
+    <div class="qt-the-bang">
+        <div class="qt-dau-bang">
+            <div class="qt-loc">
+                <a th:href="@{/quan-tri/danh-gia}" class="chip" th:classappend="${trangThaiChon == null} ? 'dang-chon'">Tất cả</a>
+                <a th:each="tt : ${dsTrangThai}" th:href="@{/quan-tri/danh-gia(trang-thai=${tt.name()})}"
+                   class="chip" th:classappend="${trangThaiChon != null and trangThaiChon.name() == tt.name()} ? 'dang-chon'"
+                   th:text="${tt.moTa}">Chờ duyệt</a>
+            </div>
+            <span class="phu" th:text="${#lists.size(dsDg)} + ' đánh giá'">0</span>
+        </div>
+        <table class="bang-qt">
+            <thead>
+            <tr><th>Sản phẩm</th><th>Người gửi</th><th>Nội dung</th><th class="giua">Điểm</th><th>Ngày</th><th>Duyệt</th></tr>
+            </thead>
+            <tbody>
+            <tr th:each="dg : ${dsDg}">
+                <td>
+                    <div class="ten-sp" th:text="${dg.sanPham.tenSanPham}">Sản phẩm</div>
+                    <div class="phu-sp" th:text="${dg.sanPham.maSanPham}">Mã</div>
+                </td>
+                <td>
+                    <div th:text="${dg.nguoiDung.hoTen}">Tên</div>
+                    <div class="phu-sp" th:text="${dg.nguoiDung.email}">email</div>
+                </td>
+                <td style="max-width:340px">
+                    <div class="ten-sp" th:text="${dg.tieuDe}">Tiêu đề</div>
+                    <div class="phu-sp" th:text="${dg.noiDung}">Nội dung</div>
+                </td>
+                <td class="giua"><span class="qt-sao" th:text="${'★'.repeat(dg.diem) + '☆'.repeat(5 - dg.diem)}">★★★★★</span></td>
+                <td th:text="${#temporals.format(dg.ngayTao, 'dd/MM/yyyy')}">—</td>
+                <td>
+                    <form th:action="@{/quan-tri/danh-gia/{id}(id=${dg.id})}" method="post" style="display:flex;gap:6px">
+                        <select name="trangThai" style="padding:6px;border:1px solid #dde4d5;border-radius:7px;font-size:.8rem">
+                            <option th:each="t : ${dsTrangThai}" th:value="${t.name()}" th:text="${t.moTa}"
+                                    th:selected="${t.name() == dg.trangThai.name()}">Duyệt</option>
+                        </select>
+                        <button type="submit" class="nut nut-vien nut-nho">Lưu</button>
+                    </form>
+                    <span class="nhan-tt" style="margin-top:6px;display:inline-block"
+                          th:classappend="${dg.trangThai.css}" th:text="${dg.trangThai.moTa}">Chờ</span>
+                </td>
+            </tr>
+            <tr th:if="${#lists.isEmpty(dsDg)}"><td colspan="6" class="trong">Không có đánh giá nào</td></tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+<div th:replace="~{fragments/qt-layout :: scriptQt}"></div>
+</body>
+</html>

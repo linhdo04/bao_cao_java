@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<!--
+  Phân trang dùng chung.
+  Tham số: url  — đường dẫn đã kèm sẵn các tham số lọc, CHƯA có tham số trang;
+           trang — trang hiện tại (bắt đầu từ 1);
+           tong — tổng số trang.
+  Ghép tham số trang bằng phép nối chuỗi thuần để không phải dựng lại URL ở
+  từng vị trí gọi.
+-->
+<nav th:fragment="thanh(url, trang, tong)" class="phan-trang" th:if="${tong != null and tong > 1}">
+    <a th:if="${trang > 1}" th:href="${url + (url.contains('?') ? '&' : '?') + 'trang=' + (trang - 1)}">&larr; Trước</a>
+    <span th:if="${trang <= 1}" class="tat">&larr; Trước</span>
+
+    <th:block th:each="i : ${#numbers.sequence(1, tong)}">
+        <span th:if="${i == trang}" class="hien" th:text="${i}">1</span>
+        <a th:if="${i != trang}" th:href="${url + (url.contains('?') ? '&' : '?') + 'trang=' + i}" th:text="${i}">2</a>
+    </th:block>
+
+    <a th:if="${trang < tong}" th:href="${url + (url.contains('?') ? '&' : '?') + 'trang=' + (trang + 1)}">Sau &rarr;</a>
+    <span th:if="${trang >= tong}" class="tat">Sau &rarr;</span>
+</nav>
+</body>
+</html>

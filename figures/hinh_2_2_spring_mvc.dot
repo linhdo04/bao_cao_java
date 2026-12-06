@@ -1,0 +1,28 @@
+
+digraph mvc {
+  graph [rankdir=LR, fontname="Arial Unicode MS", fontsize=13, bgcolor="white",
+         nodesep=0.4, ranksep=0.9, pad=0.25];
+  node  [fontname="Arial Unicode MS", fontsize=12, shape=box, style="rounded,filled",
+         fillcolor="#DCEAF7", color="#1F4E79", penwidth=1.4, width=1.9, height=0.75];
+  edge  [fontname="Arial Unicode MS", fontsize=10, color="#3A3A3A", penwidth=1.4, arrowsize=0.7];
+
+  a [label="Client\n(Trình duyệt)", fillcolor="#E8E8E8", color="#555555"];
+  b [label="DispatcherServlet\n(Front Controller)", fillcolor="#FADFB8", color="#7B3F00"];
+  c [label="HandlerMapping\nánh xạ URL → Controller", fillcolor="#DCEBC8", color="#3B5323"];
+  d [label="Controller\n@Controller", fillcolor="#FADFB8", color="#7B3F00"];
+  e [label="Service\n@service", fillcolor="#FADFB8", color="#7B3F00"];
+  f [label="Repository\nSpring Data JPA", fillcolor="#DCEBC8", color="#3B5323"];
+  g [label="ModelAndView\n+ ViewResolver", fillcolor="#DCEBC8", color="#3B5323"];
+  h [label="View\nThymeleaf → HTML", fillcolor="#DCEAF7", color="#1F4E79"];
+
+  a -> b [label="1. HTTP request\n    GET /san-pham"];
+  b -> c [label="2. tra cứu handler"];
+  c -> d [label="3. trả về handler"];
+  d -> e [label="4. gọi nghiệp vụ"];
+  e -> f [label="5. truy vấn dữ liệu"];
+  f -> e [label="6. kết quả", style=dashed];
+  e -> d [label="7. dữ liệu", style=dashed];
+  d -> g [label="8. trả ModelAndView"];
+  g -> h [label="9. render"];
+  h -> a [label="10. HTTP response\n    (HTML)", style=dashed];
+}

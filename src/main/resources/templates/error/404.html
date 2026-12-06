@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="vi">
+<head th:replace="~{fragments/layout :: head('Không tìm thấy trang')}"></head>
+<body>
+<div th:replace="~{fragments/icon :: sprite}"></div>
+<div th:replace="~{fragments/layout :: thanhTren}"></div>
+<header th:replace="~{fragments/layout :: dauTrang}"></header>
+<main class="than-trang">
+    <div class="khung">
+        <div class="trong" style="padding:80px 20px">
+            <div class="bieu-tuong"><svg class="ic" aria-hidden="true"><use href="#i-la"/></svg></div>
+            <h1 style="font-size:2rem">404 - Không tìm thấy trang</h1>
+            <p>Đường dẫn không tồn tại hoặc nội dung đã được gỡ.</p>
+            <a th:href="@{/}" class="nut nut-chinh">Về trang chủ</a>
+        </div>
+    </div>
+</main>
+<footer th:replace="~{fragments/layout :: chanTrang}"></footer>
+</body>
+</html>

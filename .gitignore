@@ -1,0 +1,6 @@
+target/
+tools/
+uploads/
+*.log
+.DS_Store
+tools/shot/node_modules/

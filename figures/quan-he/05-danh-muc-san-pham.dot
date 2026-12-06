@@ -1,0 +1,22 @@
+digraph Q {
+  graph [rankdir=LR, fontname="Times New Roman", pad="0.15", nodesep=0.55,
+         ranksep=0.85, bgcolor="white"];
+  node  [shape=plaintext, fontname="Times New Roman", fontsize=11];
+  edge  [fontname="Times New Roman", fontsize=10, color="#2F6B49",
+         arrowhead=none, penwidth=1.3];
+
+  A [label=  <<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" BGCOLOR="#EAF2E4" COLOR="#2F6B49">
+    <TR><TD BGCOLOR="#CFE3C6"><B>DANH_MUC</B></TD></TR>
+      <TR><TD ALIGN="LEFT" PORT="c0">id</TD></TR>
+      <TR><TD ALIGN="LEFT" PORT="c1">ten_danh_muc</TD></TR>
+      <TR><TD ALIGN="LEFT" PORT="c2">slug</TD></TR>
+  </TABLE>>];
+  B [label=  <<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" BGCOLOR="#EAF2E4" COLOR="#2F6B49">
+    <TR><TD BGCOLOR="#CFE3C6"><B>SAN_PHAM</B></TD></TR>
+      <TR><TD ALIGN="LEFT" PORT="c0">id</TD></TR>
+      <TR><TD ALIGN="LEFT" PORT="c1">ten_san_pham</TD></TR>
+      <TR><TD ALIGN="LEFT" PORT="c2">danh_muc_id</TD></TR>
+  </TABLE>>];
+
+  A -> B [taillabel="1", headlabel="N", label=" phân loại ", fontcolor="#204434"];
+}

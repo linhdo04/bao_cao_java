@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="vi">
+<head th:replace="~{fragments/layout :: head('Sản phẩm')}"></head>
+<body>
+<div th:replace="~{fragments/icon :: sprite}"></div>
+<div th:replace="~{fragments/layout :: thanhTren}"></div>
+<header th:replace="~{fragments/layout :: dauTrang}"></header>
+
+<main class="than-trang">
+
+    <div class="dai-banner ngan">
+        <div class="khung">
+            <span class="nhan">Bộ sưu tập trà</span>
+            <h1 th:text="${tieuDe}">Sản phẩm</h1>
+            <p>Cung cấp thông tin chi tiết về từng dòng trà: vùng nguyên liệu, quy cách đóng gói, nhiệt độ pha và hậu vị.</p>
+        </div>
+    </div>
+
+    <div class="khung">
+        <div class="duong-dan">
+            <a th:href="@{/}">Trang chủ</a><span>/</span>
+            <a th:href="@{/san-pham}">Sản phẩm</a>
+            <span th:if="${danhMucChon != null}">/</span>
+            <span th:if="${danhMucChon != null}" th:text="${danhMucChon.tenDanhMuc}">Danh mục</span>
+            <span th:if="${thuongHieuChon != null}">/</span>
+            <span th:if="${thuongHieuChon != null}" th:text="${thuongHieuChon.tenThuongHieu}">Thương hiệu</span>
+        </div>
+
+        <div class="luoi-loc">
+            <!-- CỘT LỌC -->
+            <button class="nut nut-vien nut-loc" type="button" data-mo-loc aria-expanded="false">
+                <svg class="ic" aria-hidden="true"><use href="#i-loc"/></svg>
+                Bộ lọc sản phẩm
+            </button>
+            <div class="lop-phu lop-loc" data-lop-loc hidden></div>
+            <aside class="cot-loc" data-cot-loc>
+                <div class="loc-dau">
+                    <span>Bộ lọc sản phẩm</span>
+                    <button class="nut-tron" type="button" data-dong-loc aria-label="Đóng bộ lọc">
+                        <svg class="ic" aria-hidden="true"><use href="#i-dong"/></svg>
+                    </button>
+                </div>
+                <div class="hop-loc">
+                    <h4>Danh mục</h4>
+                    <ul>
+                        <li>
+                            <a th:href="@{/san-pham}"
+                               th:classappend="${slugDanhMuc == null and slugThuongHieu == null and giaTu == null and giaDen == null} ? 'dang-chon'">Tất cả</a>
+                        </li>
+                        <li th:each="dm : ${dsDanhMucLoc}">
+                            <a th:href="@{/san-pham(danh-muc=${dm.slug})}"
+                               th:classappend="${slugDanhMuc != null and slugDanhMuc == dm.slug} ? 'dang-chon'"
+                               th:text="${dm.tenDanhMuc}">Danh mục</a>
+                            <ul class="danh-muc-con" th:if="${!#lists.isEmpty(dm.danhMucConList)}">
+                                <li th:each="con : ${dm.danhMucConList}">
+                                    <a th:href="@{/san-pham(danh-muc=${con.slug})}"
+                                       th:classappend="${slugDanhMuc != null and slugDanhMuc == con.slug} ? 'dang-chon'"
+                                       th:text="${con.tenDanhMuc}">Danh mục con</a>
+                                </li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+                <div class="hop-loc">
+                    <h4>Thương hiệu</h4>
+                    <ul>
+                        <li th:each="th : ${dsThuongHieuLoc}">
+                            <a th:href="@{/san-pham(thuong-hieu=${th.slug})}"
+                               th:classappend="${slugThuongHieu != null and slugThuongHieu == th.slug} ? 'dang-chon'"
+                               th:text="${th.tenThuongHieu}">Thương hiệu</a>
+                        </li>
+                    </ul>
+                </div>
+                <div class="hop-loc">
+                    <h4>Khoảng giá</h4>
+                    <form th:action="@{/san-pham}" method="get" class="form-gia">
+                        <input type="number" name="gia-tu" placeholder="Từ (đ)" th:value="${giaTu}" min="0" step="10000">
+                        <input type="number" name="gia-den" placeholder="Đến (đ)" th:value="${giaDen}" min="0" step="10000">
+                        <button type="submit" class="nut nut-chinh nut-nho nut-day">Lọc</button>
+                    </form>
+                </div>
+                <div class="hop-loc tu-van">
+                    <h4>Cần tư vấn?</h4>
+                    <p>Gọi <strong>1900 6868</strong> để được chọn trà theo khẩu vị.</p>
+                </div>
+                <button class="nut nut-chinh nut-day nut-dong-loc" type="button" data-xong-loc>Xem kết quả</button>
+            </aside>
+
+            <!-- KẾT QUẢ -->
+            <div class="cot-ket-qua">
+                <div class="thanh-sap-xep">
+                    <div class="so-ket-qua">
+                        <span th:text="${dsSanPham.totalElements}">0</span> sản phẩm
+                        <span th:if="${tuKhoa != null}" th:text="' cho “' + ${tuKhoa} + '”'"></span>
+                    </div>
+                    <form th:action="@{/san-pham}" method="get" class="chon-sap-xep">
+                        <input type="hidden" name="q" th:value="${tuKhoa}" th:if="${tuKhoa != null}">
+                        <input type="hidden" name="danh-muc" th:value="${slugDanhMuc}" th:if="${slugDanhMuc != null}">
+                        <input type="hidden" name="thuong-hieu" th:value="${slugThuongHieu}" th:if="${slugThuongHieu != null}">
+                        <label for="sap-xep">Sắp xếp</label>
+                        <select id="sap-xep" name="sap-xep" data-tu-gui>
+                            <option value="moi" th:selected="${sapXep == 'moi'}">Mới nhất</option>
+                            <option value="gia-tang" th:selected="${sapXep == 'gia-tang'}">Giá tăng dần</option>
+                            <option value="gia-giam" th:selected="${sapXep == 'gia-giam'}">Giá giảm dần</option>
+                            <option value="ban-chay" th:selected="${sapXep == 'ban-chay'}">Bán chạy</option>
+                            <option value="danh-gia" th:selected="${sapXep == 'danh-gia'}">Đánh giá cao</option>
+                            <option value="ten" th:selected="${sapXep == 'ten'}">Tên A → Z</option>
+                        </select>
+                    </form>
+                </div>
+
+                <div class="trong" th:if="${dsSanPham.totalElements == 0}">
+                    <div class="bieu-tuong"><svg class="ic" aria-hidden="true"><use href="#i-la"/></svg></div>
+                    <h3>Không tìm thấy sản phẩm phù hợp</h3>
+                    <p>Hãy thử từ khoá khác hoặc bỏ bớt bộ lọc.</p>
+                    <a th:href="@{/san-pham}" class="nut nut-chinh">Xem tất cả sản phẩm</a>
+                </div>
+
+                <div class="luoi luoi-3" th:if="${dsSanPham.totalElements > 0}">
+                    <div class="the-sp" th:each="sp : ${dsSanPham.content}">
+                        <a th:href="@{/san-pham/{slug}(slug=${sp.slug})}" class="khung-anh">
+                            <img th:src="@{${sp.anhChinh}}" th:alt="${sp.tenSanPham}" loading="lazy">
+                            <span class="nhan-giam" th:if="${sp.phanTramGiam > 0}" th:text="'-' + ${sp.phanTramGiam} + '%'">-10%</span>
+                            <span class="nhan-het" th:if="${!sp.conHang()}">Hết hàng</span>
+                            <span class="nhan-noi-bat" th:if="${sp.noiBat and sp.conHang()}">Nổi bật</span>
+                        </a>
+                        <div class="than">
+                            <div class="danh-muc" th:text="${sp.tenThuongHieu}">Thương hiệu</div>
+                            <div class="ten">
+                                <a th:href="@{/san-pham/{slug}(slug=${sp.slug})}" th:text="${sp.tenSanPham}">Tên</a>
+                            </div>
+                            <div class="mo-ta" th:text="${sp.moTaNgan}">Mô tả</div>
+                            <div class="day">
+                                <div>
+                                    <div class="gia">
+                                        <span th:text="${hamTien.apply(sp.giaHienThi())}">0 đ</span>
+                                        <span class="gia-cu" th:if="${sp.giaKhuyenMai != null and sp.giaKhuyenMai.compareTo(sp.giaThapNhat) < 0}"
+                                              th:text="${hamTien.apply(sp.giaThapNhat)}">0 đ</span>
+                                    </div>
+                                                                        <div class="danh-gia-nho" th:if="${sp.soDanhGia > 0}">
+                                        <span class="sao" th:text="${#strings.replace(#numbers.formatDecimal(sp.diemDanhGia, 1, 1), '.', ',')}">4.7</span>
+                                        <span class="luot" th:text="'· ' + ${sp.soDanhGia} + ' đánh giá'">· 0</span>
+                                    </div>
+                                    <div class="danh-gia-nho" th:if="${sp.soDanhGia == 0}">
+                                        <span class="luot">Chưa có đánh giá</span>
+                                    </div>
+                                </div>
+                            <a th:href="@{/san-pham/{slug}(slug=${sp.slug})}" class="nut nut-chinh nut-nho nut-xem">Xem chi tiết</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div th:replace="~{fragments/phan-trang :: thanh(${urlPhanTrang}, ${trangHienTai}, ${tongTrang})}"></div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: chanTrang}"></footer>
+<div th:replace="~{fragments/layout :: script}"></div>
+</body>
+</html>

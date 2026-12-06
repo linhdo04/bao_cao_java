@@ -1,0 +1,41 @@
+
+digraph arch {
+  graph [rankdir=TB, fontname="Arial Unicode MS", fontsize=16, bgcolor="white",
+         nodesep=0.5, ranksep=0.55, pad=0.3, compound=true];
+  node  [fontname="Arial Unicode MS", fontsize=14];
+  edge  [fontname="Arial Unicode MS", fontsize=12, color="#444444", penwidth=1.6, arrowsize=0.8];
+
+  node [shape=box, style="rounded,filled", width=3.0, height=0.85, penwidth=1.6];
+
+  subgraph cluster_pres {
+    label=<<B>TẦNG TRÌNH DIỄN (Presentation Layer)</B>>;
+    fontsize=14; color="#1F4E79"; style="rounded,dashed"; penwidth=1.8; bgcolor="#EDF4FB";
+    browser [label="Trình duyệt\n(HTML5 · CSS3 · JavaScript)", fillcolor="#D6E8F7", color="#1F4E79"];
+    view    [label="View — Thymeleaf Template Engine\n(hiển thị dữ liệu, không chứa logic nghiệp vụ)", fillcolor="#D6E8F7", color="#1F4E79"];
+  }
+
+  subgraph cluster_biz {
+    label=<<B>TẦNG NGHIỆP VỤ (Business / Service Layer)</B>>;
+    fontsize=14; color="#7B3F00"; style="rounded,dashed"; penwidth=1.8; bgcolor="#FDF4E8";
+    ctrl [label="Controller — Spring MVC @Controller / @RestController\ntiếp nhận HTTP request, điều phối xử lý", fillcolor="#FBE3C4", color="#7B3F00"];
+    svc  [label="Service — @Service\nlogic nghiệp vụ: giỏ hàng, đơn hàng, tồn kho, khuyến mại", fillcolor="#FBE3C4", color="#7B3F00"];
+    repo [label="Repository — Spring Data JPA\ntruy vấn & thao tác dữ liệu", fillcolor="#FBE3C4", color="#7B3F00"];
+  }
+
+  subgraph cluster_data {
+    label=<<B>TẦNG DỮ LIỆU (Data Layer)</B>>;
+    fontsize=14; color="#3B5323"; style="rounded,dashed"; penwidth=1.8; bgcolor="#F2F7EC";
+    ent  [label="Entity / Model — JPA @Entity\nánh xạ bảng CSDL thành đối tượng Java", fillcolor="#DCEBC8", color="#3B5323"];
+    db   [label="Hệ quản trị CSDL MySQL 8.0\nCSDL: tra_olong_db (23 bảng, InnoDB, utf8mb4)", fillcolor="#DCEBC8", color="#3B5323", shape=cylinder, height=1.2];
+  }
+
+  browser -> view  [label="HTTP request / response"];
+  view    -> ctrl  [label="gọi endpoint"];
+  ctrl    -> svc   [label="ủy thác nghiệp vụ"];
+  svc     -> repo  [label="gọi truy vấn"];
+  repo    -> ent   [label="ánh xạ ORM (Hibernate)"];
+  ent     -> db    [label="JDBC / câu lệnh SQL"];
+
+  { rank=same; browser; view; }
+  { rank=same; ctrl; svc; repo; }
+}

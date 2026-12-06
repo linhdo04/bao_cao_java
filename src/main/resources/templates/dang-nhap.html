@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="vi">
+<head th:replace="~{fragments/layout :: head('Đăng nhập')}"></head>
+<body>
+<div th:replace="~{fragments/icon :: sprite}"></div>
+<div th:replace="~{fragments/layout :: thanhTren}"></div>
+<header th:replace="~{fragments/layout :: dauTrang}"></header>
+
+<main class="than-trang">
+    <div class="khung">
+        <div class="khung-xac-thuc">
+            <div class="anh-xac-thuc">
+                <img th:src="@{${anhGiaoDien['dang-nhap'].duongDan}}"
+                     th:alt="${anhGiaoDien['dang-nhap'].altText}">
+                <div class="chu">
+                <span class="nhan-nho">TRÀ OLONG</span><h2>Trà ngon cần người biết thưởng</h2>
+                <p>Đăng nhập để theo dõi đơn hàng, lưu địa chỉ nhận và nhận ưu đãi dành riêng cho khách quen.</p>
+            </div>
+        </div>
+
+            <div class="hop-hop">
+                <h1>Đăng nhập</h1>
+                <p class="phu">Chào mừng bạn trở lại với Trà Olong.</p>
+
+                <div class="thong-bao loi" th:if="${loi != null}" th:text="${loi}"></div>
+                <div class="thong-bao ok" th:if="${thongBao != null}" th:text="${thongBao}"></div>
+
+                <form th:action="@{/dang-nhap}" method="post">
+                    <div class="form-nhom">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" required autofocus
+                               placeholder="ban@example.com">
+                    </div>
+                    <div class="form-nhom">
+                        <label for="matKhau">Mật khẩu</label>
+                        <input type="password" id="matKhau" name="matKhau" required
+                               placeholder="Tối thiểu 8 ký tự">
+                    </div>
+                    <div class="hang-giua">
+                        <label class="nho-check">
+                            <input type="checkbox" name="remember-me"> Ghi nhớ đăng nhập
+                        </label>
+                    </div>
+                    <button type="submit" class="nut nut-chinh nut-to nut-day">Đăng nhập</button>
+                </form>
+
+                <p class="chuyen-huong">
+                    Chưa có tài khoản? <a th:href="@{/dang-ky}">Đăng ký ngay</a>
+                </p>
+
+                <div class="goi-y-tk">
+                    <strong>Tài khoản dùng thử</strong>
+                    <div>Quản trị viên: <code>admin@olongtra.vn</code> / <code>Olong@2025</code></div>
+                    <div>Khách hàng: <code>ha.pham@gmail.com</code> / <code>Olong@2025</code></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: chanTrang}"></footer>
+<div th:replace="~{fragments/layout :: script}"></div>
+</body>
+</html>

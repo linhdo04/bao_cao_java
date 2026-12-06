@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="vi">
+<head th:replace="~{fragments/qt-layout :: headQt('Chi tiết đơn hàng')}"></head>
+<body class="qt">
+<aside th:replace="~{fragments/qt-layout :: thanhBen}"></aside>
+<div class="qt-noi-dung">
+    <header th:replace="~{fragments/qt-layout :: dauQt('Chi tiết đơn hàng')}"></header>
+    <div th:replace="~{fragments/qt-layout :: thongBao}"></div>
+
+    <div class="qt-chi-tiet-don">
+        <div>
+            <!-- Sản phẩm trong đơn -->
+            <div class="qt-hop">
+                <h3>Mã đơn <span th:text="${don.maDonHang}" style="color:#2f6b49">OL</span>
+                    <span class="nhan-tt" style="margin-left:8px" th:classappend="${don.trangThai.css}"
+                          th:text="${don.trangThai.moTa}">Mới</span></h3>
+                <div class="qt-ds-dong" th:each="d : ${dsDong}">
+                    <div style="flex:1">
+                        <div class="ten" th:text="${d.tenSanPham}">Sản phẩm</div>
+                        <div class="phu">
+                            <span th:text="${d.tenBienThe}">Biến thể</span> ·
+                            <span th:text="${d.maSku}">SKU</span> ·
+                            <span th:text="'SL: ' + ${d.soLuong}">SL</span> ·
+                            <span th:text="${hamTien.apply(d.donGia)}">0 đ</span>
+                        </div>
+                    </div>
+                    <strong th:text="${hamTien.apply(d.thanhTien)}">0 đ</strong>
+                </div>
+                <div style="display:flex;justify-content:space-between;padding-top:14px;border-top:1px solid #eef1e9;margin-top:10px">
+                    <span>Tiền hàng</span><span th:text="${hamTien.apply(don.tongTienHang)}">0 đ</span>
+                </div>
+                <div style="display:flex;justify-content:space-between;padding-top:6px"
+                     th:if="${don.tienGiamGia != null and don.tienGiamGia.signum() > 0}">
+                    <span>Giảm giá</span>
+                    <span style="color:#a4352b" th:text="'-' + ${hamTien.apply(don.tienGiamGia)}">0 đ</span>
+                </div>
+                <div style="display:flex;justify-content:space-between;padding-top:6px">
+                    <span>Phí vận chuyển</span><span th:text="${hamTien.apply(don.phiVanChuyen)}">0 đ</span>
+                </div>
+                <div style="display:flex;justify-content:space-between;padding-top:10px;font-weight:800;font-size:1.1rem;border-top:1px solid #eef1e9;margin-top:10px">
+                    <span>Tổng thanh toán</span><span style="color:#a4352b" th:text="${hamTien.apply(don.tongThanhToan)}">0 đ</span>
+                </div>
+            </div>
+
+            <!-- Lịch sử trạng thái -->
+            <div class="qt-hop">
+                <h3>Lịch sử xử lý</h3>
+                <ul class="dong-thoi-gian">
+                        <li th:each="ls : ${dsLichSu}">
+                            <strong th:text="${nhanTrangThaiDon.apply(ls.trangThaiMoi)}">Trạng thái</strong>
+                            <div class="phu-sp" th:text="${ls.ghiChu}">Ghi chú</div>
+                            <div class="phu-sp"
+                                 th:text="${#temporals.format(ls.thoiGian, 'dd/MM/yyyy HH:mm')} + (${ls.nguoiDung != null} ? ' · ' + ${ls.nguoiDung.hoTen} : '')">
+                                01/01</div>
+                        </li>
+                </ul>
+            </div>
+        </div>
+
+        <div>
+            <!-- Thông tin giao hàng -->
+            <div class="qt-hop">
+                <h3>Thông tin giao hàng</h3>
+                <p style="margin:0 0 6px"><strong th:text="${don.tenNguoiNhan}">Tên</strong></p>
+                <p style="margin:0 0 6px" th:text="${don.soDienThoaiNhan}">SĐT</p>
+                <p style="margin:0;color:#5c6657" th:text="${don.diaChiGiao}">Địa chỉ</p>
+                <hr style="border:0;border-top:1px solid #eef1e9;margin:14px 0">
+                <p style="margin:0 0 4px"><span class="phu-sp">Phương thức</span><br>
+                    <strong th:text="${don.phuongThucThanhToan.moTa}">COD</strong></p>
+                <p style="margin:10px 0 0"><span class="phu-sp">Thanh toán</span><br>
+                    <span class="nhan-tt" th:classappend="${don.trangThaiThanhToan.name() == 'DA_THANH_TOAN'} ? 'tt-xong' : 'tt-cho'"
+                          th:text="${don.trangThaiThanhToan.moTa}">Chưa TT</span></p>
+                <p style="margin:10px 0 0" th:if="${don.ghiChu}"><span class="phu-sp">Ghi chú</span><br>
+                    <span th:text="${don.ghiChu}">...</span></p>
+            </div>
+
+            <!-- Đổi trạng thái -->
+            <div class="qt-hop">
+                <h3>Cập nhật xử lý</h3>
+                <form th:action="@{/quan-tri/don-hang/{id}/trang-thai(id=${don.id})}" method="post">
+                    <div class="form-nhom">
+                        <label for="tt">Chuyển sang trạng thái</label>
+                        <select id="tt" name="trangThai" required>
+                            <option th:each="tt : ${keTiep}" th:value="${tt.name()}" th:text="${tt.moTa}">Trạng thái</option>
+                        </select>
+                    </div>
+                    <div class="form-nhom">
+                        <label for="gc">Ghi chú</label>
+                        <input type="text" id="gc" name="ghiChu" placeholder="Ví dụ: đã gọi xác nhận với khách">
+                    </div>
+                    <button type="submit" class="nut nut-chinh nut-to" style="width:100%">Lưu trạng thái</button>
+                    <p class="phu-sp" style="margin:8px 0 0" th:if="${#lists.isEmpty(keTiep)}">
+                        Đơn đã ở trạng thái kết thúc, không chuyển tiếp được.
+                    </p>
+                </form>
+                <form th:if="${don.trangThaiThanhToan.name() != 'DA_THANH_TOAN'}"
+                      th:action="@{/quan-tri/don-hang/{id}/da-thanh-toan(id=${don.id})}" method="post"
+                      style="margin-top:10px">
+                    <button type="submit" class="nut nut-vien nut-to" style="width:100%">Ghi nhận đã thanh toán</button>
+                </form>
+            </div>
+
+            <a th:href="@{/quan-tri/don-hang}" class="nut nut-vien nut-to" style="width:100%;text-align:center"><svg class="ic" aria-hidden="true"><use href="#i-trai"/></svg> Danh sách đơn</a>
+        </div>
+    </div>
+</div>
+<div th:replace="~{fragments/qt-layout :: scriptQt}"></div>
+</body>
+</html>

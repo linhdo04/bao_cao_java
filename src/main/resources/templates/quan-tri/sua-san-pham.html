@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="vi">
+<head th:replace="~{fragments/qt-layout :: headQt(${dangTao} ? 'Thêm sản phẩm' : 'Sửa sản phẩm')}"></head>
+<body class="qt">
+<aside th:replace="~{fragments/qt-layout :: thanhBen}"></aside>
+<div class="qt-noi-dung">
+    <header th:replace="~{fragments/qt-layout :: dauQt(${dangTao} ? 'Thêm sản phẩm' : 'Sửa sản phẩm')}"></header>
+    <div th:replace="~{fragments/qt-layout :: thongBao}"></div>
+
+    <div class="qt-chi-tiet-don">
+        <form th:action="${dangTao} ? @{/quan-tri/san-pham/tao-moi} : @{/quan-tri/san-pham/{id}(id=${sp.id})}"
+              method="post" enctype="multipart/form-data" class="qt-hop">
+            <h3 th:if="${dangTao}">Sản phẩm mới</h3>
+            <h3 th:unless="${dangTao}">
+                <span th:text="${sp.maSanPham}" style="color:#2f6b49">OL-001</span>
+                <span th:text="'— ' + ${sp.tenSanPham}" style="color:#8a968b;font-weight:400">— tên</span>
+            </h3>
+
+            <div class="qt-luoi-form">
+                <div class="form-nhom">
+                    <label for="ma">Mã sản phẩm</label>
+                    <input type="text" id="ma" name="maSanPham" maxlength="20"
+                           th:value="${dangTao} ? ${form.maSanPham} : ${form.maSanPham}"
+                           placeholder="Để trống sẽ tự sinh">
+                    <small class="goi-y">Dùng để đặt mã SKU cho biến thể.</small>
+                </div>
+                <div class="form-nhom">
+                    <label for="slug">Đường dẫn (slug)</label>
+                    <input type="text" id="slug" name="slug" maxlength="220" th:value="${form.slug}"
+                           placeholder="Để trống sẽ tự sinh từ tên">
+                </div>
+                <div class="form-nhom rong">
+                    <label for="ten">Tên sản phẩm <span class="bat-buoc">*</span></label>
+                    <input type="text" id="ten" name="tenSanPham" required maxlength="200"
+                           th:value="${form.tenSanPham}">
+                </div>
+                <div class="form-nhom">
+                    <label for="dm">Danh mục <span class="bat-buoc">*</span></label>
+                    <select id="dm" name="danhMucId" required>
+                        <option value="">— Chọn danh mục —</option>
+                        <option th:each="d : ${dsDanhMuc}" th:value="${d.id}"
+                                th:text="${d.danhMucCha != null} ? ${'  ↳ ' + d.tenDanhMuc} : ${d.tenDanhMuc}"
+                                th:selected="${form.danhMucId != null and form.danhMucId == d.id}">Danh mục</option>
+                    </select>
+                </div>
+                <div class="form-nhom">
+                    <label for="th">Thương hiệu <span class="bat-buoc">*</span></label>
+                    <select id="th" name="thuongHieuId" required>
+                        <option value="">— Chọn thương hiệu —</option>
+                        <option th:each="t : ${dsThuongHieu}" th:value="${t.id}" th:text="${t.tenThuongHieu}"
+                                th:selected="${form.thuongHieuId != null and form.thuongHieuId == t.id}">Thương hiệu</option>
+                    </select>
+                </div>
+                <div class="form-nhom rong">
+                    <label for="mota">Mô tả ngắn</label>
+                    <textarea id="mota" name="moTaNgan" rows="2" maxlength="500" th:text="${form.moTaNgan}"></textarea>
+                </div>
+                <div class="form-nhom rong">
+                    <label for="motadai">Mô tả chi tiết</label>
+                    <textarea id="motadai" name="moTaChiTiet" rows="6" th:text="${form.moTaChiTiet}"></textarea>
+                </div>
+                <div class="form-nhom">
+                    <label for="gia">Giá niêm yết (đ) <span class="bat-buoc">*</span></label>
+                    <input type="number" id="gia" name="giaNiemYet" min="0" step="1000" required
+                           th:value="${form.giaNiemYet}">
+                </div>
+                <div class="form-nhom">
+                    <label for="tt">Trạng thái</label>
+                    <select id="tt" name="trangThai">
+                        <option th:each="t : ${dsTrangThai}" th:value="${t.name()}" th:text="${t.moTa}"
+                                th:selected="${form.trangThai != null and t.name() == form.trangThai.name()}">Đang bán</option>
+                    </select>
+                </div>
+                <div class="form-nhom">
+                    <label for="cx">Xuất xứ</label>
+                    <input type="text" id="cx" name="xuatXu" maxlength="100" th:value="${form.xuatXu}"
+                           placeholder="Thái Nguyên, Việt Nam">
+                </div>
+                <div class="form-nhom">
+                    <label for="hv">Hương vị</label>
+                    <input type="text" id="hv" name="huongVi" maxlength="255" th:value="${form.huongVi}"
+                           placeholder="Hoa lan, mật ong, hậu ngọt">
+                </div>
+                <div class="form-nhom">
+                    <label for="qc">Quy cách đóng gói</label>
+                    <input type="text" id="qc" name="quyCachDongGoi" maxlength="100" th:value="${form.quyCachDongGoi}"
+                           placeholder="Hộp 50 g">
+                </div>
+                <div class="form-nhom">
+                    <label for="nd">Nhiệt độ pha</label>
+                    <input type="text" id="nd" name="nhietDoPha" maxlength="100" th:value="${form.nhietDoPha}"
+                           placeholder="90°C">
+                </div>
+                <div class="form-nhom rong">
+                    <label for="tp">Thành phần</label>
+                    <textarea id="tp" name="thanhPhan" rows="2" maxlength="1000" th:text="${form.thanhPhan}"></textarea>
+                </div>
+                <div class="form-nhom rong">
+                    <label for="bq">Hướng dẫn bảo quản</label>
+                    <textarea id="bq" name="huongDanBaoQuan" rows="2" maxlength="500" th:text="${form.huongDanBaoQuan}"></textarea>
+                </div>
+                <div class="form-nhom rong" style="display:flex;align-items:center;gap:9px;padding-top:6px">
+                    <input type="checkbox" id="nb" name="noiBat" value="true" th:checked="${form.noiBat}"
+                           style="width:auto">
+                    <label for="nb" style="margin:0">Hiển thị ở khối nổi bật trang chủ</label>
+                </div>
+            </div>
+
+            <!-- Ảnh: chỉ tải lên khi thêm mới; sau đó quản lý ở trang Hình ảnh -->
+            <div th:if="${dangTao}" class="khoi-tai-anh">
+                <label class="nhan-khoi">Ảnh sản phẩm</label>
+                <div class="o-tai-anh" data-o-anh>
+                    <div class="vung-tha" data-vung-tha tabindex="0">
+                        <svg class="ic" aria-hidden="true"><use href="#i-tai-len"/></svg>
+                        <div class="chu">Kéo ảnh vào đây hoặc bấm để chọn<small>JPG, PNG, WEBP, GIF · tối đa 5 MB mỗi ảnh</small></div>
+                        <input type="file" name="dsTep" accept="image/jpeg,image/png,image/webp,image/gif" multiple>
+                    </div>
+                    <div class="o-anh-xem-truoc" data-xem-truoc></div>
+                    <div class="ghi-chu" data-ghi-chu>Chưa chọn ảnh nào</div>
+                </div>
+                <p class="goi-y">Ảnh đầu tiên được đặt làm ảnh chính. Có thể thêm ảnh sau ở mục Hình ảnh.</p>
+            </div>
+
+            <!-- Biến thể: khi thêm mới thì tạo biến thể đầu tiên kèm theo -->
+            <div th:if="${dangTao}" class="khoi-bien-the">
+                <label class="nhan-khoi">Biến thể đầu tiên <span class="bat-buoc">*</span></label>
+                <div class="qt-luoi-form">
+                    <div class="form-nhom">
+                        <label for="bt-ten">Tên biến thể</label>
+                        <input type="text" id="bt-ten" name="tenBienThe" maxlength="150" placeholder="Hộp 50 g">
+                    </div>
+                    <div class="form-nhom">
+                        <label for="bt-qc">Quy cách</label>
+                        <input type="text" id="bt-qc" name="quyCach" maxlength="100" placeholder="Túi giấy 50 g">
+                    </div>
+                    <div class="form-nhom">
+                        <label for="bt-gia">Giá bán (đ) <span class="bat-buoc">*</span></label>
+                        <input type="number" id="bt-gia" name="giaBan" min="0" step="1000" required>
+                    </div>
+                    <div class="form-nhom">
+                        <label for="bt-ton">Số lượng tồn</label>
+                        <input type="number" id="bt-ton" name="soLuongTon" min="0" step="1" value="0">
+                    </div>
+                </div>
+                <p class="goi-y">Sản phẩm chưa có biến thể thì trang chi tiết sẽ khoá nút "Thêm vào giỏ".</p>
+            </div>
+
+            <div class="hang-nut">
+                <button type="submit" class="nut nut-chinh nut-to">
+                    <svg class="ic" aria-hidden="true"><use href="#i-but"/></svg>
+                    <span th:text="${dangTao} ? 'Thêm sản phẩm' : 'Lưu thay đổi'">Lưu</span>
+                </button>
+                <a th:href="@{/quan-tri/san-pham}" class="nut nut-vien nut-to">Huỷ</a>
+            </div>
+        </form>
+
+        <div th:unless="${dangTao}">
+            <div class="qt-hop">
+                <div class="dau-hop-gon">
+                    <h3>Biến thể &amp; tồn kho</h3>
+                    <span class="phu" th:text="${#lists.size(dsBienThe)} + ' biến thể'">0 biến thể</span>
+                </div>
+                <table class="bang-qt">
+                    <thead>
+                    <tr><th>SKU</th><th class="phai">Giá bán</th><th class="giua">Tồn</th><th></th></tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="bt : ${dsBienThe}">
+                        <td>
+                            <div class="ma" th:text="${bt.maSku}">SKU</div>
+                            <div class="phu-sp" th:text="${bt.tenBienThe}">Biến thể</div>
+                        </td>
+                        <td class="phai">
+                            <div th:text="${hamTien.apply(bt.giaBan)}">0 đ</div>
+                            <div class="phu-sp" th:if="${bt.giaKhuyenMai != null}"
+                                 th:text="${hamTien.apply(bt.giaKhuyenMai)}">0 đ</div>
+                        </td>
+                        <td class="giua">
+                            <span class="nhan-tt" th:classappend="${bt.soLuongTon <= bt.soLuongToiThieu} ? 'tt-huy' : 'tt-xong'"
+                                  th:text="${bt.soLuongTon}">0</span>
+                        </td>
+                        <td class="phai">
+                            <form th:action="@{/quan-tri/bien-the/{id}/xoa(id=${bt.id})}" method="post"
+                                  data-xac-nhan="Xoá biến thể này?">
+                                <input type="hidden" name="sanPhamId" th:value="${sp.id}">
+                                <button type="submit" class="nut nut-vien nut-nho" title="Xoá biến thể">
+                                    <svg class="ic" aria-hidden="true"><use href="#i-thung-rac"/></svg>
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                    <tr th:if="${#lists.isEmpty(dsBienThe)}">
+                        <td colspan="4" class="giua phu">Chưa có biến thể — sản phẩm chưa bán được</td>
+                    </tr>
+                    </tbody>
+                </table>
+
+                <form th:action="@{/quan-tri/san-pham/{id}/bien-the(id=${sp.id})}" method="post" class="o-them-bien-the">
+                    <div class="qt-luoi-form">
+                        <div class="form-nhom">
+                            <label for="nt">Tên biến thể</label>
+                            <input type="text" id="nt" name="tenBienThe" maxlength="150" placeholder="Hộp 100 g">
+                        </div>
+                        <div class="form-nhom">
+                            <label for="nq">Quy cách</label>
+                            <input type="text" id="nq" name="quyCach" maxlength="100" placeholder="Túi giấy 100 g">
+                        </div>
+                        <div class="form-nhom">
+                            <label for="ng">Giá bán (đ) <span class="bat-buoc">*</span></label>
+                            <input type="number" id="ng" name="giaBan" min="0" step="1000" required>
+                        </div>
+                        <div class="form-nhom">
+                            <label for="nk">Khối lượng (g)</label>
+                            <input type="number" id="nk" name="khoiLuongGram" min="0" step="1">
+                        </div>
+                        <div class="form-nhom">
+                            <label for="ngg">Giá khuyến mại (đ)</label>
+                            <input type="number" id="ngg" name="giaKhuyenMai" min="0" step="1000">
+                        </div>
+                        <div class="form-nhom">
+                            <label for="nto">Tồn kho</label>
+                            <input type="number" id="nto" name="soLuongTon" min="0" step="1" value="0">
+                        </div>
+                        <div class="form-nhom">
+                            <label for="ntt">Ngưỡng cảnh báo</label>
+                            <input type="number" id="ntt" name="soLuongToiThieu" min="0" step="1" value="5">
+                        </div>
+                        <div class="form-nhom" style="display:flex;align-items:flex-end">
+                            <button type="submit" class="nut nut-chinh nut-nho" style="width:100%">Thêm biến thể</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+            <div class="qt-hop hop-nguy-hiem">
+                <h3>Xoá sản phẩm</h3>
+                <p class="phu">Chỉ xoá được sản phẩm chưa phát sinh đơn hàng và chưa có phiếu nhập kho. Ngược lại hãy chuyển trạng thái sang “Ngừng bán” để giữ lịch sử.</p>
+                <form th:action="@{/quan-tri/san-pham/{id}/xoa(id=${sp.id})}" method="post"
+                      data-xac-nhan="Xoá vĩnh viễn sản phẩm này cùng toàn bộ ảnh và biến thể?">
+                    <button type="submit" class="nut nut-vien nut-nho nut-nguy-hiem">
+                        <svg class="ic" aria-hidden="true"><use href="#i-thung-rac"/></svg> Xoá sản phẩm
+                    </button>
+                </form>
+            </div>
+
+            <a th:href="@{/quan-tri/san-pham}" class="nut nut-vien nut-to" style="width:100%;text-align:center;margin-top:12px">
+                <svg class="ic" aria-hidden="true"><use href="#i-trai"/></svg> Danh sách sản phẩm
+            </a>
+        </div>
+    </div>
+</div>
+<div th:replace="~{fragments/qt-layout :: scriptQt}"></div>
+</body>
+</html>

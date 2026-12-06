@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="vi">
+<head th:replace="~{fragments/layout :: head('Không có quyền truy cập')}"></head>
+<body>
+<div th:replace="~{fragments/icon :: sprite}"></div>
+<div th:replace="~{fragments/layout :: thanhTren}"></div>
+<header th:replace="~{fragments/layout :: dauTrang}"></header>
+<main class="than-trang">
+    <div class="khung">
+        <div class="trong" style="padding:80px 20px">
+            <div class="bieu-tuong"><svg class="ic" aria-hidden="true"><use href="#i-khoa"/></svg></div>
+            <h1 style="font-size:2rem">403 - Không có quyền truy cập</h1>
+            <p>Tài khoản của bạn không được phép mở trang này. Khu vực quản trị chỉ dành cho quản trị viên và nhân viên.</p>
+            <a th:href="@{/}" class="nut nut-chinh">Về trang chủ</a>
+        </div>
+    </div>
+</main>
+<footer th:replace="~{fragments/layout :: chanTrang}"></footer>
+</body>
+</html>

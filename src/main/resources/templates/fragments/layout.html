@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:fragment="head(tieuDe)">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${tieuDe} + ' — Trà Olong'">Trà Olong</title>
+    <meta name="description" content="Website giới thiệu và bán trà Olong — đặc sản trà xanh vùng cao Thái Nguyên, Mộc Châu, Bảo Lộc.">
+    <link rel="preload" th:href="@{/fonts/be-vietnam-pro-400-latin.woff2}" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" th:href="@{/fonts/be-vietnam-pro-400-vietnamese.woff2}" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" th:href="@{/css/fonts.css}">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23163e2c'/%3E%3Cpath d='M9 22c2-9 8-13 14-14-1 8-6 13-14 14z' fill='%23c8a951'/%3E%3C/svg%3E">
+</head>
+<body>
+
+<!-- ================= THANH TRÊN CÙNG ================= -->
+<div th:fragment="thanhTren" class="thanh-tren">
+    <div class="khung">
+        <div class="trai">
+            <span class="muc-tren"><svg class="ic" aria-hidden="true"><use href="#i-xe"/></svg>Miễn phí vận chuyển đơn từ 500.000 đ</span>
+            <span class="muc-tren phan-cach"><svg class="ic" aria-hidden="true"><use href="#i-dien-thoai"/></svg><a href="tel:19006868">1900 6868</a></span>
+        </div>
+        <div class="phai">
+            <a th:href="@{/tra-cuu-don}">Tra cứu đơn</a>
+            <a th:href="@{/lien-he}">Liên hệ</a>
+            <span class="vach"></span>
+            <a sec:authorize="isAnonymous()" th:href="@{/dang-nhap}" class="lien-ket-tk">
+                <svg class="ic" aria-hidden="true"><use href="#i-nguoi"/></svg>Đăng nhập
+            </a>
+            <a sec:authorize="isAnonymous()" th:href="@{/dang-ky}">Đăng ký</a>
+            <span sec:authorize="isAuthenticated()" class="nhom-tk">
+                <a th:href="@{/tai-khoan}" class="lien-ket-tk">
+                    <svg class="ic" aria-hidden="true"><use href="#i-nguoi"/></svg><span sec:authentication="name">Tài khoản</span>
+                </a>
+                <a sec:authorize="hasAnyRole('ADMIN','NHANVIEN')" th:href="@{/quan-tri}" class="lien-ket-qt">Quản trị</a>
+                <form th:action="@{/dang-xuat}" method="post" class="form-thoat">
+                    <button type="submit">Thoát</button>
+                </form>
+            </span>
+        </div>
+    </div>
+</div>
+
+<!-- ================= ĐẦU TRANG ================= -->
+<div th:fragment="dauTrang">
+<header class="dau-trang">
+    <div class="khung">
+        <button class="nut-menu" type="button" data-mo-menu aria-label="Mở menu" aria-expanded="false" aria-controls="ngan-keo">
+            <svg class="ic" aria-hidden="true"><use href="#i-menu"/></svg>
+        </button>
+
+        <a th:href="@{/}" class="logo">
+            <div class="bieu-tuong">ÔL</div>
+            <div class="chu">
+                <div class="ten">Trà <span>Olong</span></div>
+                <span class="khau-hieu">Trà xanh vùng cao</span>
+            </div>
+        </a>
+
+        <nav class="dieu-huong" aria-label="Danh mục chính">
+            <ul class="menu-chinh">
+                <li><a th:href="@{/}" th:classappend="${maTrang == 'trang-chu'} ? 'dang-chon'">Trang chủ</a></li>
+                <li class="co-con">
+                    <a th:href="@{/san-pham}" th:classappend="${maTrang == 'san-pham'} ? 'dang-chon'">
+                        Sản phẩm<svg class="ic ic-nho" aria-hidden="true"><use href="#i-xuong"/></svg>
+                    </a>
+                    <div class="con" th:if="${dsDanhMucMenu != null}">
+                        <a th:each="dm : ${dsDanhMucMenu}"
+                           th:href="@{/san-pham(danh-muc=${dm.slug})}"
+                           th:classappend="${danhMucChon != null and (danhMucChon.id == dm.id or (danhMucChon.danhMucCha != null and danhMucChon.danhMucCha.id == dm.id))} ? 'dang-chon'"
+                           th:text="${dm.tenDanhMuc}">Danh mục</a>
+                    </div>
+                </li>
+                <li class="co-con">
+                    <a th:href="@{/san-pham(thuong-hieu='tra-olong-nguyen-ban')}"
+                       th:classappend="${maTrang == 'thuong-hieu'} ? 'dang-chon'">
+                        Thương hiệu<svg class="ic ic-nho" aria-hidden="true"><use href="#i-xuong"/></svg>
+                    </a>
+                    <div class="con" th:if="${dsThuongHieu != null}">
+                        <a th:each="th : ${dsThuongHieu}"
+                           th:href="@{/san-pham(thuong-hieu=${th.slug})}"
+                           th:classappend="${thuongHieuChon != null and thuongHieuChon.slug == th.slug} ? 'dang-chon'"
+                           th:text="${th.tenThuongHieu}">Thương hiệu</a>
+                    </div>
+                </li>
+                <li><a th:href="@{/gioi-thieu}" th:classappend="${maTrang == 'gioi-thieu'} ? 'dang-chon'">Giới thiệu</a></li>
+                <li><a th:href="@{/bai-viet}" th:classappend="${maTrang == 'bai-viet'} ? 'dang-chon'">Bài viết</a></li>
+                <li><a th:href="@{/lien-he}" th:classappend="${maTrang == 'lien-he'} ? 'dang-chon'">Liên hệ</a></li>
+            </ul>
+        </nav>
+
+        <div class="nhom-nut">
+            <button class="nut-tron" type="button" data-mo-tim aria-label="Tìm kiếm" aria-expanded="false">
+                <svg class="ic" aria-hidden="true"><use href="#i-tim"/></svg>
+            </button>
+            <a th:href="@{/gio-hang}" class="nut-tron nut-gio" aria-label="Giỏ hàng">
+                <svg class="ic" aria-hidden="true"><use href="#i-gio"/></svg>
+                <span class="so" th:text="${soMonTrongGio} ?: 0">0</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- ô tìm kiếm bung ra -->
+    <div class="khung-tim" data-hop-tim>
+        <form class="o-tim" th:action="@{/san-pham}" method="get" role="search">
+            <svg class="ic" aria-hidden="true"><use href="#i-tim"/></svg>
+            <input type="search" name="q" placeholder="Tìm trà Olong, ví dụ: cao sơn, túi lọc…"
+                   th:value="${tuKhoa}" aria-label="Tìm kiếm sản phẩm" data-o-tim>
+            <button type="submit" class="nut nut-chinh nut-nho">Tìm</button>
+        </form>
+    </div>
+</header>
+
+<!-- ================= NGĂN KÉO MOBILE ================= -->
+<div class="lop-phu" data-lop-phu hidden></div>
+
+<aside class="ngan-keo" id="ngan-keo" data-ngan-keo aria-hidden="true">
+    <div class="nk-dau">
+        <a th:href="@{/}" class="logo">
+            <div class="bieu-tuong">ÔL</div>
+            <div class="chu">
+                <div class="ten">Trà <span>Olong</span></div>
+                <span class="khau-hieu">Trà xanh vùng cao</span>
+            </div>
+        </a>
+        <button class="nut-tron" type="button" data-dong-menu aria-label="Đóng menu">
+            <svg class="ic" aria-hidden="true"><use href="#i-dong"/></svg>
+        </button>
+    </div>
+
+    <form class="nk-tim" th:action="@{/san-pham}" method="get" role="search">
+        <svg class="ic" aria-hidden="true"><use href="#i-tim"/></svg>
+        <input type="search" name="q" placeholder="Tìm trà Olong…" aria-label="Tìm kiếm sản phẩm">
+    </form>
+
+    <nav class="nk-menu" aria-label="Menu di động">
+        <a th:href="@{/}" th:classappend="${maTrang == 'trang-chu'} ? 'dang-chon'">Trang chủ</a>
+        <a th:href="@{/san-pham}" th:classappend="${maTrang == 'san-pham'} ? 'dang-chon'">Sản phẩm</a>
+        <a th:each="dm : ${dsDanhMucMenu}" class="con" th:href="@{/san-pham(danh-muc=${dm.slug})}"
+           th:classappend="${danhMucChon != null and (danhMucChon.id == dm.id or (danhMucChon.danhMucCha != null and danhMucChon.danhMucCha.id == dm.id))} ? 'dang-chon'"
+           th:text="${dm.tenDanhMuc}">Danh mục</a>
+        <a th:href="@{/san-pham(thuong-hieu='tra-olong-nguyen-ban')}"
+           th:classappend="${maTrang == 'thuong-hieu'} ? 'dang-chon'">Thương hiệu</a>
+        <a th:each="th : ${dsThuongHieu}" class="con" th:href="@{/san-pham(thuong-hieu=${th.slug})}"
+           th:classappend="${thuongHieuChon != null and thuongHieuChon.slug == th.slug} ? 'dang-chon'"
+           th:text="${th.tenThuongHieu}">Thương hiệu</a>
+        <a th:href="@{/gioi-thieu}">Giới thiệu</a>
+        <a th:href="@{/bai-viet}">Bài viết</a>
+        <a th:href="@{/lien-he}">Liên hệ</a>
+        <a th:href="@{/tra-cuu-don}">Tra cứu đơn</a>
+    </nav>
+
+    <div class="nk-chan">
+        <a th:href="@{/gio-hang}" class="nut nut-chinh">
+            <svg class="ic" aria-hidden="true"><use href="#i-gio"/></svg>
+            <span>Giỏ hàng (<span th:text="${soMonTrongGio} ?: 0">0</span>)</span>
+        </a>
+        <a sec:authorize="isAnonymous()" th:href="@{/dang-nhap}" class="nut nut-vien">Đăng nhập</a>
+        <a sec:authorize="isAuthenticated()" th:href="@{/tai-khoan}" class="nut nut-vien">Tài khoản</a>
+        <a sec:authorize="hasAnyRole('ADMIN','NHANVIEN')" th:href="@{/quan-tri}" class="nut nut-vang">Trang quản trị</a>
+        <form sec:authorize="isAuthenticated()" th:action="@{/dang-xuat}" method="post">
+            <button type="submit" class="nut nut-vien" style="width:100%">Đăng xuất</button>
+        </form>
+        <p class="nk-hotline"><svg class="ic" aria-hidden="true"><use href="#i-dien-thoai"/></svg> Hotline: <a href="tel:19006868">1900 6868</a></p>
+    </div>
+</aside>
+</div>
+
+<!-- ================= CHÂN TRANG ================= -->
+<footer th:fragment="chanTrang" class="chan-trang">
+    <div class="khung">
+        <div class="luoi luoi-4">
+            <div>
+                <div class="logo" style="margin-bottom:16px">
+                    <div class="bieu-tuong">ÔL</div>
+                    <div class="chu">
+                        <div class="ten">Trà <span>Olong</span></div>
+                        <span class="khau-hieu">Trà xanh vùng cao</span>
+                    </div>
+                </div>
+                <p>Chuyên trà Ô Long tuyển chọn từ Thái Nguyên, Mộc Châu và Bảo Lộc. Mỗi mẻ trà được thử nếm trước khi đóng gói.</p>
+            </div>
+            <div>
+                <h4>Danh mục</h4>
+                <ul>
+                    <li><a th:href="@{/san-pham(danh-muc='tra-o-long-tui-loc')}">Trà túi lọc</a></li>
+                    <li><a th:href="@{/san-pham(danh-muc='tra-o-long-la-roi')}">Trà lá rời</a></li>
+                    <li><a th:href="@{/san-pham(danh-muc='tra-o-long-uop-huong')}">Trà ướp hương</a></li>
+                    <li><a th:href="@{/san-pham(danh-muc='hop-qua-tet')}">Hộp quà tặng</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Hỗ trợ</h4>
+                <ul>
+                    <li><a th:href="@{/gioi-thieu}">Giới thiệu thương hiệu</a></li>
+                    <li><a th:href="@{/tra-cuu-don}">Tra cứu đơn hàng</a></li>
+                    <li><a th:href="@{/bai-viet}">Cách pha trà</a></li>
+                    <li><a th:href="@{/lien-he}">Liên hệ</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Liên hệ</h4>
+                <ul class="ds-lien-he">
+                    <li><svg class="ic" aria-hidden="true"><use href="#i-ghim"/></svg>128 Hoàng Diệu, Ba Đình, Hà Nội</li>
+                    <li><svg class="ic" aria-hidden="true"><use href="#i-dien-thoai"/></svg><a href="tel:19006868">1900 6868</a></li>
+                    <li><svg class="ic" aria-hidden="true"><use href="#i-thu"/></svg><a href="mailto:lienhe@olongtra.vn">lienhe@olongtra.vn</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="chan-duoi">
+            <div>© <span th:text="${namHienTai}">2026</span> Trà Olong. Bảo lưu mọi quyền.</div>
+            <div>Website phục vụ mục đích học tập — đồ án môn Công nghệ Java.</div>
+        </div>
+    </div>
+</footer>
+
+<div th:fragment="script">
+    <script th:src="@{/js/main.js}"></script>
+</div>
+
+</body>
+</html>

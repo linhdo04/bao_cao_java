@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="vi">
+<head th:replace="~{fragments/qt-layout :: headQt('Liên hệ')}"></head>
+<body class="qt">
+<aside th:replace="~{fragments/qt-layout :: thanhBen}"></aside>
+<div class="qt-noi-dung">
+    <header th:replace="~{fragments/qt-layout :: dauQt('Liên hệ')}"></header>
+    <div th:replace="~{fragments/qt-layout :: thongBao}"></div>
+
+    <div class="qt-the-bang">
+        <div class="qt-dau-bang">
+            <h2>Hộp thư liên hệ</h2>
+            <span class="phu" th:text="${dsLh.totalElements} + ' tin nhắn'">0</span>
+        </div>
+        <table class="bang-qt">
+            <thead>
+            <tr><th>Người gửi</th><th>Chủ đề</th><th>Nội dung</th><th>Ngày gửi</th><th>Xử lý</th></tr>
+            </thead>
+            <tbody>
+            <tr th:each="lh : ${dsLh.content}">
+                <td>
+                    <div class="ten-sp" th:text="${lh.hoTen}">Tên</div>
+                    <div class="phu-sp" th:text="${lh.email}">email</div>
+                    <div class="phu-sp" th:text="${lh.soDienThoai}">SĐT</div>
+                </td>
+                <td th:text="${lh.chuDe}">Chủ đề</td>
+                <td style="max-width:420px" th:text="${lh.noiDung}">Nội dung</td>
+                <td th:text="${#temporals.format(lh.ngayGui, 'dd/MM/yyyy HH:mm')}">—</td>
+                <td>
+                    <form th:action="@{/quan-tri/lien-he/{id}(id=${lh.id})}" method="post" style="display:flex;gap:6px">
+                        <select name="trangThai" style="padding:6px;border:1px solid #dde4d5;border-radius:7px;font-size:.8rem">
+                            <option th:each="t : ${T(vn.olongtra.entity.TrangThaiLienHe).values()}"
+                                    th:value="${t.name()}" th:text="${t.moTa}"
+                                    th:selected="${t.name() == lh.trangThai.name()}">Mới</option>
+                        </select>
+                        <button type="submit" class="nut nut-vien nut-nho">Lưu</button>
+                    </form>
+                    <span class="nhan-tt" style="margin-top:6px;display:inline-block"
+                          th:classappend="${lh.trangThai.css}" th:text="${lh.trangThai.moTa}">Mới</span>
+                </td>
+            </tr>
+            <tr th:if="${dsLh.totalElements == 0}"><td colspan="5" class="trong">Hộp thư đang trống</td></tr>
+            </tbody>
+        </table>
+        <div style="padding:14px 18px" th:if="${tongTrang > 1}">
+            <div th:replace="~{fragments/phan-trang :: thanh(${urlPhanTrang}, ${trangHienTai}, ${tongTrang})}"></div>
+        </div>
+    </div>
+</div>
+<div th:replace="~{fragments/qt-layout :: scriptQt}"></div>
+</body>
+</html>
