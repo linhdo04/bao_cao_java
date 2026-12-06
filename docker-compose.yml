@@ -1,0 +1,79 @@
+# =====================================================================
+# Docker Compose: website Trà Olong + MySQL 8
+# ---------------------------------------------------------------------
+#   docker compose up -d --build     # dựng và chạy
+#   docker compose logs -f web       # xem nhật ký
+#   docker compose down              # dừng (giữ dữ liệu)
+#   docker compose down -v           # dừng và xoá dữ liệu
+#
+# Lần chạy đầu, MySQL tự nạp 4 tệp trong sql/ theo thứ tự tên tệp.
+# =====================================================================
+
+services:
+
+  # -------------------------------------------------------------------
+  # Cơ sở dữ liệu MySQL 8
+  # -------------------------------------------------------------------
+  db:
+    build:
+      context: .
+      dockerfile: docker/mysql/Dockerfile
+    image: olongtra-db:1.0.0
+    container_name: olongtra-db
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DB_PASSWORD:-root}
+      MYSQL_DATABASE: tra_olong_db
+      TZ: Asia/Ho_Chi_Minh
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+      # Bắt buộc để tiếng Việt trong kịch bản khởi tạo không bị lỗi mã hoá
+      - --init-connect=SET\ NAMES\ utf8mb4
+    ports:
+      # Mở ra máy thật để còn kết nối bằng công cụ CSDL; đổi cổng trái nếu trùng.
+      - "${DB_PORT:-3398}:3306"
+    volumes:
+      - db_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-uroot", "-p${DB_PASSWORD:-root}"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 40s
+    networks:
+      - olongtra
+
+  # -------------------------------------------------------------------
+  # Ứng dụng Spring Boot
+  # -------------------------------------------------------------------
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: olongtra-web:1.0.0
+    container_name: olongtra-web
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DB_URL: jdbc:mysql://db:3306/tra_olong_db?useUnicode=true&characterEncoding=UTF-8&serverTimezone=Asia/Ho_Chi_Minh&allowPublicKeyRetrieval=true&useSSL=false
+      DB_USERNAME: root
+      DB_PASSWORD: ${DB_PASSWORD:-root}
+      TZ: Asia/Ho_Chi_Minh
+    ports:
+      - "${WEB_PORT:-8080}:8080"
+    volumes:
+      # Giữ ảnh do quản trị viên tải lên qua các lần dựng lại container.
+      - uploads:/app/uploads
+    networks:
+      - olongtra
+
+volumes:
+  db_data:
+  uploads:
+
+networks:
+  olongtra:
+    driver: bridge

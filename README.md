@@ -12,6 +12,9 @@ trà thương hiệu Trà Olong".
 | Maven | 3.9.9 |
 | MySQL | 8.4 (InnoDB, utf8mb4) |
 
+Nếu dùng Docker (mục 4) thì không cần ba thứ trên — chỉ cần Docker Engine kèm
+Docker Compose.
+
 Bản dựng này đã kèm sẵn JDK và Maven rời trong thư mục `tools/`, không cần cài vào máy:
 
 ```
@@ -51,7 +54,47 @@ Mở http://127.0.0.1:8080
 java -jar target/olongtra-web-1.0.0.jar
 ```
 
-## 4. Tài khoản mẫu
+## 4. Chạy bằng Docker (không cần cài Java, Maven, MySQL)
+
+Cách này dựng cả website và cơ sở dữ liệu trong hai container, không cần cài
+sẵn Java, Maven hay MySQL trên máy. Chỉ cần Docker Engine kèm Docker Compose.
+
+```bash
+docker compose up -d --build
+```
+
+Lần chạy đầu mất vài phút vì phải tải thư viện Maven và dựng ảnh. Khi xong,
+mở http://127.0.0.1:8080.
+
+Bốn tệp trong `sql/` được đóng gói vào ảnh MySQL và tự nạp ở lần khởi động đầu
+tiên, nên cơ sở dữ liệu có sẵn bảng và dữ liệu mẫu mà không phải làm gì thêm.
+
+Các lệnh thường dùng:
+
+```bash
+docker compose logs -f web     # xem nhật ký ứng dụng
+docker compose ps              # trạng thái hai container
+docker compose down            # dừng, giữ nguyên dữ liệu
+docker compose down -v         # dừng và xoá dữ liệu, lần sau nạp lại từ đầu
+```
+
+Cổng và mật khẩu đổi được qua tệp `.env` (xem mẫu trong `.env.example`):
+
+| Biến | Mặc định | Ý nghĩa |
+|---|---|---|
+| `WEB_PORT` | 8080 | Cổng mở website ra máy thật |
+| `DB_PORT` | 3398 | Cổng mở MySQL ra máy thật (để dùng công cụ CSDL) |
+| `DB_PASSWORD` | root | Mật khẩu tài khoản `root` của MySQL |
+
+Sao chép `.env.example` thành `.env` rồi sửa nếu cần. Ảnh do quản trị viên tải
+lên được giữ trong volume `uploads`, không mất khi dựng lại container.
+
+Trong container, ứng dụng chạy bằng profile `docker`
+(`src/main/resources/application-docker.properties`): địa chỉ CSDL trỏ tới
+service `db`, thư mục ảnh tải lên là `/app/uploads`, và bộ nhớ đệm Thymeleaf
+được bật lại cho hợp với môi trường thật.
+
+## 5. Tài khoản mẫu
 
 Mật khẩu chung: `Olong@2025`
 
@@ -63,7 +106,7 @@ Mật khẩu chung: `Olong@2025`
 | Khách hàng | ha.pham@gmail.com |
 | Khách hàng | longvu@gmail.com |
 
-## 5. Cấu trúc thư mục
+## 6. Cấu trúc thư mục
 
 ```
 src/main/java/vn/olongtra/
@@ -79,11 +122,16 @@ src/main/java/vn/olongtra/
 
 src/main/resources/
   application.properties
+  application-docker.properties
   templates/    fragments/, san-pham/, bai-viet/, tai-khoan/, quan-tri/, error/
   static/       css/, js/, images/
+
+docker/mysql/Dockerfile   ảnh MySQL kèm sẵn kịch bản trong sql/
+Dockerfile                ảnh ứng dụng, dựng nhiều giai đoạn
+docker-compose.yml        website + MySQL
 ```
 
-## 6. Chức năng
+## 7. Chức năng
 
 **Khách hàng**
 - Trang chủ, giới thiệu thương hiệu, danh sách và chi tiết sản phẩm
@@ -101,7 +149,7 @@ src/main/resources/
 - Sản phẩm: danh sách, sửa thông tin, xem biến thể và tồn kho
 - Bài viết, đánh giá (duyệt/từ chối), liên hệ, người dùng
 
-## 7. Vài điểm kỹ thuật đáng chú ý
+## 8. Vài điểm kỹ thuật đáng chú ý
 
 - **Ràng buộc toàn vẹn ở tầng CSDL**: CHECK cho định dạng số điện thoại, giá dương,
   công thức `tong_thanh_toan = tong_tien_hang - tien_giam_gia + phi_van_chuyen`,
@@ -117,7 +165,7 @@ src/main/resources/
   `@Transactional`, trừ tồn từng biến thể, áp mã, ghi lịch sử trạng thái và xoá giỏ
   trong cùng một đơn vị công việc.
 
-## 8. Kiểm thử thủ công đã thực hiện
+## 9. Kiểm thử thủ công đã thực hiện
 
 | Tình huống | Kết quả mong đợi | Kết quả |
 |---|---|---|
@@ -128,7 +176,7 @@ src/main/resources/
 | Khách huỷ đơn đã giao | Không cho huỷ | Đạt |
 | Truy cập `/quan-tri` khi chưa đăng nhập | Chuyển về trang đăng nhập | Đạt |
 
-## 9. Ảnh giao diện
+## 10. Ảnh giao diện
 
 Toàn bộ ảnh chụp 21 màn hình nằm trong `figures/giao-dien/`, sinh lại bằng:
 

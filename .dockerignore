@@ -1,0 +1,36 @@
+# =====================================================================
+# Tệp loại trừ khỏi ngữ cảnh dựng ảnh (build context)
+# ---------------------------------------------------------------------
+# Không loại trừ những gì giai đoạn dựng cần: pom.xml, src/.
+# Loại trừ phần nặng không liên quan tới việc dựng jar.
+# =====================================================================
+
+# Kết quả dựng cũ
+target/
+build/
+
+# Công cụ và ảnh chụp giao diện kèm theo (rất nặng, không cần để dựng jar)
+tools/
+figures/
+
+# Ngữ cảnh dựng của ảnh MySQL chỉ cần sql/
+build/
+
+# Tài liệu báo cáo
+*.docx
+*.pdf
+*.png
+*.jpg
+!src/main/resources/static/images/**
+!src/main/resources/static/fonts/**
+
+# Hệ thống
+.git/
+.gitignore
+.DS_Store
+*.log
+
+# Môi trường cục bộ
+.env
+uploads/
+node_modules/
