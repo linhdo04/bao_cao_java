@@ -94,7 +94,61 @@ Trong container, ứng dụng chạy bằng profile `docker`
 service `db`, thư mục ảnh tải lên là `/app/uploads`, và bộ nhớ đệm Thymeleaf
 được bật lại cho hợp với môi trường thật.
 
-## 5. Tài khoản mẫu
+## 5. Cho người khác dùng thử mà không cần cài đặt
+
+Ba cách, chọn theo nhu cầu. Cả ba đều không đòi người xem cài Java, Maven,
+MySQL hay Docker — họ chỉ mở trình duyệt.
+
+### Cách 1 — Mở website ra Internet (tiện nhất, dùng khi họp nhóm)
+
+Một người trong nhóm chạy:
+
+```bash
+bash docker/chay-cong-khai.sh
+```
+
+Kịch bản tự dựng Docker, mở đường hầm Cloudflare rồi in ra một địa chỉ dạng
+`https://ten-ngau-nhien.trycloudflare.com`. Gửi địa chỉ đó vào nhóm Zalo/Messenger
+là ai cũng mở được, kể cả trên điện thoại.
+
+Yêu cầu duy nhất: máy người chạy phải bật, và cài sẵn `cloudflared`
+(`brew install cloudflared`). Đóng cửa sổ là đường hầm đóng; địa chỉ đổi mỗi
+lần chạy lại.
+
+### Cách 2 — Cùng mạng Wi-Fi (không cần Internet, không cần cài gì thêm)
+
+Người chạy dựng Docker như mục 4, tra địa chỉ IP máy mình:
+
+```bash
+ipconfig getifaddr en0        # macOS
+hostname -I                   # Linux
+```
+
+Rồi đưa cho nhóm địa chỉ `http://<IP>:8080`, ví dụ `http://192.168.1.47:8080`.
+Chỉ máy nằm chung mạng Wi-Fi mới mở được.
+
+### Cách 3 — Đưa lên máy chủ thật (dùng lâu dài)
+
+Dự án đã đóng gói sẵn thành Docker, nên chỉ cần một máy chủ có Docker
+(ví dụ VPS Ubuntu, hoặc máy ảo trong phòng lab):
+
+```bash
+git clone https://github.com/linhdo04/bao_cao_java.git
+cd bao_cao_java
+docker compose up -d --build
+```
+
+Mở cổng 8080 trên tường lửa là dùng được. Khi triển khai thật nên đổi mật
+khẩu trong `.env` và đặt một máy chủ đứng trước (Nginx/Caddy) để có tên miền
+và HTTPS.
+
+| Cách | Người xem cần cài gì | Phạm vi | Sống được bao lâu |
+|---|---|---|---|
+| 1. Đường hầm Cloudflare | Không | Cả Internet | Chừng nào cửa sổ còn mở |
+| 2. Cùng Wi-Fi | Không | Máy trong cùng mạng | Chừng nào máy chạy còn bật |
+| 3. Máy chủ thật | Không | Cả Internet | Lâu dài |
+
+## 6. Tài khoản mẫu
 
 Mật khẩu chung: `Olong@2025`
 
@@ -106,7 +160,7 @@ Mật khẩu chung: `Olong@2025`
 | Khách hàng | ha.pham@gmail.com |
 | Khách hàng | longvu@gmail.com |
 
-## 6. Cấu trúc thư mục
+## 7. Cấu trúc thư mục
 
 ```
 src/main/java/vn/olongtra/
@@ -129,9 +183,10 @@ src/main/resources/
 docker/mysql/Dockerfile   ảnh MySQL kèm sẵn kịch bản trong sql/
 Dockerfile                ảnh ứng dụng, dựng nhiều giai đoạn
 docker-compose.yml        website + MySQL
+docker/chay-cong-khai.sh  mở website ra Internet cho cả nhóm dùng thử
 ```
 
-## 7. Chức năng
+## 8. Chức năng
 
 **Khách hàng**
 - Trang chủ, giới thiệu thương hiệu, danh sách và chi tiết sản phẩm
@@ -149,7 +204,7 @@ docker-compose.yml        website + MySQL
 - Sản phẩm: danh sách, sửa thông tin, xem biến thể và tồn kho
 - Bài viết, đánh giá (duyệt/từ chối), liên hệ, người dùng
 
-## 8. Vài điểm kỹ thuật đáng chú ý
+## 9. Vài điểm kỹ thuật đáng chú ý
 
 - **Ràng buộc toàn vẹn ở tầng CSDL**: CHECK cho định dạng số điện thoại, giá dương,
   công thức `tong_thanh_toan = tong_tien_hang - tien_giam_gia + phi_van_chuyen`,
@@ -165,7 +220,7 @@ docker-compose.yml        website + MySQL
   `@Transactional`, trừ tồn từng biến thể, áp mã, ghi lịch sử trạng thái và xoá giỏ
   trong cùng một đơn vị công việc.
 
-## 9. Kiểm thử thủ công đã thực hiện
+## 10. Kiểm thử thủ công đã thực hiện
 
 | Tình huống | Kết quả mong đợi | Kết quả |
 |---|---|---|
@@ -176,7 +231,7 @@ docker-compose.yml        website + MySQL
 | Khách huỷ đơn đã giao | Không cho huỷ | Đạt |
 | Truy cập `/quan-tri` khi chưa đăng nhập | Chuyển về trang đăng nhập | Đạt |
 
-## 10. Ảnh giao diện
+## 11. Ảnh giao diện
 
 Toàn bộ ảnh chụp 21 màn hình nằm trong `figures/giao-dien/`, sinh lại bằng:
 
